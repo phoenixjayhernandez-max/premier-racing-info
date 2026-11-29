@@ -7,8 +7,8 @@ Checked 2026-11-28 by `node tools/check-site.mjs`. Sections are in the order we 
 | 1 | Calendar & race pages | ✅ 0 |
 | 2 | Results & picks | ⚠️ 2 |
 | 3 | Standings | ✅ 0 |
-| 4 | Series directory | ⚠️ 1 |
-| 5 | Watch | ⚠️ 1 |
+| 4 | Series directory | ✅ 0 |
+| 5 | Watch | ✅ 0 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
@@ -70,14 +70,14 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 - Supercup: current (Monza (season finale))
 - Carrera Cup NA: current (Circuit of The Americas (season finale))
 - Mustang: current (Circuit of The Americas (season finale))
-- GT Australia: current (Sydney Motorsport Park (Round 5))
+- GT Australia: current (Adelaide (season finale))
 - GT America: current (Indianapolis 8 Hour (season finale))
 - NASCAR Cup: current (Championship Race)
 - IndyCar: current (Grand Prix of Monterey (season finale))
 - MotoGP: current (Portuguese GP (Portimão))
 - Formula E: last race London ePrix (season finale) (2026-08-16)
 - WRC: last race Rally Italia Sardegna (2026-10-04)
-- Supercars: last race Sandown 500 (2026-11-15)
+- Supercars: last race Adelaide Grand Final, Saturday race (Race 36) (2026-11-28)
 - Super GT: last race Motegi Grand Final (season finale) (2026-11-08)
 - DTM: last race Hockenheim finale, Race 2 (2026-10-11)
 - Formula 2: last race Baku (2026-09-26); between rounds, next Lusail, Qatar · Nov 27–29
@@ -88,18 +88,19 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 ## 4. Series directory
 _All 109 series: status, champion or leader, next round, season dates (world.js)_
 
-- [ ] W2RC / Dakar: next round "Abu Dhabi Desert Challenge (finale), Al Ain · Nov 22–27" has passed (hidden on the site)
+- Nothing to do.
 
-<details><summary>Up to date (1)</summary>
+<details><summary>Up to date (2)</summary>
 
 - Directory last researched Nov 22, 2026 (6 days ago)
+- Every series has a current status and next round
 
 </details>
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
-- [ ] Old start times to clear from WORLD_TIMES: w2rc
+- Nothing to do.
 
 <details><summary>Up to date (19)</summary>
 
@@ -165,7 +166,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt November 28, 2026
+- Pages last rebuilt November 29, 2026
 - 567 pages in the sitemap
 
 </details>
