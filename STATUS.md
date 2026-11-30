@@ -62,7 +62,7 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 
 <details><summary>Up to date (20)</summary>
 
-- Formula 1: current (Las Vegas Grand Prix)
+- Formula 1: current (Qatar Grand Prix)
 - IMSA WeatherTech: current (Motul Petit Le Mans (season finale))
 - FIA WEC: current (6 Hours of Monza (season finale))
 - GT Europe: current (3 Hours of Portimão)
@@ -74,13 +74,13 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 - GT America: current (Indianapolis 8 Hour (season finale))
 - NASCAR Cup: current (Championship Race)
 - IndyCar: current (Grand Prix of Monterey (season finale))
-- MotoGP: current (Portuguese GP (Portimão))
+- MotoGP: current (Valencia GP (season finale))
 - Formula E: last race London ePrix (season finale) (2026-08-16)
 - WRC: last race Rally Italia Sardegna (2026-10-04)
-- Supercars: last race Adelaide Grand Final, Saturday race (Race 36) (2026-11-28)
+- Supercars: last race Adelaide Grand Final (Race 37, season finale) (2026-11-29)
 - Super GT: last race Motegi Grand Final (season finale) (2026-11-08)
 - DTM: last race Hockenheim finale, Race 2 (2026-10-11)
-- Formula 2: last race Baku (2026-09-26); between rounds, next Lusail, Qatar · Nov 27–29
+- Formula 2: last race Lusail (Qatar) (2026-11-29)
 - ELMS: last race 4 Hours of Portimão (season finale) (2026-10-10)
 
 </details>
@@ -102,7 +102,7 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 
 - Nothing to do.
 
-<details><summary>Up to date (19)</summary>
+<details><summary>Up to date (13)</summary>
 
 - Formula 1: Apple TV, F1 live timing
 - IMSA WeatherTech: Peacock, NBC / USA Network
@@ -117,12 +117,6 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 - NASCAR Cup Series: FOX Sports / FS1, Prime Video, TNT / HBO Max, NBC / USA / Peacock
 - IndyCar: FOX Sports / FS1
 - MotoGP: FOX Sports / FS1
-- Formula 2: start time saved for this weekend
-- Carrera Cup AU: start time saved for this weekend
-- NASCAR Brasil: start time saved for this weekend
-- Supercars: start time saved for this weekend
-- Moto2: start time saved for this weekend
-- Moto3: start time saved for this weekend
 
 </details>
 
@@ -155,7 +149,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.4 hours ago (600 headlines)
+- News last collected 0.1 hours ago (600 headlines)
 
 </details>
 
@@ -166,7 +160,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt November 29, 2026
+- Pages last rebuilt November 30, 2026
 - 567 pages in the sitemap
 
 </details>
