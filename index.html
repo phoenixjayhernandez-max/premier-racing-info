@@ -1374,6 +1374,67 @@ main{max-width:1200px}
 .ash-note{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:61;display:flex;align-items:center;gap:var(--space-sm);width:max-content;max-width:calc(100vw - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 8px 28px rgba(0,0,0,.18);padding:var(--space-sm) var(--space-md);cursor:pointer}
 .ash-note svg{width:48px;height:31px;flex:none}.ash-note b{display:block;font-family:var(--display);font-size:1.05rem;letter-spacing:.01em}.ash-note span{color:var(--sub);font-size:.82rem}
 @media (prefers-reduced-motion:no-preference){.ash-note{animation:ashIn .35s ease-out}@keyframes ashIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}}
+
+/* ---- Calendar refresh (Nov 30, 2026): series color, date stubs, race times, next-up ---- */
+#v-calendar{--stub-ink:#fff}
+:root[data-theme="dark"] #v-calendar{--stub-ink:oklch(16% 0.080 260)}
+#v-calendar .sr span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-calendar .month{display:flex;align-items:baseline;gap:var(--space-sm);margin:var(--space-xl) 0 var(--space-xs)}
+#v-calendar .month::after{content:"";flex:1;height:2px;align-self:center;background:linear-gradient(90deg,var(--color-ink) 0 48px,var(--color-rule) 48px)}
+#v-calendar .month .mo-c{order:2;font-family:var(--font-body);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--sub)}
+#v-calendar .month::after{order:3}
+#v-calendar .list{border-top:0;gap:var(--space-xs)}
+#v-calendar .row{position:relative;background:var(--panel);border:1px solid var(--color-rule);border-radius:var(--r);padding:var(--space-sm) var(--space-sm) var(--space-sm) calc(var(--space-sm) + 4px);overflow:hidden;align-items:start;transition:border-color .15s,transform .15s}
+#v-calendar .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+#v-calendar .row:hover{border-color:color-mix(in oklab,var(--c) 60%,var(--color-rule));background:var(--panel)}
+#v-calendar .row.past{background:transparent}
+#v-calendar .row.past .pic{filter:saturate(.35);opacity:.8}
+#v-calendar .row.past .nm{color:var(--sub)}
+#v-calendar .row.is-next,#v-calendar .row.now{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal),0 8px 24px -12px color-mix(in oklab,var(--signal) 70%,transparent);background:linear-gradient(100deg,color-mix(in oklab,var(--signal) 10%,var(--panel)),var(--panel) 60%)}
+/* date stub: little tear-off calendar page in the series color */
+#v-calendar .dt{display:flex;flex-direction:column;align-items:center;border:1px solid var(--color-rule);border-radius:8px;overflow:hidden;background:var(--bg);line-height:1;align-self:start}
+#v-calendar .dt .dt-m{display:block;width:100%;padding:3px 0;font-family:var(--display);font-weight:800;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;background:var(--c);color:var(--stub-ink)}
+#v-calendar .dt b{font-size:1.45rem;font-weight:800;padding:4px 0 1px;color:var(--color-ink)}
+#v-calendar .dt .dt-d{font-size:.66rem;font-weight:600;color:var(--sub);padding-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+#v-calendar .row.past .dt .dt-m{background:color-mix(in oklab,var(--c) 45%,var(--done))}
+#v-calendar .row.past .dt b{color:var(--sub)}
+#v-calendar .row .pic.thumb{align-self:start;margin-top:2px}
+#v-calendar .sr{display:flex;align-items:center;flex-wrap:nowrap;min-width:0;gap:6px;margin-bottom:2px;font-family:var(--display);font-weight:800;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in oklab,var(--c) 75%,var(--color-ink))}
+#v-calendar .rb{flex:none;white-space:nowrap;font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.02em;text-transform:none;padding:2px 8px;border-radius:999px;background:var(--signal);color:var(--signal-ink)}
+#v-calendar .rb.live{background:oklch(58% 0.2 25);color:#fff;animation:rbPulse 1.6s ease-in-out infinite}
+@keyframes rbPulse{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){#v-calendar .rb.live{animation:none}}
+#v-calendar .nm{font-size:1.04rem;font-weight:700}
+#v-calendar .loc{margin-top:1px}
+#v-calendar .rt{margin-top:6px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 8px 3px 3px;border-radius:6px;background:color-mix(in oklab,var(--c) 12%,transparent);max-width:100%}
+#v-calendar .rt-k{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--c);color:var(--stub-ink);white-space:nowrap}
+#v-calendar .rt-t{white-space:nowrap;padding-left:3px}
+#v-calendar .rw{margin-top:6px;font-size:.84rem;font-weight:600;color:var(--color-ink)}
+#v-calendar .row .tags{margin-top:4px}
+#v-calendar .staricon{align-self:center}
+@media (max-width:640px){
+  #v-calendar .row{grid-template-columns:44px 64px minmax(0,1fr) auto;padding:var(--space-xs) var(--space-xs) var(--space-xs) calc(var(--space-xs) + 4px)}
+  #v-calendar .dt b{font-size:1.25rem}
+  #v-calendar .rt{font-size:.78rem}
+}
+/* month grid: tint race weekends, phone cells get series bars instead of dots */
+#v-calendar .mcal-head{margin-top:var(--space-lg)}
+#v-calendar .mcal{box-shadow:0 10px 30px -20px oklch(16% 0.08 260 / .6)}
+#v-calendar .mcal-row:not(.mcal-dow) .mcal-cell:nth-child(n+6),#v-calendar .mcal-row:not(.mcal-dow) .mcal-cell:first-child{background-color:color-mix(in oklab,var(--color-accent) 4%,transparent)}
+#v-calendar .mcal-cell.out{background-color:transparent}
+#v-calendar .mcal-ev.race::after{content:"";flex:none;width:10px;height:10px;margin-left:auto;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/5px 5px;border-radius:2px;opacity:.9}
+@media (max-width:700px){
+  #v-calendar .mcal-cell{min-height:70px}
+  #v-calendar .mcal-dots{flex-direction:column;flex-wrap:nowrap;gap:2px;padding:2px 0 0;width:100%}
+  #v-calendar .mcal-dots i{width:auto;height:5px;border-radius:0;margin:0 -1px;background:color-mix(in oklab,var(--c) 55%,transparent)}
+  #v-calendar .mcal-dots i.st{margin-left:3px;border-radius:3px 0 0 3px}
+  #v-calendar .mcal-dots i.en{margin-right:3px;border-radius:0 3px 3px 0}
+  #v-calendar .mcal-dots i.race{background:var(--c);height:6px}
+}
+/* day panel */
+#v-calendar .mcal-dayin h3{display:flex;align-items:center;gap:10px}
+#v-calendar .mcal-dayin h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--color-ink) 0 48px,var(--color-rule) 48px)}
+#v-calendar .mcal-dayrace{background:linear-gradient(100deg,color-mix(in oklab,var(--c) 9%,var(--panel)),var(--panel) 55%)}
 </style>
 </head>
 <body>
@@ -2003,6 +2064,7 @@ const SESSION_WATCH = {
 // Official race highlight videos on YouTube: "race id": ["video id", "channel"]. Only the series' own channel (or its US broadcaster's),
 // checked with https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID before adding. Races without one get a YouTube search button.
 const HIGHLIGHTS = {
+  "f1-qat":["G_FfByX4QBI","FORMULA 1"], // checked via oEmbed Nov 30, 2026
 };
 const LIVE = {};
 const WINNERS_LIVE = {};
@@ -3635,7 +3697,7 @@ function renderMonth(el){
       h += `<div class="mcal-cell${key === todayKey ? " today" : ""}${key === calDay ? " sel" : ""}${its.length ? " has" : ""}" role="gridcell" data-mday="${key}" tabindex="${its.length ? 0 : -1}" aria-label="${DOW[d.getDay()]} ${MON[m]} ${d.getDate()}: ${its.length ? its.length + " race" + (its.length > 1 ? "s" : "") : "no races"}">
         <span class="mcal-n">${d.getDate()}</span>
         <div class="mcal-evs">${its.slice(0, 4).map(e => `<span class="mcal-ev ${e.series}${raceDay.includes(e) ? " race" : ""}${e.cancelled ? " cx" : ""}${ymdLocal(e.start) === key || c === 0 ? " st" : ""}${ymdLocal(e.end) === key || c === 6 ? " en" : ""}" data-open="${e.id}" role="button" tabindex="-1" title="${esc(SERIES[e.series] + ": " + e.name)}"><b>${esc(SERIES[e.series])}</b><i>${esc(e.name)}</i></span>`).join("")}${its.length > 4 ? `<span class="mcal-more">+${its.length - 4}</span>` : ""}</div>
-        ${its.length ? `<span class="mcal-dots" aria-hidden="true">${its.slice(0, 5).map(e => `<i class="${e.series}"></i>`).join("")}</span>` : ""}
+        ${its.length ? `<span class="mcal-dots" aria-hidden="true">${its.slice(0, 4).map(e => `<i class="${e.series}${raceDay.includes(e) ? " race" : ""}${ymdLocal(e.start) === key || c === 0 ? " st" : ""}${ymdLocal(e.end) === key || c === 6 ? " en" : ""}"></i>`).join("")}</span>` : ""}
       </div>`;
     }
     h += `</div>`;
@@ -3676,29 +3738,39 @@ function renderList(){
   }
   let h = "", m = -1;
   if (view === "next") h += `<p class="asof" style="margin:10px 0 0">${SEASON + 1} calendars as announced so far. Rounds marked Provisional can still move. Session times are added about a week before each race.</p>`;
+  const nxt = list.find(e => !e.cancelled && phase(e) !== "past");
+  const perMonth = {}; list.forEach(e => { const k = e.end.getFullYear() * 12 + e.end.getMonth(); perMonth[k] = (perMonth[k] || 0) + 1; });
+  const months = [];
   for (const e of list) {
     const mk = e.end.getFullYear() * 12 + e.end.getMonth();
-    if (mk !== m) { if (m !== -1) h += `</div>`; m = mk; h += `<div class="month" id="m-${mk}">${MONTHS[e.end.getMonth()]}${e.end.getFullYear() !== SEASON ? " " + e.end.getFullYear() : ""}</div><div class="list">`; }
-    const ph = phase(e), [st, cls] = statusOf(e);
+    if (mk !== m) {
+      if (m !== -1) h += `</div>`; m = mk;
+      const lbl = MONTHS[e.end.getMonth()] + (e.end.getFullYear() !== SEASON ? " " + e.end.getFullYear() : "");
+      months.push([mk, lbl]);
+      h += `<div class="month" id="m-${mk}"><span class="mo-n">${esc(lbl)}</span><span class="mo-c">${perMonth[mk]} race${perMonth[mk] === 1 ? "" : "s"}</span></div><div class="list">`;
+    }
+    const ph = phase(e), [st] = statusOf(e);
     const tags = [];
-    if (ph === "now") tags.push(`<span class="status live">${esc(st)}</span>`);
     if (e.cancelled) tags.push(`<span class="tag">Cancelled</span>`);
     if (WINNERS_LIVE[e.id]) tags.push(`<span class="tag win">${esc(WINNERS_LIVE[e.id])}</span>`);
-    if (WINNERS[e.id]) tags.push(`<span class="tag win">Won by ${esc(WINNERS[e.id])}</span>`);
     if (WINNERS[e.id] && favHit(WINNERS[e.id])) tags.push(`<span class="tag win">★ Your pick won</span>`);
     e.tags.forEach(t => tags.push(`<span class="tag">${esc(t)}</span>`));
     if (e.clashes.length && ph !== "past") tags.push(`<span class="tag clash">Same weekend: ${e.clashes.map(c => SERIES[c.series]).join(", ")}</span>`);
     if (state.going[e.id]) tags.push(`<span class="tag">Going</span>`);
     if (state.watched[e.id]) tags.push(`<span class="tag">Watched</span>`);
-    h += `<article class="row ${e.series} ${ph}" data-open="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)} details">
-      <div class="dt"><b>${e.end.getDate()}</b><span>${DOW[e.end.getDay()]} ${MON[e.end.getMonth()]}</span></div>
+    // the race itself (last non-support session), shown as day + time in the visitor's zone
+    const L = (SESSIONS[e.id] || []).filter(x => !x[2]), rs = L[L.length - 1];
+    const when = ph !== "past" && !e.cancelled && rs ? `<div class="rt"><span class="rt-k">${esc(rs[0])}</span><span class="rt-t">${esc(fmtDow.format(new Date(rs[1])))} ${esc(evRange(e, rs))}</span></div>` : "";
+    const win = WINNERS[e.id] ? `<div class="rw"><span aria-hidden="true">🏆</span> ${esc(WINNERS[e.id])}</div>` : "";
+    const badge = ph === "now" ? `<span class="rb live">${esc(st)}</span>` : e === nxt ? `<span class="rb nx">Next up · ${esc(st)}</span>` : "";
+    h += `<article class="row ${e.series} ${ph}${e === nxt ? " is-next" : ""}" data-open="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)} details">
+      <div class="dt"><span class="dt-m">${MON[e.end.getMonth()]}</span><b>${e.end.getDate()}</b><span class="dt-d">${DOW[e.end.getDay()]}</span></div>
       ${picHTML(e.series, e.id, "thumb", plate(e.series, 20))}
-      <div class="body"><div class="nm">${raceA(e, "calendar")}</div><div class="loc">${esc(e.circuit)}, ${esc(e.location)}</div>${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}</div>
+      <div class="body"><div class="sr"><span>${esc(badge ? SERIES[e.series] : (SERIES_FULL[e.series] || SERIES[e.series]))}</span>${badge}</div><div class="nm">${raceA(e, "calendar")}</div><div class="loc">${esc(e.circuit)} · ${esc(range(e))}</div>${when}${win}${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}</div>
       ${e.cancelled ? "<span></span>" : `<button class="staricon" data-k="starred" data-id="${e.id}" aria-pressed="${!!state.starred[e.id]}" aria-label="Star ${esc(e.name)}" title="Can't miss">★</button>`}
     </article>`;
   }
-  const months = [...h.matchAll(/<div class="month" id="m-([^"]+)">([^<]+)<\/div>/g)];
-  const jump = months.length > 3 ? `<nav class="mjump" aria-label="Jump to month">${months.map(x => `<button type="button" data-mjump="m-${x[1]}">${esc(x[2].slice(0, 3))}${/\d{4}/.test(x[2]) ? " ’" + x[2].match(/\d{4}/)[0].slice(2) : ""}</button>`).join("")}</nav>` : "";
+  const jump = months.length > 3 ? `<nav class="mjump" aria-label="Jump to month">${months.map(([k, l]) => `<button type="button" data-mjump="m-${k}">${esc(l.slice(0, 3))}${/\d{4}/.test(l) ? " ’" + l.match(/\d{4}/)[0].slice(2) : ""}</button>`).join("")}</nav>` : "";
   el.innerHTML = jump + h + `</div>`;
 }
 
