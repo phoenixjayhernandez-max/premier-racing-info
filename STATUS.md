@@ -1,20 +1,20 @@
 # Site status
 
-Checked 2026-11-29 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-11-30 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
 | 1 | Calendar & race pages | ✅ 0 |
-| 2 | Results & picks | ⚠️ 2 |
+| 2 | Results & picks | ⚠️ 3 |
 | 3 | Standings | ✅ 0 |
-| 4 | Series directory | ✅ 0 |
-| 5 | Watch | ✅ 0 |
+| 4 | Series directory | ⚠️ 1 |
+| 5 | Watch | ⚠️ 1 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
 | 9 | Search pages | ✅ 0 |
 | 14 | eSports | ⚠️ 2 |
-| 15 | Series data files | ⚠️ 6 |
+| 15 | Series data files | ⚠️ 7 |
 | 10 | Photos | by hand |
 | 11 | Accounts, alerts & picks game | by hand |
 | 12 | Design & speed | by hand |
@@ -25,12 +25,9 @@ _Race dates, session start times and per-session stream links (RAW, SESSIONS, SE
 
 - Nothing to do.
 
-<details><summary>Up to date (4)</summary>
+<details><summary>Up to date (1)</summary>
 
-- Qatar Grand Prix (Formula 1, 2026-11-29) has start times
 - Abu Dhabi Grand Prix (Formula 1, 2026-12-06) has start times
-- Adelaide (GT World Challenge Australia, 2026-11-29) has start times
-- Valencia Grand Prix (MotoGP, 2026-11-29) has start times
 
 </details>
 
@@ -39,19 +36,21 @@ _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, 
 
 - [ ] No highlights video yet: Las Vegas Grand Prix (Formula 1, 2026-11-21) (add to HIGHLIGHTS)
 - [ ] No highlights video yet: Portuguese Grand Prix (MotoGP, 2026-11-22) (add to HIGHLIGHTS)
+- [ ] No highlights video yet: Valencia Grand Prix (MotoGP, 2026-11-29) (add to HIGHLIGHTS)
 
-<details><summary>Up to date (10)</summary>
+<details><summary>Up to date (11)</summary>
 
-- Winner saved: São Paulo Grand Prix (Formula 1, 2026-11-08)
 - Winner saved: Las Vegas Grand Prix (Formula 1, 2026-11-21)
-- Winner saved: 6 Hours of Monza (World Endurance, 2026-11-08)
-- Winner saved: Championship Race (NASCAR Cup Series, 2026-11-08)
-- Winner saved: Qatar Grand Prix (MotoGP, 2026-11-08)
+- Winner saved: Qatar Grand Prix (Formula 1, 2026-11-29)
+- Winner saved: Adelaide (GT World Challenge Australia, 2026-11-29)
 - Winner saved: Portuguese Grand Prix (MotoGP, 2026-11-22)
+- Winner saved: Valencia Grand Prix (MotoGP, 2026-11-29)
+- Highlights video: Qatar Grand Prix (Formula 1, 2026-11-29)
 - Picks scored: United States Grand Prix (Formula 1, 2026-10-25)
 - Picks scored: Mexico City Grand Prix (Formula 1, 2026-11-01)
 - Picks scored: São Paulo Grand Prix (Formula 1, 2026-11-08)
 - Picks scored: Las Vegas Grand Prix (Formula 1, 2026-11-21)
+- Picks scored: Qatar Grand Prix (Formula 1, 2026-11-29)
 
 </details>
 
@@ -88,21 +87,14 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 ## 4. Series directory
 _All 109 series: status, champion or leader, next round, season dates (world.js)_
 
-- Nothing to do.
-
-<details><summary>Up to date (2)</summary>
-
-- Directory last researched Nov 22, 2026 (7 days ago)
-- Every series has a current status and next round
-
-</details>
+- [ ] Directory last researched Nov 22, 2026 (8 days ago)
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
-- Nothing to do.
+- [ ] Old start times to clear from WORLD_TIMES: supercars, nascar-brasil, moto3, moto2
 
-<details><summary>Up to date (13)</summary>
+<details><summary>Up to date (14)</summary>
 
 - Formula 1: Apple TV, F1 live timing
 - IMSA WeatherTech: Peacock, NBC / USA Network
@@ -117,6 +109,7 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 - NASCAR Cup Series: FOX Sports / FS1, Prime Video, TNT / HBO Max, NBC / USA / Peacock
 - IndyCar: FOX Sports / FS1
 - MotoGP: FOX Sports / FS1
+- Formula 2: start time saved for this weekend
 
 </details>
 
@@ -127,7 +120,7 @@ _Official ticket links per race and per series (TICKETS, SERIES_TICKETS, CIRCUIT
 
 <details><summary>Up to date (1)</summary>
 
-- 7 of 7 races in the next 60 days have an official ticket or circuit link
+- 4 of 4 races in the next 60 days have an official ticket or circuit link
 
 </details>
 
@@ -149,7 +142,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.1 hours ago (600 headlines)
+- News last collected 0.4 hours ago (600 headlines)
 
 </details>
 
@@ -173,8 +166,8 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 
 <details><summary>Up to date (6)</summary>
 
-- eSports tab last checked 2026-11-26 (3 days ago)
-- 5 upcoming eSports events listed
+- eSports tab last checked 2026-11-26 (4 days ago)
+- 4 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
 - Porsche Esports Supercup: Finished
@@ -185,9 +178,16 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 ## 15. Series data files
 _Calendar, results, standings and entry lists for the 96 series outside the app (data/series/<id>.json, SERIES-DATA.md)_
 
-- [ ] No data file yet (full tier): Japanese Super Formula Championship → data/series/superformula.json
+- [ ] Japanese Super Formula Championship: check whether the 2027 calendar is out
 - [ ] No data file yet (full tier): FIA Formula 2 Championship → data/series/f2.json
 - [ ] No data file yet (full tier): FIA Formula 3 Championship → data/series/f3.json
 - [ ] No data file yet (full tier): F1 Academy → data/series/f1academy.json
 - [ ] No data file yet (full tier): Indy NXT by Firestone → data/series/indynxt.json
-- [ ] 91 more series still without a data file (see data/series/tiers.json)
+- [ ] No data file yet (full tier): ABB FIA Formula E World Championship → data/series/formulae.json
+- [ ] 90 more series still without a data file (see data/series/tiers.json)
+
+<details><summary>Up to date (1)</summary>
+
+- Japanese Super Formula Championship (full): 7 rounds, checked 2026-11-30
+
+</details>
