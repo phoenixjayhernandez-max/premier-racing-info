@@ -1435,6 +1435,34 @@ main{max-width:1200px}
 #v-calendar .mcal-dayin h3{display:flex;align-items:center;gap:10px}
 #v-calendar .mcal-dayin h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--color-ink) 0 48px,var(--color-rule) 48px)}
 #v-calendar .mcal-dayrace{background:linear-gradient(100deg,color-mix(in oklab,var(--c) 9%,var(--panel)),var(--panel) 55%)}
+
+/* ---- Off-season home (Nov 30, 2026) ---- */
+.os{margin:var(--space-xl) 0}
+.os-head{margin-bottom:var(--space-md)}
+.os-kick{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
+.os-head h2{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;letter-spacing:var(--tracking-display);font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1}
+.os-sub{margin:var(--space-xs) 0 0;color:var(--sub);max-width:60ch}
+.os-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--space-xs)}
+.os-card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:4px;padding:var(--space-sm);border:1px solid var(--color-rule);border-radius:var(--r);background:linear-gradient(160deg,color-mix(in oklab,var(--c) 14%,var(--panel)),var(--panel) 65%);overflow:hidden;min-height:150px;transition:border-color .15s,transform .15s}
+.os-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.os-card:hover{border-color:var(--c);transform:translateY(-1px)}
+.os-card:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.os-top{display:flex;align-items:center;gap:6px;min-width:0}
+.os-top .dplate{min-width:0;height:22px;font-size:.66rem;padding:0 6px}
+.os-ser{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-cd{display:flex;align-items:baseline;gap:5px;margin-top:4px}
+.os-cd b{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--color-ink)}
+.os-cd small{font-size:.8rem;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+.os-nm{font-weight:700;font-size:.95rem;line-height:1.25}
+.os-dt{font-size:.8rem;font-weight:600;color:color-mix(in oklab,var(--c) 70%,var(--color-ink))}
+.os-more{margin-top:var(--space-xs)}
+.os-more .os-grid{margin-top:var(--space-xs)}
+.os-champs{margin-top:var(--space-lg)}
+.os-champs ul{list-style:none;margin:0 0 var(--space-sm);padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.os-champs li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--color-rule);border-left:3px solid var(--c);font-size:.88rem;font-weight:600;min-width:0}
+.os-champs li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){ .os-grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
+@media (max-width:640px){ .os-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .os-champs ul{grid-template-columns:repeat(2,minmax(0,1fr))} .os-champs li{font-size:.8rem;padding:7px 8px} .os-card{min-height:138px} .os-cd b{font-size:2rem} }
 </style>
 </head>
 <body>
@@ -1989,7 +2017,7 @@ const SESSIONS = {
   // Valencia GP, Circuit Ricardo Tormo (CET = UTC+1). Source: Autosport 2026 MotoGP schedule (local times), matches Crash.net event page; checked Nov 20, 2026.
   "motogp-valencia":[["Practice 1","2026-11-27T09:45Z"],["Practice","2026-11-27T14:00Z"],["Practice 2","2026-11-28T09:10Z"],["Qualifying","2026-11-28T09:50Z"],["Sprint","2026-11-28T14:00Z"],["Warm-up","2026-11-29T08:40Z"],["Race","2026-11-29T13:00Z"]],
   // Abu Dhabi GP, Yas Marina (GST = UTC+4). Source: formula1.com "Formula 1 Etihad Airways Abu Dhabi Grand Prix 2026" timetable, checked Nov 22, 2026.
-  "f1-abu":[["Practice 1","2026-12-04T09:30Z"],["Practice 2","2026-12-04T13:00Z"],["Practice 3","2026-12-05T10:30Z"],["Qualifying","2026-12-05T14:00Z"],["Grand Prix","2026-12-06T13:00Z"]],
+  "f1-abu":[["Practice 1","2026-12-04T09:30Z"],["Practice 2","2026-12-04T13:00Z"],["Practice 3","2026-12-05T10:30Z"],["F2 sprint race","2026-12-05T12:15Z",1],["Qualifying","2026-12-05T14:00Z"],["F2 feature race (title decider)","2026-12-06T09:15Z",1],["Grand Prix","2026-12-06T13:00Z"]],
   "wec-monza":[["Free Practice 1","2026-11-06T09:30Z"],["Free Practice 2","2026-11-06T13:30Z"],["Free Practice 3","2026-11-07T09:30Z"],
     ["LMGT3 qualifying","2026-11-07T13:20Z"],["LMGT3 Hyperpole","2026-11-07T13:40Z"],["Hypercar qualifying","2026-11-07T14:00Z"],["Hypercar Hyperpole","2026-11-07T14:20Z"],["6 Hours of Monza","2026-11-08T10:00Z"]],
 };
@@ -2013,6 +2041,8 @@ const WORLD_TIMES = {
 // vary, so their finish times are estimates and show with "~". To set an exact finish, add "eventId|Session"
 // (or "worldId|Session" for WORLD_TIMES) to SESSION_END with the UTC end time or the length in minutes.
 const SESSION_END = {
+  // Abu Dhabi F2 finale, from the official F1 timetable (sprint 16:15–17:05, feature 13:15–14:20 local, UTC+4)
+  "f1-abu|F2 sprint race":"2026-12-05T13:05Z", "f1-abu|F2 feature race (title decider)":"2026-12-06T10:20Z",
 };
 function sessMins(series, name, evName = "", support = false){
   const n = name.toLowerCase(), h = /(\d+)\s*hours?/i.exec(name) || /(\d+)\s*hours?/i.exec(evName);
@@ -3349,6 +3379,53 @@ function renderReminders(){
 }
 
 // ---------- Weekend tab ----------
+// ---------- Off-season (no app race for 10+ days): season-opener countdowns, who's still racing, this year's champions ----------
+// Openers come from the app's own next-season rounds plus world.js "next" for finished directory series, so updating
+// a directory entry's next round is all it takes to add or move a card here.
+function offseasonOn(){
+  if (/[?&]offseason=1\b/.test(location.search)) return true;
+  const t = today(), wk = weekendEvents(); if (wk.length) return false;
+  const nx = events.filter(e => !e.cancelled && phase(e) === "future").sort((a, b) => a.start - b.start)[0];
+  return !nx || dayDiff(t, nx.start) > 10;
+}
+function offseasonData(){
+  const t = today(), out = [];
+  for (const s of ORDER) {
+    const e = events.filter(e => e.series === s && !e.cancelled && phase(e) === "future" && e.start.getFullYear() > SEASON - (t.getMonth() < 2 ? 1 : 0)).sort((a, b) => a.start - b.start)[0];
+    if (e) out.push({ start: e.start, end: e.end, name: e.name, where: e.circuit, label: SERIES_FULL[s] || SERIES[s], cls: s, plateHTML: plate(s, 22), attr: `data-open="${esc(e.id)}"` });
+  }
+  const racing = [];
+  for (const x of WORLD_LIST) {
+    if (x.app || !x.next) continue;
+    const r = nextRange(x.next); if (!r || r[1] < t) continue;
+    const where = x.next.split(" · ")[0].replace(/\s*\((?:20\d\d |Season \d+ )?opener\)|, 20\d\d opener|^20\d\d opener, /gi, "").replace(/ 20\d\d\b/, "");
+    if (x.status === "In progress") { if (dayDiff(t, r[0]) <= 45) racing.push([x, r]); continue; }
+    out.push({ start: r[0], end: r[1], name: where, where: x.short || x.name, label: x.short || x.name, cls: DISC_CLS[x.discipline] || "d-mo", plateHTML: `<span class="dplate">${esc(dirCode(x))}</span>`, attr: `data-world="${esc(x.id)}"` });
+  }
+  out.sort((a, b) => a.start - b.start);
+  racing.sort((a, b) => a[1][0] - b[1][0]);
+  return { openers: out, racing };
+}
+function offseasonHTML(){
+  if (!offseasonOn()) return "";
+  const t = today(), { openers, racing } = offseasonData();
+  if (!openers.length && !racing.length) return "";
+  const first = openers[0], dd = d => { const n = dayDiff(t, d); return n <= 0 ? "Now" : n === 1 ? "1 day" : `${n} days`; };
+  const champs = ORDER.map(s => { const w = WORLD_LIST.find(x => x.app === s); return w && w.champion && w.status === "Finished" ? [s, w.champion.split(/[;·]| \(drivers\)/)[0].split(" (")[0].split(", ")[0].trim()] : null; }).filter(Boolean);
+  const card = o => `<button type="button" class="os-card ${o.cls}" ${o.attr} aria-label="${esc(o.label)}: ${esc(o.name)}, ${esc(fmtShort(o.start))}, in ${esc(dd(o.start))}">
+      <span class="os-top">${o.plateHTML}<span class="os-ser">${esc(o.label)}</span></span>
+      <span class="os-cd"><b>${dayDiff(t, o.start) <= 0 ? "On" : dayDiff(t, o.start)}</b><small>${dayDiff(t, o.start) <= 0 ? "now" : dayDiff(t, o.start) === 1 ? "day" : "days"}</small></span>
+      <span class="os-nm">${esc(o.name)}</span>
+      <span class="os-dt">${esc(fmtShort(o.start))}${+o.end !== +o.start ? "–" + esc(o.end.getMonth() === o.start.getMonth() ? String(o.end.getDate()) : fmtShort(o.end)) : ""}</span>
+    </button>`;
+  return `<section class="os" aria-labelledby="osTitle">
+    <div class="os-head"><p class="os-kick">The off-season</p><h2 id="osTitle">${first ? `Racing returns in ${esc(dd(first.start))}` : "Still racing this month"}</h2>
+      <p class="os-sub">${first ? `First back on track: ${esc(first.label)}, ${esc(first.name)}, on ${esc(fmtDay.format(first.start))}. Every season opener we follow, counting down:` : ""}</p></div>
+    ${openers.length ? `<div class="os-grid">${openers.slice(0, 6).map(card).join("")}</div>${openers.length > 6 ? `<details class="g-more os-more"><summary class="btn">Show ${openers.length - 6} more openers</summary><div class="os-grid">${openers.slice(6).map(card).join("")}</div></details>` : ""}` : ""}
+    ${racing.length ? `<div class="wk-more"><h3 class="h4">Still racing before the new year</h3><div class="wk-rows">${racing.map(worldRow).join("")}</div></div>` : ""}
+    ${champs.length ? `<div class="os-champs"><h3 class="h4">${SEASON} champions</h3><ul>${champs.map(([s, c]) => `<li class="${s}">${plate(s, 18)}<span>${esc(c)}</span></li>`).join("")}</ul><a class="tlink" href="/recap/">${SEASON} season in review →</a></div>` : ""}
+  </section>`;
+}
 function renderWeekend(){
   const wk = weekendEvents();
   const el = document.getElementById("weekendTop");
@@ -3404,6 +3481,7 @@ function renderWeekend(){
     </section>
     ${marqueeHTML()}
     ${startCardHTML()}
+    ${offseasonHTML()}
     <section class="feat-sec" aria-label="Featured race">
       <div class="hh-meta"><p class="fine hh-tz">${tzLine()}</p><p class="fine hh-credit" aria-live="off"></p></div>
       ${featHTML(feat)}

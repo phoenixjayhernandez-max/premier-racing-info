@@ -1,0 +1,75 @@
+{
+  "id": "superformula",
+  "season": "2026",
+  "updated": "2026-11-30",
+  "sources": [
+    ["Super Formula official standings", "https://superformula.net/sf3/driver_taxonomy/2026/?standings="],
+    ["Wikipedia: 2026 Super Formula Championship", "https://en.wikipedia.org/wiki/2026_Super_Formula_Championship", "CC BY-SA 4.0"],
+    ["Autosport: Suzuka Round 11 report", "https://www.autosport.com/super-formula/news/super-formula-suzuka-ohta-takes-title-in-dramatic-fashion-as-iwasa-wins-opener/10876358/"],
+    ["Honda Racing: Suzuka Round 12 report", "https://honda.racing/super-formula/post/sf-2026-rd12-race"]
+  ],
+  "calendar": [
+    { "rd": "1–2", "name": "Motegi", "circuit": "Mobility Resort Motegi", "location": "Motegi, Tochigi, Japan", "start": "2026-04-04", "end": "2026-04-05",
+      "winner": "R1 Kakunoshin Ohta · R2 Kakunoshin Ohta", "pole": "R1 Ayumu Iwasa · R2 Kakunoshin Ohta",
+      "note": "Race 1 red-flagged; half points awarded" },
+    { "rd": "3", "name": "Autopolis", "circuit": "Autopolis", "location": "Hita, Oita, Japan", "start": "2026-04-25", "end": "2026-04-25",
+      "cancelled": true, "note": "Called off for heavy rain; Round 3 was run at Fuji on July 19" },
+    { "rd": "4–5", "name": "Suzuka", "circuit": "Suzuka International Racing Course", "location": "Suzuka, Mie, Japan", "start": "2026-05-23", "end": "2026-05-24",
+      "winner": "R4 Sacha Fenestraz · R5 Nirei Fukuzumi", "pole": "R4 Ayumu Iwasa · R5 Nirei Fukuzumi" },
+    { "rd": "6, 3, 7", "name": "Fuji", "circuit": "Fuji Speedway", "location": "Oyama, Shizuoka, Japan", "start": "2026-07-18", "end": "2026-07-19",
+      "winner": "R6 Kakunoshin Ohta · R3 Igor Omura Fraga · R7 Kakunoshin Ohta", "pole": "R6 Zak O'Sullivan · R3 Ayumu Iwasa · R7 Tomoki Nojiri",
+      "note": "Three races: the rained-off Autopolis round (R3) was added here, shortened to 25 laps with reduced points" },
+    { "rd": "8", "name": "SUGO", "circuit": "Sportsland SUGO", "location": "Shibata, Miyagi, Japan", "start": "2026-08-09", "end": "2026-08-09",
+      "winner": "Nirei Fukuzumi", "pole": "Tomoki Nojiri" },
+    { "rd": "9–10", "name": "Fuji", "circuit": "Fuji Speedway", "location": "Oyama, Shizuoka, Japan", "start": "2026-10-10", "end": "2026-10-11",
+      "winner": "R9 Igor Omura Fraga · R10 Ayumu Iwasa", "pole": "R9 Igor Omura Fraga · R10 Igor Omura Fraga" },
+    { "rd": "11–12", "name": "Suzuka (finale)", "circuit": "Suzuka International Racing Course", "location": "Suzuka, Mie, Japan", "start": "2026-11-21", "end": "2026-11-22",
+      "winner": "R11 Ayumu Iwasa · R12 Tomoki Nojiri", "pole": "R11 Ayumu Iwasa · R12 Tomoki Nojiri",
+      "note": "Ohta clinched the title with second place in Round 11",
+      "results": [
+        { "title": "Round 11 race (top 5)", "rows": [
+          ["1", "1", "Ayumu Iwasa", "Team Mugen Autobacs", "56:58.134"],
+          ["2", "6", "Kakunoshin Ohta", "Docomo Team Dandelion Racing", "+1.321"],
+          ["3", "16", "Tomoki Nojiri", "Team Mugen Autobacs", "+1.909"],
+          ["4", "5", "Tadasuke Makino", "Docomo Team Dandelion Racing", "+5.886"],
+          ["5", "7", "Kamui Kobayashi", "KDDI TGMGP TGR-DC", "+6.837"] ] }
+      ] }
+  ],
+  "champions": [["Drivers", "Kakunoshin Ohta", "Docomo Team Dandelion Racing, 153 pts"]],
+  "standingsNote": "Final standings, top 5 from the official site. The rest of the table is added once the official results are checked.",
+  "standings": [
+    { "title": "Drivers", "rows": [
+      ["Kakunoshin Ohta", "Docomo Team Dandelion Racing", 153],
+      ["Ayumu Iwasa", "Team Mugen Autobacs", 124.5],
+      ["Igor Omura Fraga", "Ponos Nakajima Racing", 79],
+      ["Nirei Fukuzumi", "NTT Docomo Business Rookie", 73],
+      ["Tomoki Nojiri", "Team Mugen Autobacs", 70.5] ] }
+  ],
+  "entriesTitle": "2026 drivers",
+  "entries": [
+    ["1", "Ayumu Iwasa", "Team Mugen Autobacs", "Honda"],
+    ["16", "Tomoki Nojiri", "Team Mugen Autobacs", "Honda"],
+    ["3", "Luke Browning", "Realize Kondo Racing", "Toyota"],
+    ["4", "Ukyo Sasahara", "Realize Kondo Racing", "Toyota"],
+    ["5", "Tadasuke Makino", "Docomo Team Dandelion Racing", "Honda"],
+    ["6", "Kakunoshin Ohta", "Docomo Team Dandelion Racing", "Honda"],
+    ["7", "Kamui Kobayashi", "KDDI TGMGP TGR-DC", "Toyota"],
+    ["28", "Rikuto Kobayashi", "KDDI TGMGP TGR-DC", "Toyota"],
+    ["8", "Kenta Yamashita", "KCMG", "Toyota"],
+    ["9", "Seita Nonaka (R1–5) / Giuliano Alesi (R6–12)", "KCMG", "Toyota"],
+    ["10", "\"Juju\"", "Hazama Ando Triple Tree Racing", "Honda"],
+    ["12", "Syun Koide", "ThreeBond Racing", "Honda"],
+    ["14", "Nirei Fukuzumi", "NTT Docomo Business Rookie", "Toyota"],
+    ["19", "Zak O'Sullivan (R1–10) / Tokiya Suzuki (R11–12)", "Team Impul", "Toyota"],
+    ["22", "Nobuharu Matsushita", "Delightworks Racing", "Honda"],
+    ["36", "Sho Tsuboi", "Vantelin Team TOM'S", "Toyota"],
+    ["37", "Sacha Fenestraz", "Vantelin Team TOM'S", "Toyota"],
+    ["38", "Sena Sakaguchi (Kazuhisa Urabe, R9–10)", "Sanki Vertex Partners Cerumo・Inging", "Toyota"],
+    ["39", "Toshiki Oyu", "Sanki Vertex Partners Cerumo・Inging", "Toyota"],
+    ["50", "Yuto Nomura", "San-Ei Gen with B-Max", "Honda"],
+    ["53", "Charlie Wurz", "Team Goh", "Toyota"],
+    ["64", "Ren Sato", "Ponos Nakajima Racing", "Honda"],
+    ["65", "Igor Omura Fraga", "Ponos Nakajima Racing", "Honda"],
+    ["97", "Roman Staněk", "Navikuru Buzz MK Racing", "Toyota"]
+  ]
+}
