@@ -1463,6 +1463,35 @@ main{max-width:1200px}
 .os-champs li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:900px){ .os-grid{grid-template-columns:repeat(6,minmax(0,1fr))} }
 @media (max-width:640px){ .os-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .os-champs ul{grid-template-columns:repeat(2,minmax(0,1fr))} .os-champs li{font-size:.8rem;padding:7px 8px} .os-card{min-height:138px} .os-cd b{font-size:2rem} }
+
+/* ---- Videos (Nov 30, 2026) ---- */
+.hh-videos{background:var(--band);position:relative;overflow:hidden}
+.hh-videos .hv-bg{position:absolute;inset:0;z-index:-1;background:center 35%/cover no-repeat;filter:saturate(1.1)}
+.hh-videos::after{background:linear-gradient(90deg,var(--band) 0%,color-mix(in oklab,var(--band) 82%,transparent) 50%,color-mix(in oklab,var(--band) 35%,transparent) 100%)}
+.hh-videos .hh-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0;border-radius:var(--r)}
+.vcard:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.vthumb{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:inset 0 -3px 0 var(--c)}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.vcard:hover .vthumb img{transform:scale(1.04)}
+.vplay{position:absolute;left:8px;bottom:9px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.7);color:#fff;font-size:.85rem;padding-left:2px}
+.vmeta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vser{font-family:var(--display);font-weight:800;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in oklab,var(--c) 75%,var(--color-ink))}
+.vtitle{font-weight:700;font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vsub{font-size:.78rem;color:var(--sub);margin:0}
+.vsub a{color:inherit}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--space-md) var(--space-sm);margin-top:var(--space-lg)}
+.vg-sheet{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:var(--space-sm)}
+.vrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:var(--space-sm);overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;scroll-snap-type:x proximity}
+.vrow .vcard{scroll-snap-align:start}
+.vid-home:empty{display:none}
+.vfeat{margin-top:var(--space-md);scroll-margin-top:calc(var(--top-h,96px) + 8px)}
+.vfeat .vf-frame{margin-top:0;box-shadow:0 18px 40px -24px oklch(16% 0.08 260 / .8)}
+.vf-start img{width:100%;height:100%;object-fit:cover;display:block}
+.vf-meta{margin-top:var(--space-sm)}
+.vf-title{margin:2px 0 4px;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.25}
+@media (min-width:1000px){ .vfeat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-lg);align-items:start} .vf-meta{margin-top:0} }
+@media (max-width:640px){ .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md) var(--space-xs)} .vrow{grid-auto-columns:72%} .vtitle{font-size:.86rem} .vg-sheet{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -1481,6 +1510,7 @@ main{max-width:1200px}
       <button class="tab" role="tab" id="t-standings" aria-controls="v-standings" aria-selected="false">Standings</button>
       <button class="tab" role="tab" id="t-series" aria-controls="v-series" aria-selected="false">Series</button>
       <button class="tab" role="tab" id="t-tickets" aria-controls="v-tickets" aria-selected="false">Tickets</button>
+      <button class="tab" role="tab" id="t-videos" aria-controls="v-videos" aria-selected="false">Videos</button>
       <button class="tab" role="tab" id="t-esports" aria-controls="v-esports" aria-selected="false">eSports</button>
     </nav>
   </div>
@@ -1533,6 +1563,12 @@ main{max-width:1200px}
     <div class="chips" id="dirChips" role="toolbar" aria-label="Type of racing"></div>
     <p class="asof" id="dirAsof"></p>
     <div id="dirBody"></div>
+  </section>
+
+  <section class="view" id="v-videos" role="tabpanel" aria-labelledby="t-videos" hidden>
+    <div class="hh-band sm hh-videos" data-hero="videos"><div class="hv-bg" aria-hidden="true"></div><div class="hh-copy"></div></div>
+    <div class="chips" id="vidChips" role="toolbar" aria-label="Series"></div>
+    <div id="vidBody"></div>
   </section>
 
   <section class="view" id="v-esports" role="tabpanel" aria-labelledby="t-esports" hidden>
@@ -2618,8 +2654,97 @@ function schedHTML(id, compact, lit = true){
 }
 // Race highlights: the official video plays here (privacy-enhanced, loads only when tapped), or a YouTube search for this race
 function hlSearch(e){ return "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${e.start.getFullYear()} ${e.name} ${SERIES_FULL[e.series]} race highlights`); }
+// ---------- Videos: official race highlights collected every 30 min into videos.json (tools/fetch-videos.mjs) ----------
+// Played with YouTube's own player (youtube-nocookie), loaded only when someone taps play.
+let VIDEOS = null, vidFilter = "all", vidPlay = null;
+const ytThumb = (id, q = "mqdefault") => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${q}.jpg`;
+const ytFrame = (id, title) => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+function vidSeries(x){ const w = x.tags.map(worldById).filter(Boolean)[0]; return w ? { name: w.short || w.name, cls: w.app || DISC_CLS[w.discipline] || "d-mo" } : { name: x.ch, cls: "d-mo" }; }
+const vidTitle = t => t.replace(/\s*\|\s*/g, " · ").replace(/\s*#\w+/g, "");
+function vidCard(x, from){
+  const v = vidSeries(x);
+  return `<button type="button" class="vcard ${v.cls}" data-vid="${esc(x.id)}" data-vfrom="${from}" aria-label="Play ${esc(vidTitle(x.title))}">
+    <span class="vthumb"><img src="${ytThumb(x.id)}" alt="" loading="lazy" decoding="async" width="320" height="180" onerror="this.remove()"><span class="vplay" aria-hidden="true">▶</span></span>
+    <span class="vmeta"><span class="vser">${esc(v.name)}</span><span class="vtitle">${esc(vidTitle(x.title))}</span><span class="vsub">${esc(x.ch)} · ${ago(x.time)}</span></span>
+  </button>`;
+}
+function vidList(){
+  const L = (VIDEOS && VIDEOS.items) || [];
+  if (vidFilter === "all") return L;
+  if (vidFilter === "mine") return L.filter(isForMe);
+  return L.filter(x => x.tags.includes(vidFilter));
+}
+function renderVideos(){
+  const chipsEl = document.getElementById("vidChips"), body = document.getElementById("vidBody");
+  const home = document.getElementById("vidHome"); if (home) home.innerHTML = homeVideosHTML();
+  if (!chipsEl || !body) return;
+  const L = (VIDEOS && VIDEOS.items) || [];
+  if (!L.length) { chipsEl.innerHTML = ""; body.innerHTML = `<div class="empty" style="margin-top:14px">${VIDEOS ? "Highlights are on their way. New videos from the official series channels show up here within 30 minutes of being posted." : "Loading highlights…"}</div>`; return; }
+  const counts = {}; L.forEach(x => x.tags.forEach(t => { if (worldById(t)) counts[t] = (counts[t] || 0) + 1; }));
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([t]) => t);
+  const mine = L.filter(isForMe).length;
+  if (vidFilter !== "all" && vidFilter !== "mine" && !counts[vidFilter]) vidFilter = "all";
+  chipsEl.innerHTML = [["all", "All"]].concat(mine ? [["mine", "★ For you"]] : [], top.map(t => [t, worldById(t).short || worldById(t).name]))
+    .map(([v, l]) => `<button class="chip txt" data-vidf="${esc(v)}" aria-pressed="${vidFilter === v}">${esc(l)}</button>`).join("");
+  const list = vidList(), f = list.find(x => x.id === vidPlay) || L.find(x => x.id === vidPlay) || list[0];
+  if (!f) { body.innerHTML = `<div class="empty" style="margin-top:14px">No highlights for this series in the last 45 days.</div>`; return; }
+  const v = vidSeries(f), playing = f.id === vidPlay;
+  body.innerHTML = `<section class="vfeat ${v.cls}" id="vidFeat" aria-label="Now playing">
+      <div class="hl-frame vf-frame">${playing ? ytFrame(f.id, f.title) : `<button class="hl-play vf-start" type="button" data-vid="${esc(f.id)}" data-vfrom="featured" aria-label="Play ${esc(vidTitle(f.title))}"><img src="${ytThumb(f.id, "hqdefault")}" alt="" loading="lazy" onerror="this.remove()"><span class="hl-btn" aria-hidden="true">▶</span></button>`}</div>
+      <div class="vf-meta"><span class="vser">${esc(v.name)}</span><h2 class="vf-title">${esc(vidTitle(f.title))}</h2>
+      <p class="vsub">${esc(f.ch)} · ${ago(f.time)} · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(f.id)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p></div>
+    </section>
+    <div class="vgrid">${list.filter(x => x !== f).slice(0, 60).map(x => vidCard(x, "tab")).join("")}</div>
+    <p class="fine">Official highlights from the series' own YouTube channels (F1, NASCAR, IndyCar, MotoGP, IMSA, WEC, GT World, Formula E, WRC, WorldSBK, Supercross and NHRA), played with YouTube's player. New videos appear within 30 minutes.</p>`;
+}
+function homeVideosHTML(){
+  const L = (VIDEOS && VIDEOS.items) || []; if (!L.length) return "";
+  const mine = L.filter(isForMe), pick = (mine.length >= 3 ? mine : L).slice(0, 8);
+  return `<div class="sec-head"><h2>${mine.length >= 3 ? "Highlights for you" : "Latest highlights"}</h2><button class="tlink" data-gotab="videos">All videos</button></div>
+    <div class="vrow">${pick.map(x => vidCard(x, "home")).join("")}</div>`;
+}
+function seriesVideosHTML(id){
+  const list = ((VIDEOS && VIDEOS.items) || []).filter(x => x.tags.includes(id)).slice(0, 12);
+  return list.length ? `<section class="card"><h3>Latest highlights</h3><div class="vgrid vg-sheet">${list.map(x => vidCard(x, "series")).join("")}</div><p class="fine">From ${esc([...new Set(list.map(x => x.ch))].join(", "))} on YouTube.</p></section>` : "";
+}
+// The race's own highlights, once the official channel posts them: same series, posted within 4 days of the race,
+// a place word from the race in the title, and not a practice, qualifying or sprint video.
+function autoHighlight(e){
+  if (!VIDEOS || phase(e) === "future") return null;
+  const wid = APP_TO_WORLD[e.series] || e.series, end = +e.end;
+  const words = `${e.name} ${e.location} ${e.circuit}`.split(/[\s,()–-]+/).filter(w => w.length >= 4 && !/^(grand|prix|race|circuit|international|speedway|raceway|motor|park|autodromo|autódromo|street|streets|round|hours?|challenge|series|finale)$/i.test(w));
+  const v = VIDEOS.items.find(x => x.tags.includes(wid) && Date.parse(x.time) >= end - 86400000 && Date.parse(x.time) <= end + 4 * 86400000
+    && !/qualif|practice|\bFP\d|sprint|shootout|warm.?up|pole/i.test(x.title) && words.some(w => x.title.toLowerCase().includes(w.toLowerCase())));
+  return v ? [v.id, v.ch] : null;
+}
+function loadVideos(){
+  fetch("videos.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : { items: [] }).then(d => {
+    const was = JSON.stringify((VIDEOS && VIDEOS.items || []).slice(0, 3));
+    VIDEOS = d && d.items ? d : { items: [] };
+    if (was !== JSON.stringify(VIDEOS.items.slice(0, 3)) || !document.getElementById("vidBody").innerHTML) {
+      renderVideos();
+      if (showTab.cur === "videos") { const b = document.querySelector("#v-videos .hh-band[data-hero]"); if (b) tabHero("videos", b); }
+    }
+  }).catch(() => { VIDEOS = { items: [] }; renderVideos(); });
+}
+document.addEventListener("click", ev => {
+  const f = ev.target.closest && ev.target.closest("[data-vidf]");
+  if (f) { vidFilter = f.dataset.vidf; vidPlay = null; renderVideos(); track("video_filter", { series: vidFilter }); return; }
+  const b = ev.target.closest && ev.target.closest("[data-vid]"); if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const id = b.dataset.vid, from = b.dataset.vfrom || "", x = ((VIDEOS && VIDEOS.items) || []).find(v => v.id === id);
+  track("video_play", { id, from, series: x ? x.tags[0] || "" : "" });
+  if (b.closest("#sheet")) { // inside a series sheet: play in place
+    const w = document.createElement("div"); w.className = "hl-frame"; w.innerHTML = ytFrame(id, x ? x.title : "Highlights"); b.replaceWith(w); return;
+  }
+  vidPlay = id;
+  if (showTab.cur !== "videos") showTab("videos");
+  renderVideos();
+  const ft = document.getElementById("vidFeat");
+  if (ft) ft.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}, true);
 function highlightsHTML(e){
-  const h = HIGHLIGHTS[e.id];
+  const h = HIGHLIGHTS[e.id] || autoHighlight(e);
   if (h) return `<section class="card hl"><h3>Race highlights</h3><button class="hl-play" type="button" data-yt="${esc(h[0])}" aria-label="Play ${esc(e.name)} highlights"><img src="https://i.ytimg.com/vi/${esc(h[0])}/hqdefault.jpg" alt="" loading="lazy"><span class="hl-btn" aria-hidden="true">▶</span></button><p class="fine">Video: ${esc(h[1])} on YouTube. <a href="https://www.youtube.com/watch?v=${esc(h[0])}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">Open on YouTube</a></p></section>`;
   return `<section class="card hl"><h3>Race highlights</h3><div class="mine" style="margin:8px 0 0"><a class="btn watch ${e.series}" href="${hlSearch(e)}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">Watch highlights on YouTube</a></div><p class="fine">Opens YouTube with this race's highlights from the official channels.</p></section>`;
 }
@@ -3489,6 +3614,7 @@ function renderWeekend(){
       ${(() => { const W = worldThisWeekend(); return W.length ? `<div class="wk-more"><h2 class="h4">${wk.length ? "More racing this weekend" : `Racing this weekend, ${wkendSpan()}`}</h2><div class="wk-rows">${W.slice(0, 4).map(worldRow).join("")}</div>${W.length > 4 ? `<details class="g-more"><summary class="btn">Show ${W.length - 4} more series</summary><div class="wk-rows">${W.slice(4).map(worldRow).join("")}</div></details>` : ""}</div>` : ""; })()}
     </section>
     ${recapHTML()}
+    <section class="sec vid-home" id="vidHome" aria-label="Latest highlights">${homeVideosHTML()}</section>
     ${p27PromoHTML()}
     ${galleryHTML()}
     ${tickerHTML()}
@@ -4238,7 +4364,7 @@ function openWorld(id){
   h += `</div><p class="fine">Info checked ${esc((window.WORLD && window.WORLD.asof) || "")}${x.source ? `. <a href="${esc(x.source)}" target="_blank" rel="noopener" style="color:inherit">source</a>` : ""}. Dates and TV deals can change; check the official site.</p></section>`;
   const P = x.app && STATS[x.app] ? seriesHubHTML(x.app) : null;
   const wrap = t => `<div class="${x.app || ""}">${t}</div>`;
-  const news = seriesNewsHTML(x.id, 15);
+  const news = seriesNewsHTML(x.id, 15), vids = seriesVideosHTML(x.id);
   const D = SDATA[x.id];
   if (D === undefined) loadSData(x.id);
   const racing = `<section class="card"><h3>The racing</h3><dl class="kv">${row(x.discipline.startsWith("Moto") ? "Bikes" : "Cars", x.cars)}${row("Races in", x.region)}${row("Level", x.level)}</dl></section>`;
@@ -4255,6 +4381,7 @@ function openWorld(id){
     if (S.stand) panes.push(["stand", "Standings", S.stand + S.src]);
     if (S.entries) panes.push(["drivers", x.discipline.startsWith("Moto") ? "Riders" : "Drivers", S.entries + S.src]);
   }
+  if (vids) panes.push(["videos", "Videos", vids]);
   if (news) panes.push(["news", "News", news]);
   const startPane = panes.some(p => p[0] === worldPane) ? worldPane : "overview";
   const bar = panes.length > 1 ? `<div class="subtabs" role="tablist">${panes.map(p => `<button role="tab" data-pane="${p[0]}" aria-selected="${p[0] === startPane}">${p[1]}</button>`).join("")}</div>` : "";
@@ -4995,6 +5122,7 @@ const GUIDE_TABS = [
   ["standings", "🏆", "Standings", "Points tables and results for each championship."],
   ["series", "🗂️", "Series", "Every series we cover, from F1 to grassroots. Tap one to see what it is, when it races and how to watch."],
   ["tickets", "🎟️", "Tickets", "Races near you and where to buy tickets."],
+  ["videos", "▶️", "Videos", "Official race highlights from the series' own channels, played right here. Filter by series."],
   ["esports", "🎮", "eSports", "Pro sim racing championships, where to watch them and how to race yourself."]
 ];
 function openGuide(){
@@ -5476,6 +5604,14 @@ function tabHero(n, band){
     for (const x of PHOTO_POOL) { const d = picDisc(x.tags[0]); if (!seen.has(d)) { seen.add(d); order.push(x.tags[0]); } }
     return order;
   }
+  if (n === "videos") {
+    const L = (VIDEOS && VIDEOS.items) || [], x = L[0], wk = L.filter(v => Date.now() - Date.parse(v.time) < 7 * 86400000).length;
+    const bg = band.querySelector(".hv-bg"); if (bg) bg.style.backgroundImage = x ? `url("${ytThumb(x.id, "hqdefault")}")` : "";
+    c.innerHTML = `<p class="hh-kick">Videos · official highlights</p><h2 class="hh-title">${x ? esc(x.title.replace(/\s*\|\s*/g, " · ")) : "Race highlights"}</h2>
+      <p class="lead">${x ? `${esc(x.ch)}, ${ago(x.time)}. ` : ""}Highlights from the series' own YouTube channels, played right here.</p>
+      ${figs([[wk, "new this week"], [new Set(L.map(v => v.ch)).size || 11, "official channels"], [L.length, "videos"]])}`;
+    return [];
+  }
   if (n === "esports") {
     const ev = esEvents(), live = ev.filter(e => e.ph === "now"), pro = ev.find(e => e.pro) || ev[0];
     const champs = ESPORTS.series.filter(x => x.champs.length).length, d = pro ? dayDiff(t, pro.s) : 0;
@@ -5499,7 +5635,7 @@ function showTab(name){
   if (showTab.cur && showTab.cur !== name) track("tab_view", { tab: name });
   const changed = showTab.cur !== name; showTab.cur = name;
   if (changed) tabNav(name);
-  for (const n of ["weekend","calendar","standings","series","tickets","esports"]) {
+  for (const n of ["weekend","calendar","standings","series","tickets","videos","esports"]) {
     document.getElementById("t-" + n).setAttribute("aria-selected", n === name);
     document.getElementById("v-" + n).hidden = n !== name;
   }
@@ -5626,7 +5762,7 @@ window.addEventListener("popstate", ev => {
   try {
     if (!document.getElementById("sheetBg").hidden && !st.sheet) { sheetInHistory = false; sheetQs = ""; closeRace(); }
     const tab = st.tab || (location.hash || "").slice(1) || "weekend";
-    if (["weekend","calendar","standings","series","tickets","esports"].includes(tab) && tab !== showTab.cur) showTab(tab);
+    if (["weekend","calendar","standings","series","tickets","videos","esports"].includes(tab) && tab !== showTab.cur) showTab(tab);
     if (st.sheet && document.getElementById("sheetBg").hidden) { // Forward into a sheet: reopen it if it has a link
       const q = new URLSearchParams(location.search);
       sheetInHistory = true; sheetTabMoved = false; // this entry already exists; don't push another
@@ -5639,12 +5775,13 @@ window.addEventListener("popstate", ev => {
 renderAll();
 initAccounts();
 loadNews();
+loadVideos();
 pushInit();
-setInterval(loadNews, 15 * 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) loadNews(); });
+setInterval(() => { loadNews(); loadVideos(); }, 15 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadNews(); loadVideos(); } });
 (() => {
   const h = (location.hash || "").slice(1);
-  const TABS = ["weekend","calendar","standings","series","tickets","esports"];
+  const TABS = ["weekend","calendar","standings","series","tickets","videos","esports"];
   let t = TABS.includes(h) ? h : h === "recap" ? "weekend" : null;
   if (!t) try { t = localStorage.getItem(KEY + "-tab"); } catch(e){}
   showTab(TABS.includes(t) ? t : "weekend");

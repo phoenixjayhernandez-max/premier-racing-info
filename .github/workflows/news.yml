@@ -23,12 +23,14 @@ jobs:
           node-version: 20
       - name: Collect headlines
         run: node tools/fetch-news.mjs
+      - name: Collect highlight videos
+        run: node tools/fetch-videos.mjs || echo "Video fetch failed; keeping the old videos.json"
       - name: Save if anything changed
         run: |
-          if [ -n "$(git status --porcelain news.json)" ]; then
+          if [ -n "$(git status --porcelain news.json videos.json)" ]; then
             git config user.name "news-bot"
             git config user.email "news-bot@users.noreply.github.com"
-            git add news.json
+            git add news.json $( [ -f videos.json ] && echo videos.json )
             git commit -m "Update news"
             # Several robots save at the same moment; retry a few times instead of failing
             for i in 1 2 3 4 5; do

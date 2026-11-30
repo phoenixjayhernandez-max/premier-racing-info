@@ -24,6 +24,7 @@ Free race-weekend site/PWA at https://premierracinginfo.com (GitHub Pages, Cloud
 - Regenerate icons, favicon and share image with `python3 tools/make-icons.py`; bump `og.png?v=N` in index.html and build-pages.mjs when the share image changes.
 
 ## Race highlights (Nov 26, 2026)
+- `videos.json` + `tools/fetch-videos.mjs`: official race highlights from 12 verified YouTube channels (IDs checked Nov 30, 2026), fetched every 30 min with the news (`news.yml`). Highlights only (title filter), no shorts, kept 45 days, tagged with world.js ids using `tools/series-rules.mjs` (shared with fetch-news). A feed whose channel name doesn't match is skipped. Shown in the Videos tab (`/#videos`), the home "Latest highlights" row, a Videos tab in each series sheet, and race sheets (`autoHighlight()` finds the race's own video when `HIGHLIGHTS` has none). Static `/videos/` page is rebuilt daily. To add a channel: open youtube.com/channel/<ID>, confirm the name, add a line to `CHANNELS`.
 - `HIGHLIGHTS` in index.html: "race id": ["YouTube video id", "channel"], official series channel or US broadcaster only, confirmed with `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`. With an id, race sheets play it in place (youtube-nocookie, loads on tap) and race pages embed it; without one they show a "Watch highlights on YouTube" search button. check-site section 2 lists big-series races from the last 10 days with no video.
 
 ## Race share images and results titles (Nov 27, 2026)
