@@ -42,14 +42,14 @@ jobs:
         run: node tools/check-site.mjs --write > /dev/null
       - name: Save if anything changed
         run: |
-          git add -A icons/races races series tracks calendar/index.html watch tickets texas races-in about privacy terms 404.html sitemap.xml robots.txt hero.js llms.txt index.html STATUS.md
+          git add -A icons/races races series tracks calendar/index.html watch tickets texas races-in about videos esports recap teams privacy terms 404.html sitemap.xml robots.txt hero.js llms.txt index.html STATUS.md
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "pages-bot"
           git config user.email "pages-bot@users.noreply.github.com"
           git commit -m "Rebuild search pages"
           # Several robots save at the same moment; retry a few times instead of failing
           for i in 1 2 3 4 5; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
             sleep $((RANDOM % 15 + 5))
           done
           exit 1
