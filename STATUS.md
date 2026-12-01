@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-11-30 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-01 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -8,7 +8,7 @@ Checked 2026-11-30 by `node tools/check-site.mjs`. Sections are in the order we 
 | 2 | Results & picks | ⚠️ 3 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ⚠️ 1 |
-| 5 | Watch | ⚠️ 1 |
+| 5 | Watch | ⚠️ 4 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
@@ -87,12 +87,15 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 ## 4. Series directory
 _All 109 series: status, champion or leader, next round, season dates (world.js)_
 
-- [ ] Directory last researched Nov 22, 2026 (8 days ago)
+- [ ] Directory last researched Nov 22, 2026 (9 days ago)
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
 - [ ] Old start times to clear from WORLD_TIMES: supercars, nascar-brasil, moto3, moto2
+- [ ] TCR S. America races this weekend (El Pinar, Uruguay (finale) · Dec 5–6) with no start time
+- [ ] TC races this weekend (Gran Premio Coronación, La Plata (finale) · Dec 5–6) with no start time
+- [ ] Lemons races this weekend (Arse-Freeze-Apalooza, Sonoma Raceway · Dec 5–6 (Road Atlanta Dec 12–13)) with no start time
 
 <details><summary>Up to date (14)</summary>
 
@@ -142,7 +145,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.1 hours ago (600 headlines)
+- News last collected 0.4 hours ago (600 headlines)
 
 </details>
 
@@ -166,7 +169,7 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 
 <details><summary>Up to date (6)</summary>
 
-- eSports tab last checked 2026-11-26 (4 days ago)
+- eSports tab last checked 2026-11-26 (5 days ago)
 - 4 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
