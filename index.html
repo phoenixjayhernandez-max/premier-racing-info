@@ -3120,7 +3120,7 @@ function openCredits(){
   const sheet = document.getElementById("sheet");
   sheet.innerHTML = `<div class="sh-head" style="--c:var(--rule)"><div><h2 id="sheetTitle">Photo credits</h2><div class="m">Every photo on this site, who took it and its licence</div></div><button class="close" id="sheetClose" aria-label="Close">×</button></div>
     ${PHOTO_POOL.length ? `<ul class="credits">${PHOTO_POOL.map(x => `<li><span class="cr-pic" style="background-image:url('${esc(sized(x.img, 60).replace(/'/g, "%27"))}')"></span><span>${x.page ? `<a href="${esc(x.page)}" target="_blank" rel="noopener">${esc(x.by || "Unknown")}</a>` : esc(x.by)}<br><small>${esc(x.own ? "Used with permission" : x.lic + ", via Wikimedia Commons")}</small></span></li>`).join("")}</ul>` : `<p class="fine">Photos are loading. Try again in a moment.</p>`}
-    <p class="fine">Photos come from Wikimedia Commons and, when Commons has none for a series, from Flickr and other open archives found through Openverse. All are free to use under the licence shown; follow each link for the original. Track photos in race and series pages come from Wikipedia under free licences and are credited on the photo. Track maps are the layout diagrams from each circuit's Wikipedia article (Wikimedia Commons, free licences), credited under the map. To ask for a photo to be removed, use the contact on the About page.</p>`;
+    <p class="fine">Photos come from Wikimedia Commons and, when Commons has none for a series, from Flickr and other open archives found through Openverse. All are free to use under the licence shown; follow each link for the original. Track photos in race and series pages come from Wikipedia under free licences and are credited on the photo. Track maps are the layout diagrams from each circuit's Wikipedia article (Wikimedia Commons, free licences), credited under the map. The alert sound was made with ElevenLabs (elevenlabs.io). To ask for a photo to be removed, use the contact on the About page.</p>`;
   lastFocus = document.activeElement; document.getElementById("sheetBg").hidden = false; document.body.style.overflow = "hidden"; sheet.scrollTop = 0;
 }
 document.addEventListener("click", ev => { if (ev.target.closest("[data-credits]")) { ev.preventDefault(); openCredits(); } });
@@ -4548,6 +4548,14 @@ try { pushPrefs = Object.assign(pushPrefs, JSON.parse(localStorage.getItem(PKEY)
 if (!pushPrefs.level) pushPrefs.level = {};
 if (!Array.isArray(pushPrefs.leads) || !pushPrefs.leads.length) pushPrefs.leads = [45];
 let pushSub = null, pushMsg = "";
+// Alert sound (rev + tire screech). Browsers can't put a custom sound on lock-screen alerts,
+// so it plays when an alert arrives while the site/app is open, and as a preview. Saved on this device only.
+let alertAudio = null;
+function playAlertSound(force){
+  if (!force && pushPrefs.sound === false) return;
+  try { alertAudio = alertAudio || new Audio("sounds/alert.mp3"); alertAudio.volume = 0.8; alertAudio.currentTime = 0; const pr = alertAudio.play(); if (pr) pr.catch(() => {}); } catch(e){}
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", ev => { if (ev.data && ev.data.type === "pri-alert") playAlertSound(); });
 const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 function b64ToBytes(b64){ const p = "=".repeat((4 - b64.length % 4) % 4); const s = atob((b64 + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...s].map(c => c.charCodeAt(0))); }
 async function pushRpc(fn, body){
@@ -4606,7 +4614,7 @@ async function pushEnable(){
     pushSub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC) });
     pushSeedFromMine();
     await pushSave();
-    if (!pushMsg) { pushMsg = "Alerts are on. You'll get them on your lock screen."; track("alerts_on", { series: pushPrefs.series.join(",") }); }
+    if (!pushMsg) { pushMsg = "Alerts are on. You'll get them on your lock screen."; playAlertSound(); track("alerts_on", { series: pushPrefs.series.join(",") }); }
   } catch(e) { pushMsg = "Couldn't turn on alerts on this device (" + (e.message || e) + ")."; }
   renderPush();
 }
@@ -4641,7 +4649,8 @@ function renderPush(){
   } else {
     const t = pushPrefs.types;
     const tog = (k, label, on) => `<label class="toggle" style="display:flex;margin:6px 0"><input type="checkbox" data-ptype="${k}" ${(on ? t[k] !== false : t[k]) ? "checked" : ""}> ${label}</label>`;
-    h += tog("week", "Weekend preview (Thursday) and results (Sunday night)", true) + tog("soon", "Starting soon <small class=\"fine\" style=\"margin:0 0 0 4px\">pick one or more</small>") + (t.soon !== false ? `<div class="pa-seg pa-lead" role="group" aria-label="When to send starting-soon alerts">${ALERT_LEADS.map(([v, l]) => `<button data-plead="${v}" aria-pressed="${pushPrefs.leads.includes(v)}">${l}</button>`).join("")}</div>` : "") + tog("live", "Race is live") + tog("result", "Results, pole and winners") + tog("news", "News about your favorite drivers and teams");
+    h += tog("week", "Weekend preview (Thursday) and results (Sunday night)", true) + tog("soon", "Starting soon <small class=\"fine\" style=\"margin:0 0 0 4px\">pick one or more</small>") + (t.soon !== false ? `<div class="pa-seg pa-lead" role="group" aria-label="When to send starting-soon alerts">${ALERT_LEADS.map(([v, l]) => `<button data-plead="${v}" aria-pressed="${pushPrefs.leads.includes(v)}">${l}</button>`).join("")}</div>` : "") + tog("live", "Race is live") + tog("result", "Results, pole and winners") + tog("news", "News about your favorite drivers and teams")
+      + `<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><label class="toggle" style="display:flex;margin:0"><input type="checkbox" id="pushSound" ${pushPrefs.sound !== false ? "checked" : ""}> Alert sound when the app is open</label><button class="btn" id="pushSoundTry" aria-label="Play the alert sound">▶ Play</button></div>`;
   }
   h += (pushSub ? "" : `<p class="fine" style="margin:12px 0 0"><b>Pick your series now.</b> They're saved on this phone and apply as soon as alerts are on.</p>`) + ps;
   if (pushSub) h += `<div class="mine" style="margin:10px 0 0"><button class="btn" id="pushOff">Turn off alerts</button></div>`;
@@ -4651,6 +4660,7 @@ function renderPush(){
 document.addEventListener("click", ev => {
   if (ev.target.closest("#pushOn")) { pushEnable(); return; }
   if (ev.target.closest("#pushOff")) { pushDisable(); return; }
+  if (ev.target.closest("#pushSoundTry")) { playAlertSound(true); return; }
   const ps = ev.target.closest("[data-pseries]");
   if (ps) { alertToggle(ps.dataset.pseries); renderPush(); return; }
   const pl = ev.target.closest("[data-plevel]");
@@ -4666,6 +4676,7 @@ document.addEventListener("click", ev => {
 document.addEventListener("change", ev => {
   const pt = ev.target.closest("[data-ptype]");
   if (pt) { pushPrefs.types[pt.dataset.ptype] = pt.checked; pushSave(); if (pt.dataset.ptype === "soon") renderPush(); }
+  if (ev.target.id === "pushSound") { pushPrefs.sound = ev.target.checked; try { localStorage.setItem(PKEY, JSON.stringify(pushPrefs)); } catch(e){} if (ev.target.checked) playAlertSound(true); track("alert_sound", { on: ev.target.checked }); }
   if (ev.target.id === "paMore" && ev.target.value) { alertToggle(ev.target.value, true); renderPush(); }
 });
 
