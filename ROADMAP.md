@@ -3,6 +3,7 @@
 Ideas and plans for later. Nothing here is being built yet unless it says so.
 
 ## Next up
+- Done Dec 1, 2026: alert sound (`sounds/alert.mp3`, toggle + preview in Lock screen alerts; plays when the app is open) and official live timing links (`TIMING` in index.html) in race sheets and the Live now strip. Links only; live data on the site itself would need a licence from the series or its timing provider (Al Kamel runs IMSA, WEC and SRO America timing).
 - Done Nov 30, 2026: Videos. Official race highlights from F1 (incl. F2/F3/F1 Academy), NASCAR, IndyCar, MotoGP, IMSA, WEC, GT World, Formula E, WRC, WorldSBK, Supercross and NHRA, collected every 30 min (videos.json). Videos tab with series filter and player, home row, series-sheet Videos tab, automatic highlights on race sheets, /videos/ page. Later: add Dakar and Supercars once their official channel IDs are confirmed.
 - Done Nov 28, 2026: start and finish times everywhere a session time shows (race sheets, weekend guide, calendar day panel, hero, Next up strip, Series-tab weekend rows, race pages, FAQ answers, schema endDate, .ics feeds). Practice/qualifying use published lengths; race finishes are estimates shown with ~. Set exact finishes in `SESSION_END`.
 - Done Nov 28, 2026: track maps. `tmap.js` shows the layout diagram from each circuit's Wikipedia article (Commons, free licences, credited) in race sheets, race pages and track pages. Hidden when a track has no free map. Cached per browser (`pri-tmap-v1`).

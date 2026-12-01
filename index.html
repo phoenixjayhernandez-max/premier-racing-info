@@ -1157,6 +1157,8 @@ main{max-width:1200px}
 .live-strip:not(.soon) .live-open b{font-weight:700}
 .live-strip:not(.soon) .live-watch{background:#D7261E;color:#fff;text-decoration:none;padding:6px 12px;border-radius:var(--radius-card);min-height:32px;display:inline-flex;align-items:center;gap:6px}
 .live-strip:not(.soon) .live-watch::before{content:"\25B6";font-size:.7em}
+.live-strip:not(.soon) .live-watch.live-timing{background:transparent;color:var(--band-ink);border:1px solid currentColor;margin-left:6px}
+.live-strip:not(.soon) .live-watch.live-timing::before{content:none}
 .live-strip:not(.soon) .live-watch:hover{background:#B51E17}
 .status.live,.state.live,.sched tr.nx .status.live,.g-row .state.live{display:inline-flex;align-items:center;gap:5px;background:#D7261E;color:#fff;border:0;border-radius:3px;padding:2px 8px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.75rem;vertical-align:middle}
 .status.live::before,.state.live::before,.sched tr.nx .status.live::before,.g-row .state.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:none;animation:livepulse 1.4s ease-in-out infinite}
@@ -2029,6 +2031,20 @@ const WATCH = {
   indy:[["FOX Sports / FS1","https://www.foxsports.com/",false,"TV and the FOX Sports app"]],
   motogp:[["FOX Sports / FS1","https://www.foxsports.com/",false,"FS1/FS2 and the FOX Sports app"]]
 };
+// Official live timing per series (link only: the data belongs to the series and its timing provider).
+// [label, url, free]. Checked Dec 1, 2026. Shown in race sheets and the Live now strip.
+const TIMING = {
+  f1: ["F1 live timing", "https://www.formula1.com/", false],
+  nascar: ["NASCAR live leaderboard", "https://www.nascar.com/", true],
+  indy: ["IndyCar live leaderboard", "https://www.indycar.com/", true],
+  imsa: ["IMSA live scoring", "https://scoring.imsa.com/", true],
+  pccna: ["IMSA live scoring", "https://scoring.imsa.com/", true],
+  mustang: ["IMSA live scoring", "https://scoring.imsa.com/", true],
+  wec: ["WEC live timing (FIAWEC+)", "https://www.fiawec.com/en/page/live-fiawec", false],
+  gtwc: ["GTWC America live timing", "https://www.gt-world-challenge-america.com/watch-live#live-timing", true],
+  motogp: ["MotoGP TimingPass", "https://timingpass.motogp.com/", false]
+};
+const timingBtn = (series, from) => { const t = TIMING[series]; return t ? `<a class="btn" href="${esc(t[1])}" target="_blank" rel="noopener" data-timing="${esc(series)}" data-from="${from}">⏱ ${esc(t[0])}${t[2] ? ` <span class="free">Free</span>` : ""}</a>` : ""; };
 // Session times in US Central, where known
 const SESSIONS = {
   // Added Nov 1, 2026 from the official schedules (UTC)
@@ -2620,7 +2636,7 @@ function liveNowHTML(){
   const L = liveSessions(), now = Date.now();
   if (L.length) return `<div class="live-strip" role="status" aria-live="polite"><span class="live-tag"><i aria-hidden="true"></i>Live now${L.length > 1 ? ` · ${L.length}` : ""}</span>${L.map(x => { const w = (WATCH[x.e.series] || [])[0];
     const sw = sessWatch(x.e.id, x.name);
-    return `<span class="live-item ${x.e.series}"><button class="live-open" data-open="${x.e.id}">${plate(x.e.series, 18)}<b>${esc(x.name)}</b> <span>${esc(x.e.name)}</span></button>${sw && (!x.support || sw[2]) ? `<a class="live-watch" href="${esc(sw[1])}" target="_blank" rel="noopener">${/schedule/i.test(sw[0]) ? esc(sw[0]) : "Watch on " + esc(sw[0])}</a>` : ""}</span>`; }).join("")}</div>`;
+    return `<span class="live-item ${x.e.series}"><button class="live-open" data-open="${x.e.id}">${plate(x.e.series, 18)}<b>${esc(x.name)}</b> <span>${esc(x.e.name)}</span></button>${sw && (!x.support || sw[2]) ? `<a class="live-watch" href="${esc(sw[1])}" target="_blank" rel="noopener">${/schedule/i.test(sw[0]) ? esc(sw[0]) : "Watch on " + esc(sw[0])}</a>` : ""}${!x.support && TIMING[x.e.series] ? `<a class="live-watch live-timing" href="${esc(TIMING[x.e.series][1])}" target="_blank" rel="noopener" data-timing="${x.e.series}" data-from="live_strip">⏱ Live timing</a>` : ""}</span>`; }).join("")}</div>`;
   // Nothing on track: the next start within 3 hours
   let nx = null;
   for (const e of events) { if (e.cancelled || phase(e) === "past") continue; for (const x of SESSIONS[e.id] || []) { const t = Date.parse(x[1]); if (!x[2] && t > now && t - now < 3 * 3600000 && (!nx || t < nx.t)) nx = { e, name: x[0], t }; } }
@@ -3123,6 +3139,7 @@ function openCredits(){
     <p class="fine">Photos come from Wikimedia Commons and, when Commons has none for a series, from Flickr and other open archives found through Openverse. All are free to use under the licence shown; follow each link for the original. Track photos in race and series pages come from Wikipedia under free licences and are credited on the photo. Track maps are the layout diagrams from each circuit's Wikipedia article (Wikimedia Commons, free licences), credited under the map. The alert sound was made with ElevenLabs (elevenlabs.io). To ask for a photo to be removed, use the contact on the About page.</p>`;
   lastFocus = document.activeElement; document.getElementById("sheetBg").hidden = false; document.body.style.overflow = "hidden"; sheet.scrollTop = 0;
 }
+document.addEventListener("click", ev => { const tm = ev.target.closest && ev.target.closest("a[data-timing]"); if (tm) track("live_timing_click", { series: tm.dataset.timing, from: tm.dataset.from }); });
 document.addEventListener("click", ev => { if (ev.target.closest("[data-credits]")) { ev.preventDefault(); openCredits(); } });
 function loadPhoto(el){
   const size = +(el.dataset.sz || 800), photoOnly = el.hasAttribute("data-photo");
@@ -4204,8 +4221,8 @@ function openRace(id){
       <a class="btn" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="sheet">Full race page</a><button class="btn" data-share="race:${e.id}">Share</button>${alertBtn(e.series, "Alerts for " + SERIES[e.series])}</div>`;
 
   if (!e.cancelled) {
-    h += `<section class="card"><h3>${ph === "past" ? "Watch the replay" : "Where to watch"}</h3><div class="mine" style="margin:8px 0 0">${watchButtons(c)}</div>
-      <p class="fine">Free means no subscription needed.</p>`;
+    h += `<section class="card"><h3>${ph === "past" ? "Watch the replay" : "Where to watch"}</h3><div class="mine" style="margin:8px 0 0">${watchButtons(c)}${ph !== "past" && !(WATCH[c] || []).some(w => /timing/i.test(w[0])) ? timingBtn(c, "sheet") : ""}</div>
+      <p class="fine">Free means no subscription needed.${ph !== "past" && TIMING[c] ? " Live timing opens on the official series site." : ""}</p>`;
     if (SESSIONS[e.id] && ph !== "past") h += `<h3 class="h4">Session times</h3><p class="fine" style="margin:0 0 6px">${tzLine()}</p>${schedHTML(e.id, false)}${wxTarget(e) ? `<p class="wx-line" data-wx="${e.id}" hidden></p>` : ""}<p class="fine">Daylight saving is handled automatically. Support races in grey. Times can change; check the official timetable on the day.</p>`;
     h += `</section>`;
   }
