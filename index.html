@@ -2890,8 +2890,8 @@ const PHOTO_NEED = {
   "nascar-brasil": [/NASCAR Bra[sz]il|Sprint Race/i], "nascar-mexico": [/NASCAR M[eé]xico|NASCAR Mexico/i],
   "wec": [/Le Mans|WEC|Hypercar|World Endurance/i, /Classic|Legend|European Le Mans|Asian Le Mans|Le Mans Cup|Historic|Bugatti Circuit|MotoGP/i],
   "imsa": [/IMSA|Daytona|Sebring|Petit Le Mans|GTP|WeatherTech/i, /NASCAR|ARCA|Bike|Motorcycle|Supercross/i],
-  "gtwc-europe": [/GT World Challenge|Blancpain|GT3|24 Hours of Spa|Spa 24/i, /GT4|Historic/i], "gtwc-america": [/GT World Challenge|GT3/i, /GT4/i],
-  "gtwc-asia": [/GT World Challenge|GT3/i, /GT4|GT500/i], "gtwc-australia": [/GT World Challenge|GT3|Bathurst 12/i, /GT4/i],
+  "gtwc-europe": [/GT World Challenge|Blancpain|GT3|24 Hours of Spa|Spa 24/i, /GT4|Historic|IMSA|WeatherTech|Oreca|LMP|Prototype|GTD|Road Race Showcase|Petit Le Mans|Rolex 24|24 Hours of Daytona|12 Hours of Sebring|Le Mans/i], "gtwc-america": [/GT World Challenge|Pirelli World Challenge|SRO America|GT3/i, /GT4|IMSA|WeatherTech|Oreca|LMP|Prototype|GTD|Road Race Showcase|Petit Le Mans|Rolex 24|24 Hours of Daytona|12 Hours of Sebring|Le Mans/i],
+  "gtwc-asia": [/GT World Challenge|GT3/i, /GT4|GT500|IMSA|WeatherTech|Oreca|LMP|Prototype|GTD|Road Race Showcase|Petit Le Mans|Rolex 24|24 Hours of Daytona|12 Hours of Sebring|Le Mans/i], "gtwc-australia": [/GT World Challenge|GT3|Bathurst 12/i, /GT4|IMSA|WeatherTech|Oreca|LMP|Prototype|GTD|Road Race Showcase|Petit Le Mans|Rolex 24|24 Hours of Daytona|12 Hours of Sebring|Le Mans/i],
   "supercars": [/Supercars|Bathurst 1000|V8 Supercars?/i], "mustang-challenge": [/Mustang/i],
   "nascar-oreilly": [/Xfinity|Nationwide Series|Busch Series|O'?Reilly Auto Parts Series/i, /Cup Series|Truck/i], "nascar-truck": [/Truck Series|Craftsman Truck|Camping World Truck/i],
   "wsbk": [/Superbike World Championship|World ?SBK|World Superbikes?|\bSBK\b/i, /Supersport|SSP/i], "wssp": [/Supersport World Championship|World ?SSP|World Supersport/i],
@@ -2924,7 +2924,7 @@ const PHOTO_NOT = /\b(walk(s|about|ing)?|paddock|hospitality|motorhomes?|fan ?fo
 // Every photo must also say it is motor racing somewhere in its title or categories.
 const PHOTO_YES = /\b(rac(e|es|ing|ed)|racecars?|motor ?sports?|grand prix|e-?prix|qualifying|practice|warm-?up|starting grids?|grids?|starts? in|laps?|pit ?(lane|stops?|wall)|formula|f[1-4]|nascar|indy ?car|indy ?nxt|indy lights|indianapolis 500|indy 500|motogp|moto[23e]|superbikes?|rally(ing)?|endurance|hypercars?|gt[34]|gtp|lmp[1-3]|lmgt3|lmh|lmdh|(24|12|8|6) hours|hours of|sprint cars?|stock cars?|touring cars?|dirt track|hill ?climb|drag rac\w*|top fuel|funny cars?|dragsters?|supercross|motocross|trophy trucks?|baja|time attack|carrera cup|supercup|cup series|truck series|xfinity|super formula|super gt|dtm|wrc|wec|imsa|blancpain|gt world challenge|world of outlaws|late models?|drift(ing)?|enduro|off-?road|rock crawl\w*|trofeo|challenge|flat ?track|baggers?|modifieds?|dirtcar)\b/i;
 const FREE_LIC = /^(cc[ -]by(-sa)?( \d(\.\d)?)?|cc0|public domain|pd\b|pdm)/i;
-const PHOTOKEY = KEY + "-racepics11"; // Nov 26 2026: no government/people photos, every photo needs a car on track (racepics10: no paddock/people shots)
+const PHOTOKEY = KEY + "-racepics12"; // Dec 1 2026: GT3 photos from IMSA (GTD with prototypes) no longer count as GT World Challenge. racepics11: Nov 26 2026: no government/people photos, every photo needs a car on track (racepics10: no paddock/people shots)
 // Throw away photo lists saved by older versions of the site (they could include road cars and show cars)
 try { ["-freepics1", "-freepics2", "-img2", "-racepics1", "-racepics7", "-racepics8", "-racepics9", "-racepics10"].forEach(k => localStorage.removeItem(KEY + k)); } catch(e){}
 let PHOTO_POOL = []; // { img, page, by, lic, tags:[world id], about, own }
