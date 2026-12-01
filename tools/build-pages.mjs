@@ -29,6 +29,8 @@ const APP_TO_WORLD = { f1: "f1", imsa: "imsa", wec: "wec", gtwc: "gtwc-america",
 const COLORS = { f1: "#D7261E", imsa: "#2563B8", wec: "#0F8A6C", gtwc: "#C2410C", gte: "#6D28D9", gtas: "#BE185D", gtau: "#0E7490", psc: "#4B5563", pccna: "#3F6212", mustang: "#7F1D1D" , nascar: "#A16207", indy: "#1E3A8A", motogp: "#86198F" };
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Race URLs keep the series name they were first published with, so renaming a series never breaks links.
+const SLUG_SERIES = { gtwc: "GT America" };
 const slug = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const TZ = "America/Chicago";
 const fDay = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", month: "short", day: "numeric" });
@@ -43,7 +45,7 @@ const today = new Date().toISOString().slice(0, 10);
 // ---- Events ----
 const EV = RAW.filter(r => r[8] !== "cancelled").map(([id, s, name, circuit, location, start, end, tags]) => {
   const year = start.slice(0, 4);
-  return { id, s, name, circuit, location, start, end, tags: tags || [], year, slug: slug(`${SERIES[s]} ${name} ${year}`) };
+  return { id, s, name, circuit, location, start, end, tags: tags || [], year, slug: slug(`${SLUG_SERIES[s] || SERIES[s]} ${name} ${year}`) };
 });
 const evById = Object.fromEntries(EV.map(e => [e.id, e]));
 const trackSlug = c => slug(c);
