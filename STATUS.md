@@ -1,11 +1,11 @@
 # Site status
 
-Checked 2026-12-01 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-02 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
 | 1 | Calendar & race pages | ✅ 0 |
-| 2 | Results & picks | ⚠️ 3 |
+| 2 | Results & picks | ⚠️ 2 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ⚠️ 1 |
 | 5 | Watch | ⚠️ 4 |
@@ -34,7 +34,6 @@ _Race dates, session start times and per-session stream links (RAW, SESSIONS, SE
 ## 2. Results & picks
 _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, RESULT_FOR)_
 
-- [ ] No highlights video yet: Las Vegas Grand Prix (Formula 1, 2026-11-21) (add to HIGHLIGHTS)
 - [ ] No highlights video yet: Portuguese Grand Prix (MotoGP, 2026-11-22) (add to HIGHLIGHTS)
 - [ ] No highlights video yet: Valencia Grand Prix (MotoGP, 2026-11-29) (add to HIGHLIGHTS)
 
@@ -87,7 +86,7 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 ## 4. Series directory
 _All 109 series: status, champion or leader, next round, season dates (world.js)_
 
-- [ ] Directory last researched Nov 22, 2026 (9 days ago)
+- [ ] Directory last researched Nov 22, 2026 (10 days ago)
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
@@ -145,7 +144,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.1 hours ago (600 headlines)
+- News last collected 0.6 hours ago (600 headlines)
 
 </details>
 
@@ -156,7 +155,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 1, 2026
+- Pages last rebuilt December 2, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -169,7 +168,7 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 
 <details><summary>Up to date (6)</summary>
 
-- eSports tab last checked 2026-11-26 (5 days ago)
+- eSports tab last checked 2026-11-26 (6 days ago)
 - 4 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
