@@ -11,8 +11,15 @@
   const fold = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   // A layout diagram, not a photo: SVG, or a file named like a map/layout
   const isMap = f => /\.svg$/i.test(f) || /map|layout|track|circuit|course|configuration|plan/i.test(f) && !/\.(jpe?g)$/i.test(f);
+  // Our own drawings for layouts the Wikipedia diagram gets wrong (e.g. it shows Daytona's oval, but IMSA and the Porsche/Mustang
+  // support races run the road course). Key: "Circuit|layout" (layout comes from LAYOUTS in index.html via data-layout).
+  const OWN = {
+    "Daytona International Speedway|road": { src: "/tracks/daytona-international-speedway/road-course.svg", title: "Daytona road course" }
+  };
   const pending = {};
-  function find(circuit, loc){
+  function find(circuit, loc, layout){
+    const own = OWN[circuit + "|" + (layout || "")];
+    if (own) return Promise.resolve({ ...own, page: own.src, by: "Premier Racing Info", own: 1 });
     const ck = circuit + "|" + (loc || "");
     if (ck in cache) return Promise.resolve(cache[ck]);
     if (pending[ck]) return pending[ck];
@@ -34,15 +41,16 @@
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function fill(el){
     if (el.dataset.tdone) return; el.dataset.tdone = "1";
-    find(el.dataset.tmap, el.dataset.loc).then(v => {
+    find(el.dataset.tmap, el.dataset.loc, el.dataset.layout).then(v => {
       if (!v) return;
       const img = new Image();
-      img.alt = `Track map of ${el.dataset.tmap}`; img.decoding = "async";
+      img.alt = `Track map of ${el.dataset.tmap}${el.dataset.layout === "road" ? " (road course)" : el.dataset.layout === "oval" ? " (oval)" : ""}`; img.decoding = "async";
       img.onload = () => {
         el.innerHTML = "";
         const a = document.createElement("a"); a.href = v.page; a.target = "_blank"; a.rel = "noopener"; a.className = "tmap-img"; a.setAttribute("aria-label", "Open the full-size track map"); a.appendChild(img);
         el.appendChild(a);
-        el.insertAdjacentHTML("beforeend", `<figcaption>Track map${v.by ? ": " + esc(v.by) : ""} · <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(v.lic)}</a>, via Wikimedia Commons</figcaption>`);
+        const lab = el.dataset.label ? `<b>${esc(el.dataset.label)}</b> · ` : "";
+        el.insertAdjacentHTML("beforeend", v.own ? `<figcaption>${lab}Track map: Premier Racing Info</figcaption>` : `<figcaption>${lab}Track map${v.by ? ": " + esc(v.by) : ""} · <a href="${esc(v.page)}" target="_blank" rel="noopener">${esc(v.lic)}</a>, via Wikimedia Commons</figcaption>`);
         el.classList.add("ok");
       };
       img.src = v.src;

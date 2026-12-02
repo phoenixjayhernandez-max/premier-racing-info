@@ -15,7 +15,7 @@ const SITE = "https://premierracinginfo.com";
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const src = html.match(/<script>\n\/\/ ---------- Data ----------([\s\S]*?)<\/script>/)[1];
 const data = new Function("window", "document", "localStorage",
-  src.slice(0, src.indexOf("function esc")) + "; return {sessEnd,HIGHLIGHTS,ESPORTS,AFFILIATE,AFF_NOTE,affLink,ticketSearch,relOf,RAW,SESSIONS,SERIES,SERIES_FULL,WINNERS,RESULT_FOR,STATS,WATCH,TRACKS,MAKERS,events};")({}, {}, {});
+  src.slice(0, src.indexOf("function esc")) + "; return {sessEnd,HIGHLIGHTS,ESPORTS,AFFILIATE,AFF_NOTE,affLink,ticketSearch,relOf,RAW,SESSIONS,SERIES,SERIES_FULL,WINNERS,RESULT_FOR,STATS,WATCH,TRACKS,LAYOUTS,trackFor,MAKERS,events};")({}, {}, {});
 const grabObj = name => { const m = src.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\n\\});`)); return m ? Function(`return (${m[1]})`)() : {}; };
 const MORE_STATS = grabObj("MORE_STATS"), MORE_KEY = { nascar: "nascar-cup", indy: "indycar", motogp: "motogp" };
 const statsOf = app => STATS[app] || MORE_STATS[MORE_KEY[app]] || null;
@@ -24,7 +24,7 @@ global.window = {}; eval(fs.readFileSync(path.join(root, "world.js"), "utf8"));
 const WORLD = global.window.WORLD;
 eval(fs.readFileSync(path.join(root, "teams.js"), "utf8"));
 const { AFFILIATE, AFF_NOTE, affLink, ticketSearch, relOf, sessEnd } = data;
-const { RAW, SESSIONS, SERIES, SERIES_FULL, WINNERS, RESULT_FOR, STATS, WATCH, TRACKS, HIGHLIGHTS } = data;
+const { RAW, SESSIONS, SERIES, SERIES_FULL, WINNERS, RESULT_FOR, STATS, WATCH, TRACKS, LAYOUTS, trackFor, HIGHLIGHTS } = data;
 const APP_TO_WORLD = { f1: "f1", imsa: "imsa", wec: "wec", gtwc: "gtwc-america", gte: "gtwc-europe", gtas: "gtwc-asia", gtau: "gtwc-australia", psc: "porsche-supercup", pccna: "carrera-cup-na", mustang: "mustang-challenge", nascar: "nascar-cup", indy: "indycar", motogp: "motogp" };
 const COLORS = { f1: "#D7261E", imsa: "#2563B8", wec: "#0F8A6C", gtwc: "#C2410C", gte: "#6D28D9", gtas: "#BE185D", gtau: "#0E7490", psc: "#4B5563", pccna: "#3F6212", mustang: "#7F1D1D" , nascar: "#A16207", indy: "#1E3A8A", motogp: "#86198F" };
 
@@ -144,7 +144,7 @@ const fCard = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short",
 // ---- Race pages ----
 for (const e of EV) {
   const nm = ["nascar", "indy", "motogp"].includes(e.s) && !e.name.includes(SERIES[e.s]) ? `${SERIES[e.s]} ${e.name}` : e.name;
-  const full = SERIES_FULL[e.s], sess = SESSIONS[e.id] || [], tr = TRACKS[e.circuit], past = e.end < today;
+  const full = SERIES_FULL[e.s], sess = SESSIONS[e.id] || [], tl = trackFor(e.circuit, e.s), tr = tl.stats, past = e.end < today;
   const done = past || (!!WINNERS[e.id] && e.end <= today); // finished: race-day pages switch to results once the winner is in
   const mainRace = sess.filter(x => !x[2]).slice(-1)[0];
   let body = `<p class="lede">${esc(full)} · ${esc(e.circuit)}, ${esc(e.location)} · ${range(e.start, e.end)}${e.tags.length ? " · " + e.tags.map(esc).join(", ") : ""}</p>`;
@@ -162,7 +162,7 @@ for (const e of EV) {
   body += `<section class="card"><h2>How to watch in the US</h2><div class="btns">${watchList(e.s)}</div></section>`;
   const tk = ticketLinks(e);
   if (tk.length) body += `<section class="card"><h2>Tickets</h2><div class="btns">${tk.map((t, i) => `<a class="btn${i === 0 ? " p" : ""}" href="${esc(t[1])}" rel="${relOf(t)}">${esc(t[0])}</a>`).join("")}</div>${tk.some(t => t[2] === "aff") ? `<p><small>${esc(AFF_NOTE)}</small></p>` : ""}</section>`;
-  body += `<section class="card"><h2>The track</h2><figure class="tmap" data-tmap="${esc(e.circuit)}" data-loc="${esc(e.location.split(",")[0])}"></figure><p><a href="/tracks/${trackSlug(e.circuit)}/">${esc(e.circuit)}</a>, ${esc(e.location)}${tr ? ` · ${tr[0] ? tr[0].toFixed(2) + " km lap" : ""}${tr[1] ? ", " + tr[1] + " corners" : ""} · ${esc(tr[2])}. ${esc(tr[3])}.` : ""}</p></section>`;
+  body += `<section class="card"><h2>The track</h2><figure class="tmap" data-tmap="${esc(e.circuit)}" data-loc="${esc(e.location.split(",")[0])}"${tl.layout ? ` data-layout="${tl.layout}"` : ""}></figure><p><a href="/tracks/${trackSlug(e.circuit)}/">${esc(e.circuit)}</a>, ${esc(e.location)}${tr ? ` · ${tr[0] ? tr[0].toFixed(2) + " km lap" : ""}${tr[1] ? ", " + tr[1] + " corners" : ""} · ${esc(tr[2])}. ${esc(tr[3])}.` : ""}</p></section>`;
   const same = EV.filter(o => o.circuit === e.circuit && o.id !== e.id && o.start <= e.end && o.end >= e.start);
   if (same.length) body += `<section class="card"><h2>Also racing this weekend</h2><ul class="list">${same.map(o => `<li>${raceLink(o)} <small>${esc(SERIES_FULL[o.s])}</small></li>`).join("")}</ul></section>`;
   body += `<p><a class="btn p" href="/?alerts=${e.s}&amp;from=race">🔔 Get ${esc(SERIES[e.s] || SERIES_FULL[e.s])} race alerts</a> <a class="btn" href="/?race=${e.id}">Open in the app for live updates and picks ›</a> <a class="btn" href="/series/${APP_TO_WORLD[e.s]}/">${esc(full)} calendar &amp; standings</a></p>`;
@@ -360,7 +360,7 @@ const circuits = [...new Set(EV.map(e => e.circuit))];
 for (const c of circuits) {
   const list = EV.filter(e => e.circuit === c).sort((a, b) => a.start.localeCompare(b.start));
   const loc = list[0].location, tr = TRACKS[c], up = list.filter(e => e.end >= today);
-  let body = `<p class="lede">${esc(loc)}${GEO.places?.[c] && !loc.includes(GEO.places[c][0]) && GEO.places[c][0] !== "United States" ? ", " + esc(GEO.places[c][0]) : ""}${tr ? ` · ${tr[0] ? tr[0].toFixed(2) + " km (" + (tr[0] * 0.621371).toFixed(2) + " mi)" : ""}${tr[1] ? ", " + tr[1] + " corners" : ""} · ${esc(tr[2])}` : ""}</p><figure class="tmap" data-tmap="${esc(c)}" data-loc="${esc(String(loc).split(",")[0])}"></figure>`;
+  let body = `<p class="lede">${esc(loc)}${GEO.places?.[c] && !loc.includes(GEO.places[c][0]) && GEO.places[c][0] !== "United States" ? ", " + esc(GEO.places[c][0]) : ""}${tr ? ` · ${tr[0] ? tr[0].toFixed(2) + " km (" + (tr[0] * 0.621371).toFixed(2) + " mi)" : ""}${tr[1] ? ", " + tr[1] + " corners" : ""} · ${esc(tr[2])}` : ""}</p>${LAYOUTS[c] ? [...new Set([LAYOUTS[c].default, ...Object.values(LAYOUTS[c]).filter(Array.isArray).map(x => x[0])])].map(l => `<figure class="tmap" data-tmap="${esc(c)}" data-loc="${esc(String(loc).split(",")[0])}" data-layout="${l}" data-label="${l === "oval" ? "Oval" : "Road course"}"></figure>`).join("") : `<figure class="tmap" data-tmap="${esc(c)}" data-loc="${esc(String(loc).split(",")[0])}"></figure>`}`;
   if (tr && tr[3]) body += `<p>${esc(tr[3])}.</p>`;
   if (up.length) body += `<section class="card"><h2>Upcoming races</h2><ul class="list">${up.map(e => `<li>${raceLink(e)} <small>${esc(SERIES_FULL[e.s])} · ${range(e.start, e.end)}${e.tags.includes("Provisional") ? " · provisional" : ""}</small></li>`).join("")}</ul></section>`;
   const G = TRACK_GUIDES[c];

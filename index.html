@@ -1997,6 +1997,15 @@ const TRACKS = {
   "Sydney Motorsport Park":[3.93,11,"Permanent","Gardner GP layout at Eastern Creek"],
   "Adelaide Street Circuit":[3.22,14,"Street circuit","Former F1 venue; Supercars season finale"],
 };
+// Venues where the layout depends on the series. circuit → { default: layout, series id: [layout, track stats] }.
+// The layout picks the track map (tmap.js) and the stats; series not listed get the default layout and TRACKS.
+const LAYOUTS = {
+  "Daytona International Speedway": { default: "road", nascar: ["oval", [4.02,4,"Superspeedway tri-oval","2.5-mile oval with 31° banking in the turns and 18° on the tri-oval"]] }
+};
+function trackFor(circuit, series){
+  const L = LAYOUTS[circuit], x = L && L[series];
+  return { stats: (x && x[1]) || TRACKS[circuit], layout: L ? (x ? x[0] : L.default) : "" };
+}
 
 // Who builds the cars in each series
 const MAKERS = {
@@ -4205,7 +4214,7 @@ let lastFocus = null;
 function openRace(id){
   const e = events.find(x => x.id === id); if (!e) return;
   sheetNav("?race=" + encodeURIComponent(id));
-  const t = TRACKS[e.circuit], st = STATS[e.series] || {}, mk = MAKERS[e.series] || { title: "", list: [] }, c = e.series;
+  const tl = trackFor(e.circuit, e.series), t = tl.stats, st = STATS[e.series] || {}, mk = MAKERS[e.series] || { title: "", list: [] }, c = e.series;
   const ph = phase(e), [stt, cls] = statusOf(e);
   const others = events.filter(o => o.circuit === e.circuit && o.id !== e.id && !o.cancelled && o.start.getFullYear() === e.start.getFullYear());
   const pr = k => !!state[k][e.id];
@@ -4243,7 +4252,7 @@ function openRace(id){
   }
   if (!e.cancelled && (ph === "past" || WINNERS[e.id] || HIGHLIGHTS[e.id])) h += highlightsHTML(e);
 
-  h += `<section class="card"><h3>The track</h3><p class="lede">${esc(e.circuit)} · ${esc(e.location)}</p><figure class="tmap" data-tmap="${esc(e.circuit)}" data-loc="${esc(String(e.location || "").split(",")[0])}"></figure>`;
+  h += `<section class="card"><h3>The track</h3><p class="lede">${esc(e.circuit)} · ${esc(e.location)}</p><figure class="tmap" data-tmap="${esc(e.circuit)}" data-loc="${esc(String(e.location || "").split(",")[0])}"${tl.layout ? ` data-layout="${tl.layout}"` : ""}></figure>`;
   if (t) {
     h += `<div class="facts">
       <div class="fact"><div class="k">Lap</div><div class="v">${t[0] ? t[0].toFixed(2) + " km" : "—"}</div><div class="fine" style="margin:0">${t[0] ? (t[0] * 0.621371).toFixed(2) + " mi" : ""}</div></div>
