@@ -1,24 +1,12 @@
-# Round 3: series still without an official channel. "<series> @handle" = check; "<series> ?words" = search.
-italianf4 @Italianf4-Euro4
-sflights @SUPERFORMULALIGHTS
-supergt UCy-v0TWgjklAlOq-chcI4GA
-superformula UCBRZGokm2-SNYfvFWy3hfYg
-stai UC8sfQKfk_4_JePSHSupvT4w
-stock-car-pro ?Stock Car Pro Series oficial
-turismo-carretera ?Turismo Carretera ACTC oficial
-tc2000 ?TC2000 Argentina
-bsb ?British Superbike Championship
-ultra4 ?Ultra4 Racing
-highlimit ?High Limit Racing sprint car
-ppihc ?Pikes Peak International Hill Climb
-lucas-lm ?Lucas Oil Late Model Dirt Series
-cars-tour ?CARS Tour late model
-asa-stars ?ASA STARS National Tour
-nascar-brasil ?NASCAR Brasil
-pccgb ?Porsche Carrera Cup Great Britain
-fchna ?Ferrari Challenge North America
-grcup ?Toyota GR Cup
-pccas ?Porsche Carrera Cup Asia
-wrc ?FIA World Rally Championship
-carrera-cup-na ?Porsche Carrera Cup North America
-gtam ?GT America SRO
+# Round 4: check channels found by search (name match + content decide; none of these series link YouTube from their site)
+stock-car-pro @stockcarchannel
+turismo-carretera @actcargentina
+tc2000 @TC2000ok
+bsb @britishsuperbike
+ultra4 @Ultra4RacingAction @kingofthehammers_official
+ppihc @pikespeakhillclimb1916
+lucas-lm @LucasDirtSeries
+cars-tour @CARSTour
+nascar-brasil @NASCARBrasilSprintRace
+pccas @CarreraCupAsia @PorscheMotorsportAsiaPacificEN
+gtwc-america @WorldChallengeTV
