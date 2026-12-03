@@ -1,81 +1,24 @@
-# Candidate official channels to check before adding them to fetch-videos.mjs.
-# "<series> @handle UC... ..." = open each channel page + feed.  "<series> ?words" = search YouTube for channels.
-f2 @FIAF2 UC8kLSi54inaKSak7udKWw0A
-f3 ?FIA Formula 3 Championship
-f1academy @F1Academy
-supercars @supercars
-superformula @SUPERFORMULA_official
-freca @fiaformularegionaleu
-framericas @FRAmericas
-euroformula @EuroformulaOpen
-gb3 @GB3Championship
-gb3 ?GB3 Championship
-f4us @F4USChampionship
-eurocup3 @Eurocup-3
-italianf4 ?Italian F4 Championship
-usfpro2000 @USFProChampionships
-sflights ?Super Formula Lights
-froceania ?Formula Regional Oceania
-elms ?European Le Mans Series
-lmc ?Le Mans Cup
-alms @AsianLeMansSeries
-igtc ?Intercontinental GT Challenge
-dtm @DTM
-supergt ?SUPER GT official
-adacgtm ?ADAC GT Masters
-britgt ?British GT Championship
-nls ?NLS Nürburgring Langstrecken-Serie
-24h ?24H Series Creventic
-stai ?Super Taikyu
-fchna ?Ferrari Challenge
-lstna @LamborghiniSquadraCorse
-grcup ?Toyota GR Cup North America
-porsche-supercup ?Porsche Motorsport
-pccd @PorscheCarreraCupDeutschland
-pccgb ?Porsche Carrera Cup GB
-pccau ?Porsche Carrera Cup Australia
-pccas ?Porsche Carrera Cup Asia
-nascar-euro @EuroNASCAR
-nascar-brasil ?NASCAR Brasil Series
-nascar-mexico @NASCARMexicoSeries
-nascar-cup ?NASCAR on FOX
-nascar-cup ?NASCAR on NBC
-btcc @OfficialBTCC
-tcr-world-tour ?TCR World Tour
-tcr-europe ?TCR Europe
-tcr-south-america @TCRSouthAmerica
-stock-car-pro ?Stock Car Pro Series
-turismo-carretera ?ACTC Turismo Carretera
-tc2000 ?TC2000 oficial
-erc @FIAERC
-ara @ARArally
-w2rc ?Dakar Rally official
-fd @FormulaDRIFT
-dm ?Drift Masters
+# Round 3: series still without an official channel. "<series> @handle" = check; "<series> ?words" = search.
+italianf4 @Italianf4-Euro4
+sflights @SUPERFORMULALIGHTS
+supergt UCy-v0TWgjklAlOq-chcI4GA
+superformula UCBRZGokm2-SNYfvFWy3hfYg
+stai UC8sfQKfk_4_JePSHSupvT4w
+stock-car-pro ?Stock Car Pro Series oficial
+turismo-carretera ?Turismo Carretera ACTC oficial
+tc2000 ?TC2000 Argentina
+bsb ?British Superbike Championship
+ultra4 ?Ultra4 Racing
+highlimit ?High Limit Racing sprint car
 ppihc ?Pikes Peak International Hill Climb
-score @SCOREInternational
-ultra4 ?Ultra4 Racing King of the Hammers
-woo @WorldofOutlaws
-highlimit ?High Limit Racing
-sst @StadiumSuperTrucks
-lemons @24HoursofLemons
-motogp ?MotoGP on FOX
-motoamerica @MotoAmerica
-bsb ?British Superbike Championship BSB
-ajrr ?全日本ロードレース選手権
-ewc @FIMEWC
-iomtt @TTRacesOfficial
-mxgp ?MXGP TV
-speedway ?FIM Speedway Grand Prix
-aft @AmericanFlatTrack
-transam ?Trans Am Series
-cars-tour ?CARS Tour
-asa-stars ?ASA STARS National Tour
-usac-sprint ?USAC Racing
 lucas-lm ?Lucas Oil Late Model Dirt Series
-super-dirtcar ?DIRTcar Racing
-mx5cup ?Mazda Motorsports
-gncc ?GNCC Racing
-indycar ?INDYCAR on FOX
-imsa ?IMSA on NBC Sports
-f1 ?F1 TV
+cars-tour ?CARS Tour late model
+asa-stars ?ASA STARS National Tour
+nascar-brasil ?NASCAR Brasil
+pccgb ?Porsche Carrera Cup Great Britain
+fchna ?Ferrari Challenge North America
+grcup ?Toyota GR Cup
+pccas ?Porsche Carrera Cup Asia
+wrc ?FIA World Rally Championship
+carrera-cup-na ?Porsche Carrera Cup North America
+gtam ?GT America SRO
