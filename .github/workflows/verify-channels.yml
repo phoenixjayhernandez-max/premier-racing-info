@@ -1,0 +1,16 @@
+name: Check video channels
+# Checks candidate YouTube channels (tools/channel-candidates.txt) before they are added to fetch-videos.mjs.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/channel-candidates.txt", "tools/check-channels.mjs"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/check-channels.mjs tools/channel-candidates.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: channel-check, path: channel-check.json }

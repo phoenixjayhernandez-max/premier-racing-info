@@ -1,0 +1,70 @@
+# Candidate official channels to check (series id, then handles or channel IDs). Known-good controls first.
+f1 UCB_qr75-ydFVKSF9Dmo6izg
+motogp UC8pYaQzbBBXg9GIOHRvTmDQ
+f2 @FIAFormula2 @FormulaTwo @FIA_F2
+f3 @FIAFormula3 @FIA_F3
+f1academy @F1Academy
+supercars @supercars @SupercarsTV
+superformula @superformula @SUPERFORMULA_official @JRPSuperFormula
+freca @FormulaRegionalEurope @FRECA
+framericas @FRAmericas @FormulaRegionalAmericas
+euroformula @EuroformulaOpen
+gb3 @GB3Championship @GB3
+f4us @F4USChampionship @F4US
+eurocup3 @Eurocup3 @Eurocup-3
+italianf4 @ItalianF4 @ACISport
+usfpro2000 @USFProChampionships @RoadToIndy
+elms @EuropeanLeMansSeries @ELMS
+alms @AsianLeMansSeries
+igtc @IntercontinentalGTChallenge @IGTC
+dtm @DTM
+supergt @SUPERGTofficial @supergt @SUPERGT_JP
+adacgtm @ADACMotorsport @ADACGTMasters
+britgt @BritishGT @BritishGTChampionship
+nls @NLSofficial @NLS @nuerburgringlangstreckenserie
+24h @24HSeries @Creventic
+stai @SuperTaikyu @supertaikyu_official
+lstna @LamborghiniSquadraCorse
+fchna @FerrariCorseClienti @Ferrari
+grcup @ToyotaGRCup @GRCupNorthAmerica
+pccd @PorscheMotorsport @PorscheCarreraCupDeutschland
+pccgb @CarreraCupGB @PorscheCarreraCupGB
+pccau @CarreraCupAustralia
+nascar-euro @EuroNASCAR @NASCARWhelenEuroSeries
+nascar-brasil @NASCARBrasil @NASCARBrasilSeries
+nascar-mexico @NASCARMexico @NASCARMexicoSeries
+btcc @BTCC
+tcr-world-tour @TCRWorldTour @TCRSeries @FIATCRWorldTour
+tcr-europe @TCREurope @TCREuropeSeries
+tcr-south-america @TCRSouthAmerica @TCRSudamerica
+stock-car-pro @StockCarPro @StockCarProSeries @StockCar
+turismo-carretera @ACTCoficial @TurismoCarretera @ACTC
+tc2000 @TC2000 @TC2000oficial @tc2000tv
+erc @FIAERC @ERC
+ara @AmericanRallyAssociation @ARArally
+w2rc @DakarRally @Dakar @W2RC
+fd @FormulaDRIFT
+dm @DriftMasters @DriftMastersGP
+ppihc @PikesPeakHillClimb @PPIHC
+score @SCOREInternational @SCOREOffroad
+ultra4 @Ultra4Racing @KingoftheHammers
+woo @WorldofOutlaws @DIRTVision
+highlimit @HighLimitRacing
+sst @StadiumSuperTrucks
+lemons @24HoursofLemons @LemonsRacing
+motoamerica @MotoAmerica
+bsb @BritishSuperbikes @BSB
+ewc @FIMEWC @EWCofficial
+iomtt @TTRacesOfficial @IsleofManTT @ttraces
+mxgp @MXGPTV @MXGP
+speedway @SpeedwayGP @FIMSpeedwayGP
+aft @AmericanFlatTrack @AFT
+transam @TransAmSeries @TransAm
+cars-tour @CARSTour @CARSRacingTour
+asa-stars @ASASTARS @ASAStarsTour
+usac-sprint @USACRacing @USAC
+lucas-lm @LucasOilLateModelDirtSeries @LucasOilLateModels
+super-dirtcar @DIRTcar @SuperDIRTcarSeries
+mx5cup @MazdaMotorsports @MX5Cup
+gncc @GNCCRacing @GNCC
+ajrr @MFJ @AllJapanRoadRace
