@@ -1,0 +1,441 @@
+{
+ "id": "f2",
+ "season": "2026",
+ "updated": "2026-12-03",
+ "sources": [
+  [
+   "FIA Formula 2 official standings",
+   "https://www.fiaformula2.com/Standings/Driver"
+  ],
+  [
+   "Wikipedia: 2026 FIA Formula 2 Championship",
+   "https://en.wikipedia.org/wiki/2026_FIA_Formula_2_Championship",
+   "CC BY-SA 4.0"
+  ],
+  [
+   "Formula1.com: Qatar Feature Race report",
+   "https://www.formula1.com/en/latest/tags/f2"
+  ]
+ ],
+ "calendar": [
+  {
+   "rd": "1",
+   "name": "Melbourne",
+   "circuit": "Albert Park Circuit",
+   "location": "Melbourne, Australia",
+   "start": "2026-03-07",
+   "end": "2026-03-08",
+   "winner": "Sprint Joshua Dürksen · Feature Nikola Tsolov",
+   "pole": "Feature Dino Beganovic"
+  },
+  {
+   "rd": "2",
+   "name": "Miami",
+   "circuit": "Miami International Autodrome",
+   "location": "Miami Gardens, Florida, USA",
+   "start": "2026-05-02",
+   "end": "2026-05-03",
+   "winner": "Sprint Nikola Tsolov · Feature Gabriele Minì",
+   "pole": "Feature Kush Maini"
+  },
+  {
+   "rd": "3",
+   "name": "Montreal",
+   "circuit": "Circuit Gilles Villeneuve",
+   "location": "Montreal, Canada",
+   "start": "2026-05-23",
+   "end": "2026-05-24",
+   "winner": "Sprint Noel León · Feature Martinius Stenshorne",
+   "pole": "Feature Laurens van Hoepen"
+  },
+  {
+   "rd": "4",
+   "name": "Monaco",
+   "circuit": "Circuit de Monaco",
+   "location": "Monaco",
+   "start": "2026-06-06",
+   "end": "2026-06-07",
+   "winner": "Sprint Noel León · Feature Nikola Tsolov",
+   "pole": "Feature Rafael Câmara"
+  },
+  {
+   "rd": "5",
+   "name": "Barcelona",
+   "circuit": "Circuit de Barcelona-Catalunya",
+   "location": "Montmeló, Spain",
+   "start": "2026-06-13",
+   "end": "2026-06-14",
+   "winner": "Sprint Kush Maini · Feature Rafael Câmara",
+   "pole": "Feature Rafael Câmara"
+  },
+  {
+   "rd": "6",
+   "name": "Spielberg",
+   "circuit": "Red Bull Ring",
+   "location": "Spielberg, Austria",
+   "start": "2026-06-27",
+   "end": "2026-06-28",
+   "winner": "Sprint John Bennett · Feature Nikola Tsolov",
+   "pole": "Feature Noel León"
+  },
+  {
+   "rd": "7",
+   "name": "Silverstone",
+   "circuit": "Silverstone Circuit",
+   "location": "Silverstone, UK",
+   "start": "2026-07-04",
+   "end": "2026-07-05",
+   "winner": "Sprint Nikola Tsolov · Feature Nikola Tsolov",
+   "pole": "Feature Rafael Câmara"
+  },
+  {
+   "rd": "8",
+   "name": "Spa-Francorchamps",
+   "circuit": "Circuit de Spa-Francorchamps",
+   "location": "Stavelot, Belgium",
+   "start": "2026-07-18",
+   "end": "2026-07-19",
+   "winner": "Sprint Joshua Dürksen · Feature Rafael Câmara",
+   "pole": "Feature Rafael Câmara"
+  },
+  {
+   "rd": "9",
+   "name": "Budapest",
+   "circuit": "Hungaroring",
+   "location": "Mogyoród, Hungary",
+   "start": "2026-07-25",
+   "end": "2026-07-26",
+   "winner": "Sprint Gabriele Minì · Feature Noel León",
+   "pole": "Feature Kush Maini"
+  },
+  {
+   "rd": "10",
+   "name": "Monza",
+   "circuit": "Monza Circuit",
+   "location": "Monza, Italy",
+   "start": "2026-09-05",
+   "end": "2026-09-06",
+   "winner": "Sprint Joshua Dürksen · Feature Joshua Dürksen",
+   "pole": "Feature Rafael Câmara"
+  },
+  {
+   "rd": "11",
+   "name": "Madrid",
+   "circuit": "Madring",
+   "location": "Madrid, Spain",
+   "start": "2026-09-12",
+   "end": "2026-09-13",
+   "winner": "Sprint Ritomo Miyata · Feature Dino Beganovic",
+   "pole": "Feature Dino Beganovic"
+  },
+  {
+   "rd": "12",
+   "name": "Baku",
+   "circuit": "Baku City Circuit",
+   "location": "Baku, Azerbaijan",
+   "start": "2026-09-25",
+   "end": "2026-09-26",
+   "winner": "Sprint Dino Beganovic · Feature 1 Alex Dunne · Feature 2 Rafael Câmara",
+   "pole": "Feature 1 Alex Dunne · Feature 2 Martinius Stenshorne",
+   "note": "Two feature races. Dunne crossed the line first in Feature 2 but a 5-second penalty dropped him to 3rd, so Câmara was promoted to the win."
+  },
+  {
+   "rd": "13",
+   "name": "Lusail",
+   "circuit": "Lusail International Circuit",
+   "location": "Lusail, Qatar",
+   "start": "2026-11-28",
+   "end": "2026-11-29",
+   "winner": "Sprint Martinius Stenshorne · Feature Alex Dunne",
+   "note": "Dunne took the championship lead into the finale."
+  },
+  {
+   "rd": "14",
+   "name": "Yas Marina (finale)",
+   "circuit": "Yas Marina Circuit",
+   "location": "Abu Dhabi, UAE",
+   "start": "2026-12-05",
+   "end": "2026-12-06",
+   "note": "Title decider: Dunne leads Tsolov by 6 points and Câmara by 12."
+  }
+ ],
+ "champions": null,
+ "standingsNote": "After round 13 of 14 (Qatar). Finale in Abu Dhabi, Dec 5–6. Teams shown as listed in the entry list; drivers with a blank team made one-off starts.",
+ "standings": [
+  {
+   "title": "Drivers",
+   "rows": [
+    [
+     "Alex Dunne",
+     "Rodin Motorsport",
+     219
+    ],
+    [
+     "Nikola Tsolov",
+     "Campos Racing",
+     213
+    ],
+    [
+     "Rafael Câmara",
+     "Invicta Racing",
+     207
+    ],
+    [
+     "Gabriele Minì",
+     "MP Motorsport",
+     175
+    ],
+    [
+     "Noel León",
+     "Campos Racing",
+     157
+    ],
+    [
+     "Dino Beganovic",
+     "DAMS Lucas Oil",
+     137
+    ],
+    [
+     "Martinius Stenshorne",
+     "Rodin Motorsport",
+     118
+    ],
+    [
+     "Joshua Dürksen",
+     "Invicta Racing",
+     100
+    ],
+    [
+     "Laurens van Hoepen",
+     "Trident",
+     96
+    ],
+    [
+     "Kush Maini",
+     "ART Grand Prix",
+     94
+    ],
+    [
+     "Ritomo Miyata",
+     "Hitech",
+     82
+    ],
+    [
+     "Tasanapol Inthraphuvasak",
+     "ART Grand Prix",
+     71
+    ],
+    [
+     "Oliver Goethe",
+     "MP Motorsport",
+     55
+    ],
+    [
+     "Rafael Villagómez",
+     "Van Amersfoort Racing",
+     43
+    ],
+    [
+     "John Bennett",
+     "Trident",
+     38
+    ],
+    [
+     "Roman Bilinski",
+     "DAMS Lucas Oil",
+     36
+    ],
+    [
+     "Sebastián Montoya",
+     "Prema Racing",
+     31
+    ],
+    [
+     "Emerson Fittipaldi Jr.",
+     "AIX Racing",
+     28
+    ],
+    [
+     "Colton Herta",
+     "Hitech",
+     26
+    ],
+    [
+     "Mari Boya",
+     "Prema Racing",
+     21
+    ],
+    [
+     "Nico Varrone",
+     "Van Amersfoort Racing",
+     15
+    ],
+    [
+     "Cian Shields",
+     "AIX Racing",
+     10
+    ],
+    [
+     "Hiyu Yamakoshi",
+     "Van Amersfoort Racing",
+     2
+    ],
+    [
+     "Ugo Ugochukwu",
+     "",
+     2
+    ],
+    [
+     "Nicola Lacorte",
+     "",
+     0
+    ],
+    [
+     "Bruno del Pino",
+     "",
+     0
+    ],
+    [
+     "Freddie Slater",
+     "",
+     0
+    ]
+   ]
+  }
+ ],
+ "entriesTitle": "2026 drivers",
+ "entries": [
+  [
+   "1",
+   "Rafael Câmara",
+   "Invicta Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "2",
+   "Joshua Dürksen",
+   "Invicta Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "3",
+   "Ritomo Miyata",
+   "Hitech",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "4",
+   "Colton Herta",
+   "Hitech",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "5",
+   "Noel León",
+   "Campos Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "6",
+   "Nikola Tsolov",
+   "Campos Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "7",
+   "Dino Beganovic",
+   "DAMS Lucas Oil",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "8",
+   "Roman Bilinski",
+   "DAMS Lucas Oil",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "9",
+   "Gabriele Minì",
+   "MP Motorsport",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "10",
+   "Oliver Goethe",
+   "MP Motorsport",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "11",
+   "Sebastián Montoya",
+   "Prema Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "12",
+   "Mari Boya",
+   "Prema Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "14",
+   "Martinius Stenshorne",
+   "Rodin Motorsport",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "15",
+   "Alex Dunne",
+   "Rodin Motorsport",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "16",
+   "Kush Maini",
+   "ART Grand Prix",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "17",
+   "Tasanapol Inthraphuvasak",
+   "ART Grand Prix",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "20",
+   "Emerson Fittipaldi Jr.",
+   "AIX Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "21",
+   "Cian Shields",
+   "AIX Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "22",
+   "Nico Varrone (Rds 1–11), Hiyu Yamakoshi (Rd 12)",
+   "Van Amersfoort Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "23",
+   "Rafael Villagómez",
+   "Van Amersfoort Racing",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "24",
+   "Laurens van Hoepen",
+   "Trident",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ],
+  [
+   "25",
+   "John Bennett",
+   "Trident",
+   "Dallara F2 2024 · Mecachrome V6 turbo"
+  ]
+ ]
+}

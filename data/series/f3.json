@@ -1,0 +1,469 @@
+{
+ "id": "f3",
+ "season": "2026",
+ "updated": "2026-12-03",
+ "sources": [
+  [
+   "FIA Formula 3 official standings",
+   "https://www.fiaformula3.com/Standings/Driver"
+  ],
+  [
+   "Wikipedia: 2026 FIA Formula 3 Championship",
+   "https://en.wikipedia.org/wiki/2026_FIA_Formula_3_Championship",
+   "CC BY-SA 4.0"
+  ],
+  [
+   "Formula1.com: Ugochukwu crowned 2026 champion",
+   "https://www.formula1.com/en/latest/article/f3-ugochukwu-is-crowned-2026-champion-as-taponen-earns-maiden-win.7ksMVdTT8EyqtHDCSlLNXW"
+  ],
+  [
+   "Crash.net: Madrid title showdown",
+   "https://www.crash.net/f3/news/1104530/1/ex-mclaren-junior-wins-f3-title-after-dramatic-madrid-showdown"
+  ],
+  [
+   "Crash.net: 2026 Belgium and Hungary F3 results",
+   "https://www.crash.net/f3/results/1101951/1/2026-hungary-f3-full-results"
+  ],
+  [
+   "Pit Debrief: Monza Feature Race",
+   "https://www.pitdebrief.com/?p=142954"
+  ],
+  [
+   "Honda Racing: Monza Sprint",
+   "https://honda.racing/fia-formula-3/post/fiaf3-2026-rd08-sprint"
+  ]
+ ],
+ "calendar": [
+  {
+   "rd": "1",
+   "name": "Melbourne",
+   "circuit": "Albert Park Circuit",
+   "location": "Melbourne, Australia",
+   "start": "2026-03-07",
+   "end": "2026-03-08",
+   "winner": "Sprint Bruno del Pino · Feature Ugo Ugochukwu",
+   "pole": "Feature Théophile Naël"
+  },
+  {
+   "rd": "2",
+   "name": "Monaco",
+   "circuit": "Circuit de Monaco",
+   "location": "Monaco",
+   "start": "2026-06-06",
+   "end": "2026-06-07",
+   "winner": "Sprint Gerrard Xie · Feature Brando Badoer",
+   "pole": "Feature Théophile Naël",
+   "note": "Xie was given the sprint win after Hiyu Yamakoshi was disqualified."
+  },
+  {
+   "rd": "3",
+   "name": "Barcelona",
+   "circuit": "Circuit de Barcelona-Catalunya",
+   "location": "Montmeló, Spain",
+   "start": "2026-06-13",
+   "end": "2026-06-14",
+   "winner": "Sprint James Wharton · Feature Théophile Naël",
+   "pole": "Feature Théophile Naël"
+  },
+  {
+   "rd": "4",
+   "name": "Spielberg",
+   "circuit": "Red Bull Ring",
+   "location": "Spielberg, Austria",
+   "start": "2026-06-27",
+   "end": "2026-06-28",
+   "winner": "Sprint Ernesto Rivera · Feature Noah Strømsted",
+   "pole": "Feature Hiyu Yamakoshi"
+  },
+  {
+   "rd": "5",
+   "name": "Silverstone",
+   "circuit": "Silverstone Circuit",
+   "location": "Silverstone, UK",
+   "start": "2026-07-04",
+   "end": "2026-07-05",
+   "winner": "Sprint Ugo Ugochukwu"
+  },
+  {
+   "rd": "6",
+   "name": "Spa-Francorchamps",
+   "circuit": "Circuit de Spa-Francorchamps",
+   "location": "Stavelot, Belgium",
+   "start": "2026-07-18",
+   "end": "2026-07-19",
+   "winner": "Sprint Jin Nakamura · Feature Ernesto Rivera",
+   "pole": "Feature Freddie Slater"
+  },
+  {
+   "rd": "7",
+   "name": "Budapest",
+   "circuit": "Hungaroring",
+   "location": "Mogyoród, Hungary",
+   "start": "2026-07-25",
+   "end": "2026-07-26",
+   "winner": "Sprint Théophile Naël · Feature Freddie Slater"
+  },
+  {
+   "rd": "8",
+   "name": "Monza",
+   "circuit": "Monza Circuit",
+   "location": "Monza, Italy",
+   "start": "2026-09-05",
+   "end": "2026-09-06",
+   "winner": "Sprint Taito Kato · Feature Nicola Lacorte",
+   "pole": "Feature Freddie Slater"
+  },
+  {
+   "rd": "9",
+   "name": "Madrid (finale)",
+   "circuit": "Madring",
+   "location": "Madrid, Spain",
+   "start": "2026-09-11",
+   "end": "2026-09-13",
+   "winner": "Sprint Théophile Naël · Feature 1 Pedro Clerot · Feature 2 Tuukka Taponen",
+   "note": "Extra feature race added. Ugochukwu finished 2nd in Feature 2 to take the title."
+  }
+ ],
+ "champions": [
+  [
+   "Drivers",
+   "Ugo Ugochukwu",
+   "Campos Racing, 159 pts · first American F3 champion"
+  ],
+  [
+   "Teams",
+   "Campos Racing",
+   "Clinched in Madrid"
+  ]
+ ],
+ "standingsNote": "Final (round 9 of 9). Teams per the season entry list; mid-season seat changes not shown.",
+ "standings": [
+  {
+   "title": "Drivers",
+   "rows": [
+    [
+     "Ugo Ugochukwu",
+     "Campos Racing",
+     159
+    ],
+    [
+     "Freddie Slater",
+     "Trident",
+     145
+    ],
+    [
+     "Tuukka Taponen",
+     "MP Motorsport",
+     109
+    ],
+    [
+     "Taito Kato",
+     "ART Grand Prix",
+     105
+    ],
+    [
+     "Théophile Naël",
+     "Campos Racing",
+     88
+    ],
+    [
+     "Pedro Clerot",
+     "Rodin Motorsport",
+     88
+    ],
+    [
+     "Ernesto Rivera",
+     "Campos Racing",
+     87
+    ],
+    [
+     "Brando Badoer",
+     "Rodin Motorsport",
+     71
+    ],
+    [
+     "Hiyu Yamakoshi",
+     "Van Amersfoort Racing",
+     71
+    ],
+    [
+     "Noah Strømsted",
+     "Trident",
+     65
+    ],
+    [
+     "Bruno del Pino",
+     "Van Amersfoort Racing",
+     57
+    ],
+    [
+     "Maciej Gładysz",
+     "ART Grand Prix",
+     54
+    ],
+    [
+     "Mattia Colnaghi",
+     "MP Motorsport",
+     54
+    ],
+    [
+     "Jin Nakamura",
+     "Hitech",
+     53
+    ],
+    [
+     "Alessandro Giusti",
+     "MP Motorsport",
+     45
+    ],
+    [
+     "Enzo Deligny",
+     "Van Amersfoort Racing",
+     40
+    ],
+    [
+     "James Wharton",
+     "Prema Racing",
+     39
+    ],
+    [
+     "Yevan David",
+     "AIX Racing",
+     35
+    ],
+    [
+     "Nicola Lacorte",
+     "DAMS Lucas Oil",
+     33
+    ],
+    [
+     "Kanato Le",
+     "ART Grand Prix",
+     30
+    ],
+    [
+     "Louis Sharp",
+     "Prema Racing",
+     21
+    ],
+    [
+     "Gerrard Xie",
+     "DAMS Lucas Oil",
+     20
+    ],
+    [
+     "A. Powell",
+     "",
+     14
+    ],
+    [
+     "Matteo De Palo",
+     "Trident",
+     7
+    ],
+    [
+     "Brad Benavides",
+     "AIX Racing",
+     6
+    ],
+    [
+     "Christian Ho",
+     "Rodin Motorsport",
+     2
+    ],
+    [
+     "Fionn McLaughlin",
+     "Hitech",
+     2
+    ],
+    [
+     "Fernando Barrichello",
+     "AIX Racing",
+     2
+    ],
+    [
+     "José Garfias",
+     "Prema Racing",
+     1
+    ]
+   ]
+  }
+ ],
+ "entriesTitle": "2026 drivers",
+ "entries": [
+  [
+   "1",
+   "Théophile Naël",
+   "Campos Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "2",
+   "Ugo Ugochukwu",
+   "Campos Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "3",
+   "Patrick Heuzenroeder (Rd 1), Ernesto Rivera (from Rd 2)",
+   "Campos Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "4",
+   "Noah Strømsted",
+   "Trident",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "5",
+   "Freddie Slater",
+   "Trident",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "6",
+   "Matteo De Palo",
+   "Trident",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "7",
+   "Mattia Colnaghi",
+   "MP Motorsport",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "8",
+   "Tuukka Taponen",
+   "MP Motorsport",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "9",
+   "Alessandro Giusti",
+   "MP Motorsport",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "10",
+   "Taito Kato",
+   "ART Grand Prix",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "11",
+   "Maciej Gładysz",
+   "ART Grand Prix",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "12",
+   "Kanato Le",
+   "ART Grand Prix",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "14",
+   "Hiyu Yamakoshi",
+   "Van Amersfoort Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "15",
+   "Enzo Deligny",
+   "Van Amersfoort Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "16",
+   "Bruno del Pino",
+   "Van Amersfoort Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "17",
+   "Pedro Clerot",
+   "Rodin Motorsport",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "18",
+   "Brando Badoer",
+   "Rodin Motorsport",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "19",
+   "Christian Ho",
+   "Rodin Motorsport",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "20",
+   "Louis Sharp",
+   "Prema Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "21",
+   "James Wharton",
+   "Prema Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "22",
+   "José Garfias",
+   "Prema Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "23",
+   "Michael Shin",
+   "Hitech",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "24",
+   "Fionn McLaughlin",
+   "Hitech",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "25",
+   "Jin Nakamura",
+   "Hitech",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "27",
+   "Yevan David",
+   "AIX Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "28",
+   "Fernando Barrichello",
+   "AIX Racing",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "29",
+   "Nicola Lacorte",
+   "DAMS Lucas Oil",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "30",
+   "Nandhavud Bhirombhakdi",
+   "DAMS Lucas Oil",
+   "Dallara F3 2025 · Mecachrome"
+  ],
+  [
+   "31",
+   "Gerrard Xie",
+   "DAMS Lucas Oil",
+   "Dallara F3 2025 · Mecachrome"
+  ]
+ ]
+}

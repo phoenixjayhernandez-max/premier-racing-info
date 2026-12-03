@@ -1209,7 +1209,8 @@ main{max-width:1200px}
 .hr-main b{font-family:var(--font-display);font-weight:var(--display-weight);font-size:var(--text-lg);line-height:1.1;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hr-when{grid-column:1;font-size:var(--text-sm);opacity:.9;font-variant-numeric:tabular-nums}
 .hr-cd{font-family:var(--mono,monospace);font-weight:600}
-.hr-go{grid-column:2;grid-row:1 / 4;font-size:1.5rem;line-height:1}
+.hr-stake{grid-column:1;font-size:var(--text-sm);line-height:1.4;opacity:.92;margin-top:2px;text-wrap:pretty}
+.hr-go{grid-column:2;grid-row:1 / 5;font-size:1.5rem;line-height:1}
 .hh-race + .hh-acts{margin-top:var(--space-md)}
 .pa-cal{width:100%;white-space:normal;text-align:center}
 @media (max-width:600px){
@@ -2087,16 +2088,14 @@ const SESSIONS = {
 // Start times for directory series (no full calendar here) racing in the next few days.
 // worldId: [[session, UTC time, network?, link?], ...]. Kept current by the updater.
 const WORLD_TIMES = {
-  // F2 Lusail (AST = UTC+3): Sprint Sat 19:15, Feature Sun 15:00. Source: formula1.com Qatar GP timetable.
   // F2 Yas Marina finale (GST = UTC+4): Sprint Sat Dec 5 16:15, Feature Sun Dec 6 13:15. Source: formula1.com Abu Dhabi GP 2026 timetable.
-  "f2":[["Sprint race","2026-11-28T16:15:00Z"],["Feature race","2026-11-29T12:00:00Z"],["Abu Dhabi sprint race","2026-12-05T12:15:00Z"],["Abu Dhabi feature race","2026-12-06T09:15:00Z"]],
-  // Supercars, Adelaide Grand Final (ACDT = UTC+10:30). Source: supercars.com track schedule (as of Oct 21).
-  "supercars":[["Race 35","2026-11-27T05:50:00Z"],["Race 36","2026-11-28T04:50:00Z"],["Race 37","2026-11-29T04:45:00Z"]],
-  // NASCAR Brasil finale, Brasília (BRT = UTC-3): three races Sun 9:01, 14:05, 14:31. Source: joint event programme (Copa Truck, Nov 19).
-  "nascar-brasil":[["Race 1","2026-11-29T12:01:00Z"],["Race 2","2026-11-29T17:05:00Z"],["Race 3","2026-11-29T17:31:00Z"]],
-  // Moto2 + Moto3 Valencia finale (CET = UTC+1): Moto3 race Sun 11:00, Moto2 race Sun 12:15. Source: sport-flash.com Valencia GP session pages.
-  "moto3":[["Race","2026-11-29T10:00:00Z"]],
-  "moto2":[["Race","2026-11-29T11:15:00Z"]],
+  "f2":[["Abu Dhabi sprint race","2026-12-05T12:15:00Z"],["Abu Dhabi feature race","2026-12-06T09:15:00Z"]],
+  // TCR South America finale, El Pinar (UYT = UTC-3): qualifying Sat 17:00, races Sun 10:00 and 13:13. Sources: campeones.com.ar (Dec 2), motorsports.com.uy (Dec 2026).
+  "tcr-south-america":[["Qualifying","2026-12-05T20:00:00Z"],["Race 1","2026-12-06T13:00:00Z"],["Race 2","2026-12-06T16:13:00Z"]],
+  // Turismo Carretera Gran Premio Coronación, La Plata (ART = UTC-3): qualifying Sat 16:11, final Sun 14:00. Source: ACTC timetable via solotc.com.ar / elintransigente.com (Dec 2).
+  "turismo-carretera":[["Qualifying","2026-12-05T19:11:00Z"],["Final","2026-12-06T17:00:00Z"]],
+  // 24 Hours of Lemons Arse-Freeze-Apalooza, Sonoma (PST = UTC-8): race session I Sat 10:00-16:30, session II Sun 9:00-16:30. Source: 24hoursoflemons.com event page.
+  "lemons":[["Race session I","2026-12-05T18:00:00Z"],["Race session II","2026-12-06T17:00:00Z"]],
 };
 // How long each session runs. Practice and qualifying lengths are the published session lengths; race lengths
 // vary, so their finish times are estimates and show with "~". To set an exact finish, add "eventId|Session"
@@ -2154,9 +2153,17 @@ const SESSION_WATCH = {
 
 // Official race highlight videos on YouTube: "race id": ["video id", "channel"]. Only the series' own channel (or its US broadcaster's),
 // checked with https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID before adding. Races without one get a YouTube search button.
+// "race id": ["YouTube video id", "channel"], or ["https://official highlights page", "Site name"] when the series keeps highlights off YouTube.
 const HIGHLIGHTS = {
   "f1-qat":["G_FfByX4QBI","FORMULA 1"], // checked via oEmbed Nov 30, 2026
+  // MotoGP doesn't post race highlights on YouTube; link the official video on motogp.com instead (checked Dec 3, 2026).
+  "motogp-valencia":["https://www.motogp.com/en/videos/2026/11/29/motogp-highlights-motul-grand-prix-of-valencia/1269206","MotoGP.com"],
+};// What's at stake in a finale or title decider: one short line under the hero race card, shown until the race starts.
+// "race id": "text". Delete the line after the race (or leave it; it hides itself once the race is over).
+const STAKES = {
+  "f1-abu":"Antonelli is champion. Russell, Hamilton and Norris fight for 3rd, 8 points apart. F2 title decider: Dunne, Tsolov, Câmara.",
 };
+
 const LIVE = {};
 const WINNERS_LIVE = {};
 // Top three finishers of each race, used to score prediction picks. Add one line per finished race.
@@ -2770,6 +2777,8 @@ document.addEventListener("click", ev => {
 }, true);
 function highlightsHTML(e){
   const h = HIGHLIGHTS[e.id] || autoHighlight(e);
+  // A link instead of a YouTube id = the series posts highlights only on its own site (MotoGP.com, for one).
+  if (h && /^https:\/\//.test(h[0])) return `<section class="card hl"><h3>Race highlights</h3><div class="mine" style="margin:8px 0 0"><a class="btn watch ${e.series}" href="${esc(h[0])}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">▶ Watch highlights on ${esc(h[1])}</a></div><p class="fine">Official highlights from ${esc(h[1])}.</p></section>`;
   if (h) return `<section class="card hl"><h3>Race highlights</h3><button class="hl-play" type="button" data-yt="${esc(h[0])}" aria-label="Play ${esc(e.name)} highlights"><img src="https://i.ytimg.com/vi/${esc(h[0])}/hqdefault.jpg" alt="" loading="lazy"><span class="hl-btn" aria-hidden="true">▶</span></button><p class="fine">Video: ${esc(h[1])} on YouTube. <a href="https://www.youtube.com/watch?v=${esc(h[0])}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">Open on YouTube</a></p></section>`;
   return `<section class="card hl"><h3>Race highlights</h3><div class="mine" style="margin:8px 0 0"><a class="btn watch ${e.series}" href="${hlSearch(e)}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">Watch highlights on YouTube</a></div><p class="fine">Opens YouTube with this race's highlights from the official channels.</p></section>`;
 }
@@ -3581,7 +3590,7 @@ function renderWeekend(){
   const wk = weekendEvents();
   const el = document.getElementById("weekendTop");
   const t = today();
-  let countLbl, countNum, title, kicker, items;
+  let countLbl, countNum, title, kicker, items, crownPick = false;
   if (wk.length) {
     const live = wk.filter(e => phase(e) === "now").length;
     countLbl = live ? "On track now" : "This weekend";
@@ -3598,6 +3607,9 @@ function renderWeekend(){
     title = "Coming up";
     kicker = "Tap a race for times, results and where to watch.";
     items = next.filter(e => e.start <= new Date(next[0].start.getTime() + 2 * 86400000)).slice(0, 3);
+    // Off-season: lead with the next crown-jewel race (Rolex 24, Daytona 500, Indy 500, Le Mans...) if it's within 6 weeks of the next race.
+    const crown = offseasonOn() && next.find(e => (e.tags || []).includes("24 hours") || /Daytona 500|Indianapolis 500|Indy 500|Le Mans|Bathurst/i.test(e.name));
+    if (crown && !items.includes(crown) && dayDiff(next[0].start, crown.start) <= 42) { items = [crown]; crownPick = true; }
   }
   const ns = items.map(e => [e.id, nextSession(e.id)]).filter(x => x[1]).sort((a, b) => Date.parse(a[1][1]) - Date.parse(b[1][1]));
   LIT_ID = ns.length ? ns[0][0] : null;
@@ -3606,7 +3618,9 @@ function renderWeekend(){
   const nextOther = events.filter(e => !e.cancelled && phase(e) === "future" && !items.includes(e)).sort((a, b) => a.start - b.start)[0];
   // Hero race card: the one race that matters, on the first screen of a phone, with a series-specific alert button.
   const fIso = raceIso(feat), fNs = nextSession(feat.id), cdIso = fIso || (fNs && fNs[1]);
-  const hrLbl = wk.length ? (wk.some(e => phase(e) === "now") ? "On track now" : "This weekend") : "Next race";
+  const isFinale = (feat.tags || []).includes("Finale");
+  const hrLbl = wk.length ? (wk.some(e => phase(e) === "now") ? "On track now" : "This weekend") + (isFinale ? " · Season finale" : "") : crownPick ? "Next big race" : "Next race";
+  const hrStake = STAKES[feat.id] && !(fIso && Date.parse(fIso) < Date.now()) ? `<span class="hr-stake">${esc(STAKES[feat.id])}</span>` : "";
   const hrWhen = fIso ? `Race ${fmtDow.format(new Date(fIso))} ${isoRange(feat, fIso)}` : range(feat);
   const hrCd = cdIso && Date.parse(cdIso) > Date.now() ? ` · <span class="hr-cd" data-cd="${esc(cdIso)}">${esc(cdText(cdIso))}</span>` : "";
   const hrOn = !!pushSub && alertOn(feat.series);
@@ -3622,6 +3636,7 @@ function renderWeekend(){
           <span class="hr-kick">${esc(hrLbl)}</span>
           <span class="hr-main">${plate(feat.series, 24)}<b>${esc(feat.name)}</b></span>
           <span class="hr-when">${esc(hrWhen)}${hrCd}</span>
+          ${hrStake}
           <span class="hr-go" aria-hidden="true">→</span>
         </div>
         <div class="hh-acts"><button class="cta cta-primary" data-ralert="${feat.series}" data-from="hero">${hrOn ? "🔔 Alerts on" : `🔔 Remind me`}</button><button class="cta cta-secondary" data-gotab="calendar">Full calendar</button></div>

@@ -156,7 +156,8 @@ for (const e of EV) {
   } else if (WINNERS[e.id]) body += `<section class="card"><h2>Winner</h2><p>${esc(WINNERS[e.id])}</p></section>`;
   if (past || WINNERS[e.id] || HIGHLIGHTS[e.id]) {
     const hl = HIGHLIGHTS[e.id], q = encodeURIComponent(`${e.year} ${e.name} ${full} race highlights`);
-    body += hl ? `<section class="card"><h2>Race highlights</h2><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(hl[0])}?rel=0" title="${esc(nm)} highlights" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p><small>Video: ${esc(hl[1])} on YouTube.</small></p></section>`
+    body += hl && /^https:\/\//.test(hl[0]) ? `<section class="card"><h2>Race highlights</h2><div class="btns"><a class="btn p" href="${esc(hl[0])}" rel="noopener">▶ Watch highlights on ${esc(hl[1])}</a></div></section>`
+      : hl ? `<section class="card"><h2>Race highlights</h2><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(hl[0])}?rel=0" title="${esc(nm)} highlights" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p><small>Video: ${esc(hl[1])} on YouTube.</small></p></section>`
       : `<section class="card"><h2>Race highlights</h2><div class="btns"><a class="btn p" href="https://www.youtube.com/results?search_query=${q}" rel="noopener">▶ Watch highlights on YouTube</a></div></section>`;
   }
   body += `<section class="card"><h2>How to watch in the US</h2><div class="btns">${watchList(e.s)}</div></section>`;

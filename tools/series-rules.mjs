@@ -28,5 +28,9 @@ export const RULES = [
   ["motoamerica", /MotoAmerica/i], ["bsb", /\bBSB\b|British Superbike/i], ["ewc", /Endurance World Championship|Suzuka 8 Hours|Bol d'Or/i], ["iomtt", /Isle of Man TT|\bTT Races\b/i],
   ["supercross", /Supercross/i], ["promotocross", /Pro Motocross/i], ["smx", /SuperMotocross|\bSMX\b/], ["mxgp", /\bMXGP\b|MX2/], ["speedway", /Speedway GP|Speedway Grand Prix/i],
   ["aft", /American Flat Track|\bAFT\b/], ["kotb", /King of the Baggers/i],
+  ["froceania", /Formula Regional Oceania|FR Oceania|Toyota Racing Series|\bTRS\b/i], ["gtcup", /GT Cup Open/i], ["tcr-south-america", /TCR South America/i],
+  ["ajrr", /All Japan Road Race|全日本ロードレース/i], ["transam", /Trans ?Am\b/i], ["cars-tour", /CARS Tour/i], ["whelen-mod", /Whelen Modified|Modified Tour/i],
+  ["asa-stars", /ASA STARS|STARS National Tour/i], ["usac-sprint", /\bUSAC\b/], ["lucas-lm", /Lucas Oil Late Model/i], ["woo-lm", /World of Outlaws.*Late Model|Case Late Model/i],
+  ["super-dirtcar", /Super DIRTcar|Big Block Modified/i], ["mx5cup", /MX-5 Cup/i], ["usf-juniors", /USF Juniors/i], ["gncc", /\bGNCC\b|Grand National Cross Country/i],
 ];
 

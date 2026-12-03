@@ -1,0 +1,319 @@
+{
+ "id": "f1academy",
+ "season": "2026",
+ "updated": "2026-12-03",
+ "sources": [
+  [
+   "F1 Academy official standings",
+   "https://www.f1academy.com/Racing-Series/Standings/Driver"
+  ],
+  [
+   "Wikipedia: 2026 F1 Academy season",
+   "https://en.wikipedia.org/wiki/2026_F1_Academy_season",
+   "CC BY-SA 4.0"
+  ],
+  [
+   "Formula1.com: Palmowski crowned 2026 champion in Austin",
+   "https://www.formula1.com/en/latest/article/f1-academy-palmowski-crowned-2026-champion-as-alba-larsen-takes-maiden-victory-in-austin.4AiAv0y5slEikwSUxzQuX4"
+  ],
+  [
+   "Formula1.com: Las Vegas Feature Race",
+   "https://www.formula1.com/en/latest/article/f1-academy-palmowski-fends-off-larsen-for-victory-as-campos-racing-claim-teams-title-in-las-vegas.6Fw8vZsWjOFWzvtWp4diBW"
+  ]
+ ],
+ "calendar": [
+  {
+   "rd": "1",
+   "name": "Shanghai",
+   "circuit": "Shanghai International Circuit",
+   "location": "Shanghai, China",
+   "start": "2026-03-14",
+   "end": "2026-03-15",
+   "winner": "Reverse grid Nina Gademan · Feature Emma Felbermayr",
+   "pole": "Alisha Palmowski"
+  },
+  {
+   "rd": "2",
+   "name": "Montreal",
+   "circuit": "Circuit Gilles Villeneuve",
+   "location": "Montreal, Canada",
+   "start": "2026-05-23",
+   "end": "2026-05-24",
+   "winner": "Opening Alisha Palmowski · Reverse grid Mathilda Paatz · Feature Alisha Palmowski",
+   "pole": "Alisha Palmowski",
+   "note": "Three races"
+  },
+  {
+   "rd": "3",
+   "name": "Silverstone",
+   "circuit": "Silverstone Circuit",
+   "location": "Silverstone, UK",
+   "start": "2026-07-04",
+   "end": "2026-07-05",
+   "winner": "Reverse grid Emma Felbermayr · Feature Alisha Palmowski",
+   "pole": "Chiara Bättig"
+  },
+  {
+   "rd": "4",
+   "name": "Zandvoort",
+   "circuit": "Circuit Zandvoort",
+   "location": "Zandvoort, Netherlands",
+   "start": "2026-08-22",
+   "end": "2026-08-23",
+   "winner": "Reverse grid Payton Westcott · Feature Alisha Palmowski",
+   "pole": "Alisha Palmowski"
+  },
+  {
+   "rd": "–",
+   "name": "Jeddah",
+   "circuit": "Jeddah Corniche Circuit",
+   "location": "Jeddah, Saudi Arabia",
+   "start": "2026-04-18",
+   "end": "2026-04-19",
+   "cancelled": true,
+   "note": "Cancelled"
+  },
+  {
+   "rd": "5",
+   "name": "Austin",
+   "circuit": "Circuit of the Americas",
+   "location": "Austin, Texas, USA",
+   "start": "2026-10-23",
+   "end": "2026-10-25",
+   "winner": "Opening Alisha Palmowski · Reverse grid Alba Hurup Larsen",
+   "pole": "Alisha Palmowski",
+   "note": "Three races. Palmowski clinched the title in the reverse grid race. Feature race winner still to be added."
+  },
+  {
+   "rd": "6",
+   "name": "Las Vegas (finale)",
+   "circuit": "Las Vegas Strip Circuit",
+   "location": "Las Vegas, Nevada, USA",
+   "start": "2026-11-20",
+   "end": "2026-11-21",
+   "winner": "Reverse grid Alba Hurup Larsen · Feature Alisha Palmowski",
+   "pole": "Alisha Palmowski",
+   "note": "Campos Racing clinched the teams' title."
+  }
+ ],
+ "champions": [
+  [
+   "Drivers",
+   "Alisha Palmowski",
+   "Campos Racing (Red Bull Racing), 209 pts · clinched in Austin"
+  ],
+  [
+   "Teams",
+   "Campos Racing",
+   "Clinched in Las Vegas"
+  ]
+ ],
+ "standingsNote": "Final (round 6 of 6)",
+ "standings": [
+  {
+   "title": "Drivers",
+   "rows": [
+    [
+     "Alisha Palmowski",
+     "Campos Racing",
+     209
+    ],
+    [
+     "Nina Gademan",
+     "MP Motorsport",
+     134
+    ],
+    [
+     "Emma Felbermayr",
+     "Rodin Motorsport",
+     125
+    ],
+    [
+     "Alba Hurup Larsen",
+     "MP Motorsport",
+     104
+    ],
+    [
+     "Payton Westcott",
+     "Prema Racing",
+     82
+    ],
+    [
+     "Megan Bruce",
+     "Campos Racing",
+     59
+    ],
+    [
+     "Natalia Granada",
+     "Prema Racing",
+     59
+    ],
+    [
+     "Ella Lloyd",
+     "Rodin Motorsport",
+     52
+    ],
+    [
+     "Lisa Billard",
+     "ART Grand Prix",
+     41
+    ],
+    [
+     "Mathilda Paatz",
+     "Prema Racing",
+     37
+    ],
+    [
+     "Rafaela Ferreira",
+     "Campos Racing",
+     30
+    ],
+    [
+     "Rachel Robertson",
+     "Hitech",
+     28
+    ],
+    [
+     "Jade Jacquet",
+     "ART Grand Prix",
+     26
+    ],
+    [
+     "Chiara Bättig (wildcard)",
+     "Hitech",
+     22
+    ],
+    [
+     "Kaylee Countryman",
+     "ART Grand Prix",
+     14
+    ],
+    [
+     "Ava Dobson",
+     "Hitech",
+     14
+    ],
+    [
+     "Esmee Kosterman",
+     "MP Motorsport",
+     12
+    ],
+    [
+     "L. Fluxa Cross (wildcard)",
+     "",
+     10
+    ],
+    [
+     "Ella Stevens",
+     "Rodin Motorsport",
+     10
+    ]
+   ]
+  }
+ ],
+ "entriesTitle": "2026 drivers",
+ "entries": [
+  [
+   "3",
+   "Nina Gademan",
+   "MP Motorsport",
+   "Tatuus F4-T421 · Alpine support"
+  ],
+  [
+   "12",
+   "Alba Hurup Larsen",
+   "MP Motorsport",
+   "Tatuus F4-T421 · Ferrari support"
+  ],
+  [
+   "32",
+   "Esmee Kosterman",
+   "MP Motorsport",
+   "Tatuus F4-T421"
+  ],
+  [
+   "4",
+   "Megan Bruce",
+   "Campos Racing",
+   "Tatuus F4-T421"
+  ],
+  [
+   "18",
+   "Rafaela Ferreira",
+   "Campos Racing",
+   "Tatuus F4-T421 · Racing Bulls support"
+  ],
+  [
+   "21",
+   "Alisha Palmowski",
+   "Campos Racing",
+   "Tatuus F4-T421 · Red Bull Racing support"
+  ],
+  [
+   "5",
+   "Emma Felbermayr",
+   "Rodin Motorsport",
+   "Tatuus F4-T421 · Audi support"
+  ],
+  [
+   "20",
+   "Ella Lloyd",
+   "Rodin Motorsport",
+   "Tatuus F4-T421 · McLaren support"
+  ],
+  [
+   "28",
+   "Ella Stevens",
+   "Rodin Motorsport",
+   "Tatuus F4-T421"
+  ],
+  [
+   "8",
+   "Mathilda Paatz",
+   "Prema Racing",
+   "Tatuus F4-T421 · Aston Martin support"
+  ],
+  [
+   "9",
+   "Payton Westcott",
+   "Prema Racing",
+   "Tatuus F4-T421 · Mercedes support"
+  ],
+  [
+   "19",
+   "Natalia Granada",
+   "Prema Racing",
+   "Tatuus F4-T421"
+  ],
+  [
+   "14",
+   "Lisa Billard",
+   "ART Grand Prix",
+   "Tatuus F4-T421"
+  ],
+  [
+   "91",
+   "Kaylee Countryman",
+   "ART Grand Prix",
+   "Tatuus F4-T421 · Haas support"
+  ],
+  [
+   "95",
+   "Jade Jacquet",
+   "ART Grand Prix",
+   "Tatuus F4-T421 · Williams support"
+  ],
+  [
+   "55",
+   "Ava Dobson",
+   "Hitech",
+   "Tatuus F4-T421"
+  ],
+  [
+   "56",
+   "Rachel Robertson",
+   "Hitech",
+   "Tatuus F4-T421"
+  ]
+ ]
+}
