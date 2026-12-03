@@ -3595,7 +3595,7 @@ function offseasonHTML(){
     ${champs.length ? `<div class="os-champs"><h3 class="h4">${SEASON} champions</h3><ul>${champs.map(([s, c]) => `<li class="${s}">${plate(s, 18)}<span>${esc(c)}</span></li>`).join("")}</ul><a class="tlink" href="/recap/">${SEASON} season in review →</a></div>` : ""}
   </section>`;
 }
-// ---------- Christmas: Dec 1–25, gone on Dec 26 (or ?xmas=1). Snow on the home hero plus a dismissible greeting. ----------
+// ---------- Christmas: snow on the home hero Dec 1–25, plus a dismissible greeting on Dec 25 (preview both with ?xmas=1). ----------
 function xmasOn(){ if (/[?&]xmas=1\b/.test(location.search)) return true; const t = today(); return t.getMonth() === 11 && t.getDate() <= 25; }
 function xmasSnowHTML(){
   if (!xmasOn()) return "";
@@ -3604,7 +3604,8 @@ function xmasSnowHTML(){
   return `<div class="xm-snow" aria-hidden="true">${f}</div>`;
 }
 function xmasNoteHTML(){
-  if (!xmasOn()) return "";
+  // The greeting shows on Christmas Day only; the snow runs all of Dec 1–25.
+  const t = today(); if (!(/[?&]xmas=1\b/.test(location.search) || (t.getMonth() === 11 && t.getDate() === 25))) return "";
   try { if (localStorage.getItem("pri-xmas-" + new Date().getFullYear())) return ""; } catch (e) {}
   return `<p class="xm-note" id="xmNote"><span>🎄 Merry Christmas from Premier Racing Info</span><button type="button" aria-label="Hide holiday message" data-xmclose>×</button></p>`;
 }
