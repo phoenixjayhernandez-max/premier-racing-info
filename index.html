@@ -1202,7 +1202,7 @@ main{max-width:1200px}
 .hh-copy .hh-acts{animation:rise .8s cubic-bezier(.2,.8,.2,1) .24s both}
 /* Christmas (Dec 1–25): light snowfall over the home hero and a one-line greeting. Hidden with reduced motion (snow only). */
 .xm-snow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.xm-snow i{position:absolute;top:-12px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:#fff;opacity:var(--o,.7);animation:xm-fall var(--d,12s) linear var(--w,0s) infinite;filter:blur(.3px)}
+.xm-snow i{position:absolute;top:-12px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:#fff;opacity:var(--o,.7);animation:xm-fall var(--d,12s) linear var(--w,0s) infinite;box-shadow:0 0 3px rgba(255,255,255,.9),0 0 1px rgba(0,8,46,.5)}
 @keyframes xm-fall{to{transform:translate3d(var(--x,20px),110vh,0)}}
 @media (prefers-reduced-motion:reduce){.xm-snow{display:none}}
 .hh-copy{position:relative;z-index:1}
@@ -3599,8 +3599,8 @@ function offseasonHTML(){
 function xmasOn(){ if (/[?&]xmas=1\b/.test(location.search)) return true; const t = today(); return t.getMonth() === 11 && t.getDate() <= 25; }
 function xmasSnowHTML(){
   if (!xmasOn()) return "";
-  let f = ""; for (let i = 0; i < 14; i++) { const r = n => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1, a = n => Math.abs(r(n));
-    f += `<i style="left:${(a(1) * 100).toFixed(1)}%;--s:${(2 + a(2) * 2.5).toFixed(1)}px;--o:${(.25 + a(3) * .35).toFixed(2)};--d:${(14 + a(4) * 10).toFixed(1)}s;--w:-${(a(5) * 18).toFixed(1)}s;--x:${(a(6) * 60 - 30).toFixed(0)}px"></i>`; }
+  let f = ""; for (let i = 0; i < 22; i++) { const r = n => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1, a = n => Math.abs(r(n));
+    f += `<i style="left:${(a(1) * 100).toFixed(1)}%;--s:${(3 + a(2) * 3).toFixed(1)}px;--o:${(.65 + a(3) * .3).toFixed(2)};--d:${(12 + a(4) * 9).toFixed(1)}s;--w:-${(a(5) * 18).toFixed(1)}s;--x:${(a(6) * 60 - 30).toFixed(0)}px"></i>`; }
   return `<div class="xm-snow" aria-hidden="true">${f}</div>`;
 }
 function xmasNoteHTML(){
