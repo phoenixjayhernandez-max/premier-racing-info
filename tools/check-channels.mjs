@@ -15,7 +15,7 @@ async function page(ref) {
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
   if (!r.ok) return { ref, error: "HTTP " + r.status };
   const h = await r.text();
-  if (process.env.DEBUG_VERIFIED && !globalThis.dumped) { globalThis.dumped = 1; const re = /.{0,120}(verif|subscriber).{0,120}/gi; let m, k = 0; while ((m = re.exec(h)) && k++ < 25) console.log("DEBUG", m[0].replace(/\s+/g, " ")); }
+  if (process.env.DEBUG_VERIFIED && !globalThis.dumped) { globalThis.dumped = 1; const i = h.indexOf("pageHeaderViewModel"); console.log("DEBUG", i, h.slice(i, i + 6000)); }
   const id = (h.match(/"externalId":"(UC[\w-]{22})"/) || h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/) || [])[1];
   const title = dec((h.match(/<meta property="og:title" content="([^"]*)"/) || [])[1]);
   // The channel's own header comes before any video/shelf renderers; only look there for the badge.
