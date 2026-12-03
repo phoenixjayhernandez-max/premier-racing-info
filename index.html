@@ -1200,6 +1200,15 @@ main{max-width:1200px}
 .hh-copy h1{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 .hh-copy .lead{animation:rise .8s cubic-bezier(.2,.8,.2,1) .12s both}
 .hh-copy .hh-acts{animation:rise .8s cubic-bezier(.2,.8,.2,1) .24s both}
+/* Christmas (Dec 1–25): light snowfall over the home hero and a one-line greeting. Hidden with reduced motion (snow only). */
+.xm-snow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.xm-snow i{position:absolute;top:-12px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:#fff;opacity:var(--o,.7);animation:xm-fall var(--d,12s) linear var(--w,0s) infinite;filter:blur(.3px)}
+@keyframes xm-fall{to{transform:translate3d(var(--x,20px),110vh,0)}}
+@media (prefers-reduced-motion:reduce){.xm-snow{display:none}}
+.hh-copy{position:relative;z-index:1}
+.xm-note{display:flex;align-items:center;gap:var(--space-xs);width:max-content;max-width:100%;margin:0 0 var(--space-sm);padding:4px 6px 4px 12px;border:1px solid color-mix(in oklab,var(--band-ink) 30%,transparent);border-radius:999px;font-size:var(--text-sm);color:var(--band-ink);background:color-mix(in oklab,#C8102E 22%,transparent)}
+.xm-note button{border:0;background:none;color:inherit;font-size:1.1rem;line-height:1;padding:2px 6px;cursor:pointer;opacity:.8}
+.xm-note button:hover{opacity:1}
 /* Hero race card: the race this weekend (or next), tappable, on the first screen */
 .hh-race{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-sm);row-gap:2px;align-items:center;max-width:480px;margin-top:var(--space-md);padding:var(--space-sm) var(--space-md);border:1px solid color-mix(in oklab,var(--band-ink) 24%,transparent);border-left:4px solid var(--color-accent,#2461E9);border-radius:var(--radius-card);background:color-mix(in oklab,var(--band) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--band-ink);cursor:pointer;animation:rise .8s cubic-bezier(.2,.8,.2,1) .18s both}
 .hh-race:hover{border-color:color-mix(in oklab,var(--band-ink) 45%,transparent);border-left-color:var(--color-accent,#2461E9)}
@@ -3586,6 +3595,24 @@ function offseasonHTML(){
     ${champs.length ? `<div class="os-champs"><h3 class="h4">${SEASON} champions</h3><ul>${champs.map(([s, c]) => `<li class="${s}">${plate(s, 18)}<span>${esc(c)}</span></li>`).join("")}</ul><a class="tlink" href="/recap/">${SEASON} season in review →</a></div>` : ""}
   </section>`;
 }
+// ---------- Christmas: Dec 1–25, gone on Dec 26 (or ?xmas=1). Snow on the home hero plus a dismissible greeting. ----------
+function xmasOn(){ if (/[?&]xmas=1\b/.test(location.search)) return true; const t = today(); return t.getMonth() === 11 && t.getDate() <= 25; }
+function xmasSnowHTML(){
+  if (!xmasOn()) return "";
+  let f = ""; for (let i = 0; i < 28; i++) { const r = n => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1, a = n => Math.abs(r(n));
+    f += `<i style="left:${(a(1) * 100).toFixed(1)}%;--s:${(3 + a(2) * 5).toFixed(1)}px;--o:${(.35 + a(3) * .5).toFixed(2)};--d:${(9 + a(4) * 10).toFixed(1)}s;--w:-${(a(5) * 18).toFixed(1)}s;--x:${(a(6) * 60 - 30).toFixed(0)}px"></i>`; }
+  return `<div class="xm-snow" aria-hidden="true">${f}</div>`;
+}
+function xmasNoteHTML(){
+  if (!xmasOn()) return "";
+  try { if (localStorage.getItem("pri-xmas-" + new Date().getFullYear())) return ""; } catch (e) {}
+  return `<p class="xm-note" id="xmNote"><span>🎄 Merry Christmas from Premier Racing Info</span><button type="button" aria-label="Hide holiday message" data-xmclose>×</button></p>`;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest("[data-xmclose]"); if (!b) return;
+  try { localStorage.setItem("pri-xmas-" + new Date().getFullYear(), "1"); } catch (e) {}
+  const n = document.getElementById("xmNote"); if (n) n.remove();
+});
 function renderWeekend(){
   const wk = weekendEvents();
   const el = document.getElementById("weekendTop");
@@ -3628,7 +3655,9 @@ function renderWeekend(){
     <section class="home-hero" aria-labelledby="homeTitle">
       <div class="hh-band">
       <div class="hh-media" aria-hidden="true"><div class="hh-ph on" data-sphoto="${feat.series}"></div><div class="hh-ph b"></div></div>
+      ${xmasSnowHTML()}
       <div class="hh-copy">
+        ${xmasNoteHTML()}
         <div id="liveNow">${liveNowHTML()}</div>
         <h1 id="homeTitle">Never miss a start<span class="visually-hidden">: race start times in your time zone</span></h1>
         <p class="lead">Every session of ${ORDER.length} top series in your time zone, plus race dates for ${WORLD_LIST.length - ORDER.length} more, with where to watch.</p>
