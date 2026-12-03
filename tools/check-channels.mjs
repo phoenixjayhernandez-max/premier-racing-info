@@ -37,9 +37,34 @@ async function feed(id) {
   return { author, n: entries.length, hl: entries.filter(e => !e.s && KEEP.test(e.t)).length, last: entries[0] && entries[0].d, titles: entries.slice(0, 6).map(e => `${e.d} ${e.s ? "[short] " : ""}${e.t}`) };
 }
 
+// "?words" in a candidates line = search YouTube for channels and list the top results (ID, name, badge, handle).
+async function search(q) {
+  const r = await fetch(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=EgIQAg%253D%253D`, { headers: UA, signal: AbortSignal.timeout(20000) });
+  const h = await r.text(), out = [];
+  for (const part of h.split('"channelRenderer":').slice(1, 7)) {
+    const seg = part.slice(0, 8000);
+    const id = (seg.match(/"channelId":"(UC[\w-]{22})"/) || [])[1];
+    const title = dec((seg.match(/"title":\{"simpleText":"([^"]*)"/) || [])[1]);
+    const handle = (seg.match(/"canonicalBaseUrl":"\/(@[^"]+)"/) || [])[1];
+    const subs = dec((seg.match(/"videoCountText":\{[^}]*"simpleText":"([^"]+)"/) || seg.match(/"subscriberCountText":\{[^}]*"simpleText":"([^"]+)"/) || [])[1]);
+    const verified = /BADGE_STYLE_TYPE_VERIFIED|"Verified"/.test(seg.slice(0, seg.indexOf('"descriptionSnippet"') > 0 ? seg.indexOf('"descriptionSnippet"') : 8000));
+    if (id) out.push(`${id} | "${title}" | ${handle ? decodeURIComponent(handle) : "-"} | ${verified ? "VERIFIED" : "not verified"} | ${subs || "?"}`);
+  }
+  if (!out.length && process.env.DEBUG_VERIFIED) console.log("DEBUG search", h.length, (h.match(/"[a-zA-Z]+(Renderer|ViewModel)"/g) || []).slice(0, 60).join(" "));
+  return out;
+}
+
 const lines = fs.readFileSync(process.argv[2] || "tools/channel-candidates.txt", "utf8").split("\n").map(l => l.replace(/#.*/, "").trim()).filter(Boolean);
 const out = [];
 for (const line of lines) {
+  if (/^\S+\s+\?/.test(line)) {
+    const [series, q] = [line.split(/\s+/)[0], line.replace(/^\S+\s+\?/, "")];
+    let res = []; try { res = await search(q); } catch (e) { res = ["search failed " + e.message]; }
+    console.log(`${series.padEnd(18)} SEARCH "${q}"\n${res.map(x => "      " + x).join("\n") || "      (no channels)"}`);
+    out.push({ series, search: q, results: res });
+    await new Promise(r => setTimeout(r, 600));
+    continue;
+  }
   const [series, ...refs] = line.split(/\s+/);
   for (const ref of refs) {
     let res;
