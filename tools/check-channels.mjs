@@ -15,14 +15,15 @@ async function page(ref) {
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
   if (!r.ok) return { ref, error: "HTTP " + r.status };
   const h = await r.text();
-  if (process.env.DEBUG_VERIFIED && !globalThis.dumped) { globalThis.dumped = 1; const i = h.indexOf("pageHeaderViewModel"); console.log("DEBUG", i, h.slice(i, i + 6000)); }
+
   const id = (h.match(/"externalId":"(UC[\w-]{22})"/) || h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/) || [])[1];
   const title = dec((h.match(/<meta property="og:title" content="([^"]*)"/) || [])[1]);
-  // The channel's own header comes before any video/shelf renderers; only look there for the badge.
-  const cut = h.indexOf('"tabs":');
-  const head = cut > 0 ? h.slice(0, cut) : h.slice(0, 400000);
-  const verified = /BADGE_STYLE_TYPE_VERIFIED|"CHECK_CIRCLE_THICK"|"iconName":"CHECK_CIRCLE_FILLED"|AUDIO_BADGE|BADGE_STYLE_TYPE_VERIFIED_ARTIST/.test(head);
-  const subs = dec((head.match(/"content":"([\d.,]+[KMB]? subscribers)"/) || head.match(/"subscriberCountText":\{"simpleText":"([^"]+)"/) || head.match(/([\d.,]+[KMB]? subscribers)/) || [])[1]);
+  // The channel's own header (title, badge, subscriber count) is the "header" object; video lockups elsewhere carry other badges.
+  const hi = h.search(/"header":\{"(pageHeaderRenderer|c4TabbedHeaderRenderer)"/);
+  const head = hi > 0 ? h.slice(hi, hi + 20000) : "";
+  if (process.env.DEBUG_VERIFIED && !globalThis.dumped) { globalThis.dumped = 1; console.log("DEBUG", hi, head.slice(0, 4000)); }
+  const verified = /"accessibilityLabel":"Verified"|CHECK_CIRCLE_FILLED|BADGE_STYLE_TYPE_VERIFIED|OFFICIAL_ARTIST_BADGE/.test(head);
+  const subs = dec((head.match(/"content":"([\d.,]+[KMB]? subscribers?)"/) || head.match(/([\d.,]+[KMB]? subscribers?)/) || [])[1]);
   const handle = (h.match(/"canonicalBaseUrl":"\/(@[^"]+)"/) || h.match(/"vanityChannelUrl":"https?:\/\/www\.youtube\.com\/(@[^"]+)"/) || [])[1];
   return { ref, id, title, handle: handle && decodeURIComponent(handle), verified, subs };
 }
