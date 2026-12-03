@@ -1,70 +1,81 @@
-# Candidate official channels to check (series id, then handles or channel IDs). Known-good controls first.
-f1 UCB_qr75-ydFVKSF9Dmo6izg
-motogp UC8pYaQzbBBXg9GIOHRvTmDQ
-f2 @FIAFormula2 @FormulaTwo @FIA_F2
-f3 @FIAFormula3 @FIA_F3
+# Candidate official channels to check before adding them to fetch-videos.mjs.
+# "<series> @handle UC... ..." = open each channel page + feed.  "<series> ?words" = search YouTube for channels.
+f2 @FIAF2 UC8kLSi54inaKSak7udKWw0A
+f3 ?FIA Formula 3 Championship
 f1academy @F1Academy
-supercars @supercars @SupercarsTV
-superformula @superformula @SUPERFORMULA_official @JRPSuperFormula
-freca @FormulaRegionalEurope @FRECA
-framericas @FRAmericas @FormulaRegionalAmericas
+supercars @supercars
+superformula @SUPERFORMULA_official
+freca @fiaformularegionaleu
+framericas @FRAmericas
 euroformula @EuroformulaOpen
-gb3 @GB3Championship @GB3
-f4us @F4USChampionship @F4US
-eurocup3 @Eurocup3 @Eurocup-3
-italianf4 @ItalianF4 @ACISport
-usfpro2000 @USFProChampionships @RoadToIndy
-elms @EuropeanLeMansSeries @ELMS
+gb3 @GB3Championship
+gb3 ?GB3 Championship
+f4us @F4USChampionship
+eurocup3 @Eurocup-3
+italianf4 ?Italian F4 Championship
+usfpro2000 @USFProChampionships
+sflights ?Super Formula Lights
+froceania ?Formula Regional Oceania
+elms ?European Le Mans Series
+lmc ?Le Mans Cup
 alms @AsianLeMansSeries
-igtc @IntercontinentalGTChallenge @IGTC
+igtc ?Intercontinental GT Challenge
 dtm @DTM
-supergt @SUPERGTofficial @supergt @SUPERGT_JP
-adacgtm @ADACMotorsport @ADACGTMasters
-britgt @BritishGT @BritishGTChampionship
-nls @NLSofficial @NLS @nuerburgringlangstreckenserie
-24h @24HSeries @Creventic
-stai @SuperTaikyu @supertaikyu_official
+supergt ?SUPER GT official
+adacgtm ?ADAC GT Masters
+britgt ?British GT Championship
+nls ?NLS Nürburgring Langstrecken-Serie
+24h ?24H Series Creventic
+stai ?Super Taikyu
+fchna ?Ferrari Challenge
 lstna @LamborghiniSquadraCorse
-fchna @FerrariCorseClienti @Ferrari
-grcup @ToyotaGRCup @GRCupNorthAmerica
-pccd @PorscheMotorsport @PorscheCarreraCupDeutschland
-pccgb @CarreraCupGB @PorscheCarreraCupGB
-pccau @CarreraCupAustralia
-nascar-euro @EuroNASCAR @NASCARWhelenEuroSeries
-nascar-brasil @NASCARBrasil @NASCARBrasilSeries
-nascar-mexico @NASCARMexico @NASCARMexicoSeries
-btcc @BTCC
-tcr-world-tour @TCRWorldTour @TCRSeries @FIATCRWorldTour
-tcr-europe @TCREurope @TCREuropeSeries
-tcr-south-america @TCRSouthAmerica @TCRSudamerica
-stock-car-pro @StockCarPro @StockCarProSeries @StockCar
-turismo-carretera @ACTCoficial @TurismoCarretera @ACTC
-tc2000 @TC2000 @TC2000oficial @tc2000tv
-erc @FIAERC @ERC
-ara @AmericanRallyAssociation @ARArally
-w2rc @DakarRally @Dakar @W2RC
+grcup ?Toyota GR Cup North America
+porsche-supercup ?Porsche Motorsport
+pccd @PorscheCarreraCupDeutschland
+pccgb ?Porsche Carrera Cup GB
+pccau ?Porsche Carrera Cup Australia
+pccas ?Porsche Carrera Cup Asia
+nascar-euro @EuroNASCAR
+nascar-brasil ?NASCAR Brasil Series
+nascar-mexico @NASCARMexicoSeries
+nascar-cup ?NASCAR on FOX
+nascar-cup ?NASCAR on NBC
+btcc @OfficialBTCC
+tcr-world-tour ?TCR World Tour
+tcr-europe ?TCR Europe
+tcr-south-america @TCRSouthAmerica
+stock-car-pro ?Stock Car Pro Series
+turismo-carretera ?ACTC Turismo Carretera
+tc2000 ?TC2000 oficial
+erc @FIAERC
+ara @ARArally
+w2rc ?Dakar Rally official
 fd @FormulaDRIFT
-dm @DriftMasters @DriftMastersGP
-ppihc @PikesPeakHillClimb @PPIHC
-score @SCOREInternational @SCOREOffroad
-ultra4 @Ultra4Racing @KingoftheHammers
-woo @WorldofOutlaws @DIRTVision
-highlimit @HighLimitRacing
+dm ?Drift Masters
+ppihc ?Pikes Peak International Hill Climb
+score @SCOREInternational
+ultra4 ?Ultra4 Racing King of the Hammers
+woo @WorldofOutlaws
+highlimit ?High Limit Racing
 sst @StadiumSuperTrucks
-lemons @24HoursofLemons @LemonsRacing
+lemons @24HoursofLemons
+motogp ?MotoGP on FOX
 motoamerica @MotoAmerica
-bsb @BritishSuperbikes @BSB
-ewc @FIMEWC @EWCofficial
-iomtt @TTRacesOfficial @IsleofManTT @ttraces
-mxgp @MXGPTV @MXGP
-speedway @SpeedwayGP @FIMSpeedwayGP
-aft @AmericanFlatTrack @AFT
-transam @TransAmSeries @TransAm
-cars-tour @CARSTour @CARSRacingTour
-asa-stars @ASASTARS @ASAStarsTour
-usac-sprint @USACRacing @USAC
-lucas-lm @LucasOilLateModelDirtSeries @LucasOilLateModels
-super-dirtcar @DIRTcar @SuperDIRTcarSeries
-mx5cup @MazdaMotorsports @MX5Cup
-gncc @GNCCRacing @GNCC
-ajrr @MFJ @AllJapanRoadRace
+bsb ?British Superbike Championship BSB
+ajrr ?全日本ロードレース選手権
+ewc @FIMEWC
+iomtt @TTRacesOfficial
+mxgp ?MXGP TV
+speedway ?FIM Speedway Grand Prix
+aft @AmericanFlatTrack
+transam ?Trans Am Series
+cars-tour ?CARS Tour
+asa-stars ?ASA STARS National Tour
+usac-sprint ?USAC Racing
+lucas-lm ?Lucas Oil Late Model Dirt Series
+super-dirtcar ?DIRTcar Racing
+mx5cup ?Mazda Motorsports
+gncc ?GNCC Racing
+indycar ?INDYCAR on FOX
+imsa ?IMSA on NBC Sports
+f1 ?F1 TV
