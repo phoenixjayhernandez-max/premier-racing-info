@@ -5,16 +5,16 @@ Checked 2026-12-03 by `node tools/check-site.mjs`. Sections are in the order we 
 | # | Section | To do |
 |---|---|---|
 | 1 | Calendar & race pages | ✅ 0 |
-| 2 | Results & picks | ⚠️ 1 |
+| 2 | Results & picks | ✅ 0 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ⚠️ 1 |
-| 5 | Watch | ⚠️ 4 |
+| 5 | Watch | ✅ 0 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
 | 9 | Search pages | ✅ 0 |
 | 14 | eSports | ⚠️ 2 |
-| 15 | Series data files | ⚠️ 7 |
+| 15 | Series data files | ⚠️ 9 |
 | 10 | Photos | by hand |
 | 11 | Accounts, alerts & picks game | by hand |
 | 12 | Design & speed | by hand |
@@ -34,9 +34,9 @@ _Race dates, session start times and per-session stream links (RAW, SESSIONS, SE
 ## 2. Results & picks
 _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, RESULT_FOR)_
 
-- [ ] No highlights video yet: Valencia Grand Prix (MotoGP, 2026-11-29) (add to HIGHLIGHTS)
+- Nothing to do.
 
-<details><summary>Up to date (11)</summary>
+<details><summary>Up to date (12)</summary>
 
 - Winner saved: Las Vegas Grand Prix (Formula 1, 2026-11-21)
 - Winner saved: Qatar Grand Prix (Formula 1, 2026-11-29)
@@ -44,6 +44,7 @@ _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, 
 - Winner saved: Portuguese Grand Prix (MotoGP, 2026-11-22)
 - Winner saved: Valencia Grand Prix (MotoGP, 2026-11-29)
 - Highlights video: Qatar Grand Prix (Formula 1, 2026-11-29)
+- Highlights video: Valencia Grand Prix (MotoGP, 2026-11-29)
 - Picks scored: United States Grand Prix (Formula 1, 2026-10-25)
 - Picks scored: Mexico City Grand Prix (Formula 1, 2026-11-01)
 - Picks scored: São Paulo Grand Prix (Formula 1, 2026-11-08)
@@ -90,12 +91,9 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
-- [ ] Old start times to clear from WORLD_TIMES: supercars, nascar-brasil, moto3, moto2
-- [ ] TCR S. America races this weekend (El Pinar, Uruguay (finale) · Dec 5–6) with no start time
-- [ ] TC races this weekend (Gran Premio Coronación, La Plata (finale) · Dec 5–6) with no start time
-- [ ] Lemons races this weekend (Arse-Freeze-Apalooza, Sonoma Raceway · Dec 5–6 (Road Atlanta Dec 12–13)) with no start time
+- Nothing to do.
 
-<details><summary>Up to date (14)</summary>
+<details><summary>Up to date (17)</summary>
 
 - Formula 1: Apple TV, F1 live timing
 - IMSA WeatherTech: Peacock, NBC / USA Network
@@ -111,6 +109,9 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 - IndyCar: FOX Sports / FS1
 - MotoGP: FOX Sports / FS1
 - Formula 2: start time saved for this weekend
+- TCR S. America: start time saved for this weekend
+- TC: start time saved for this weekend
+- Lemons: start time saved for this weekend
 
 </details>
 
@@ -143,7 +144,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.1 hours ago (600 headlines)
+- News last collected 0.3 hours ago (600 headlines)
 
 </details>
 
@@ -180,15 +181,20 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 _Calendar, results, standings and entry lists for the 96 series outside the app (data/series/<id>.json, SERIES-DATA.md)_
 
 - [ ] Japanese Super Formula Championship: check whether the 2027 calendar is out
-- [ ] No data file yet (full tier): FIA Formula 2 Championship → data/series/f2.json
-- [ ] No data file yet (full tier): FIA Formula 3 Championship → data/series/f3.json
-- [ ] No data file yet (full tier): F1 Academy → data/series/f1academy.json
+- [ ] FIA Formula 3 Championship: check whether the 2027 calendar is out
+- [ ] F1 Academy: check whether the 2027 calendar is out
 - [ ] No data file yet (full tier): Indy NXT by Firestone → data/series/indynxt.json
 - [ ] No data file yet (full tier): ABB FIA Formula E World Championship → data/series/formulae.json
-- [ ] 90 more series still without a data file (see data/series/tiers.json)
+- [ ] No data file yet (full tier): European Le Mans Series → data/series/elms.json
+- [ ] No data file yet (full tier): DTM (Deutsche Tourenwagen Masters) → data/series/dtm.json
+- [ ] No data file yet (full tier): Super GT Series → data/series/supergt.json
+- [ ] 87 more series still without a data file (see data/series/tiers.json)
 
-<details><summary>Up to date (1)</summary>
+<details><summary>Up to date (4)</summary>
 
 - Japanese Super Formula Championship (full): 7 rounds, checked 2026-11-30
+- FIA Formula 2 Championship (full): 14 rounds, checked 2026-12-03
+- FIA Formula 3 Championship (full): 9 rounds, checked 2026-12-03
+- F1 Academy (full): 7 rounds, checked 2026-12-03
 
 </details>
