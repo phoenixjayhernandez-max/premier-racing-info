@@ -7,7 +7,7 @@
 import fs from "node:fs";
 
 const UA = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "accept-language": "en-US,en;q=0.9", cookie: "CONSENT=YES+1" };
-const KEEP = /highlights?|recap|key moments|best moments|race in \d+ minutes|in \d+ minutes|last lap|race replay|full race|extended|resumen|melhores momentos|destaques/i;
+const KEEP = /highlights?|recap|round ?up|key moments|best moments|race in \d+ minutes|in \d+ minutes|last lap|race replay|full race|extended|resumen|melhores momentos|destaques/i;
 const dec = s => String(s || "").replace(/\\u0026/g, "&").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
 async function page(ref) {
@@ -54,6 +54,44 @@ async function search(q) {
   return out;
 }
 
+// --sites: for every series in world.js, open its official website and collect the YouTube channels it links to,
+// then check each one. A channel linked from the series' own site is the proof that it's the official one.
+if (process.argv[2] === "--sites") {
+  globalThis.window = {}; await import("../world.js");
+  const only = process.argv[3] ? process.argv[3].split(",") : null;
+  const res = [];
+  for (const x of window.WORLD.series) {
+    if (only && !only.includes(x.id)) continue;
+    const site = x.site; let links = [], err = "";
+    if (site) try {
+      const r = await fetch(site, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(20000) });
+      const h = await r.text();
+      links = [...new Set((h.match(/https?:\/\/(?:www\.|m\.)?youtube\.com\/(?:channel\/UC[\w-]{22}|@[\w.%-]+|c\/[\w.%-]+|user\/[\w.%-]+)/gi) || []).map(u => u.replace(/^https?:\/\/(?:www\.|m\.)?youtube\.com\//i, "").replace(/\/$/, "")))];
+      if (!r.ok) err = "HTTP " + r.status;
+    } catch (e) { err = e.message; }
+    const chans = [];
+    for (const l of links.slice(0, 4)) {
+      let c; try {
+        const ref = l.startsWith("channel/") ? l.slice(8) : l.startsWith("@") ? l : l;
+        c = ref.startsWith("UC") || ref.startsWith("@") ? await page(ref) : await page2(l);
+        if (c.id) Object.assign(c, await feed(c.id));
+      } catch (e) { c = { ref: l, error: e.message }; }
+      chans.push(c); await new Promise(r => setTimeout(r, 300));
+    }
+    res.push({ series: x.id, name: x.name, site, err, links, chans });
+    console.log(`${x.id.padEnd(18)} ${site || "(no site)"} ${err}${links.length ? "" : "  -> no YouTube link on site"}`);
+    for (const c of chans) console.log(c.id ? `      ${c.ref} -> ${c.id} | "${c.title}" | feed "${c.author}" | ${c.verified ? "VERIFIED" : "not verified"} | ${c.subs || "? subs"} | ${c.n} in feed, ${c.hl} highlight-like, newest ${c.last}\n${(c.titles || []).slice(0, 4).map(t => "          " + t).join("\n")}` : `      ${c.ref} -> NOT FOUND ${c.error || ""}`);
+  }
+  fs.writeFileSync("channel-check.json", JSON.stringify(res, null, 1));
+  process.exit(0);
+}
+async function page2(path) {
+  const r = await fetch(`https://www.youtube.com/${path}`, { headers: UA, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) return { ref: path, error: "HTTP " + r.status };
+  const h = await r.text(), id = (h.match(/"externalId":"(UC[\w-]{22})"/) || [])[1];
+  return id ? Object.assign(await page(id), { ref: path }) : { ref: path, error: "no channel id" };
+}
+
 const lines = fs.readFileSync(process.argv[2] || "tools/channel-candidates.txt", "utf8").split("\n").map(l => l.replace(/#.*/, "").trim()).filter(Boolean);
 const out = [];
 for (const line of lines) {
@@ -62,7 +100,7 @@ for (const line of lines) {
     let res = []; try { res = await search(q); } catch (e) { res = ["search failed " + e.message]; }
     console.log(`${series.padEnd(18)} SEARCH "${q}"\n${res.map(x => "      " + x).join("\n") || "      (no channels)"}`);
     out.push({ series, search: q, results: res });
-    await new Promise(r => setTimeout(r, 600));
+    await new Promise(r => setTimeout(r, 4000));
     continue;
   }
   const [series, ...refs] = line.split(/\s+/);
