@@ -3599,8 +3599,8 @@ function offseasonHTML(){
 function xmasOn(){ if (/[?&]xmas=1\b/.test(location.search)) return true; const t = today(); return t.getMonth() === 11 && t.getDate() <= 25; }
 function xmasSnowHTML(){
   if (!xmasOn()) return "";
-  let f = ""; for (let i = 0; i < 28; i++) { const r = n => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1, a = n => Math.abs(r(n));
-    f += `<i style="left:${(a(1) * 100).toFixed(1)}%;--s:${(3 + a(2) * 5).toFixed(1)}px;--o:${(.35 + a(3) * .5).toFixed(2)};--d:${(9 + a(4) * 10).toFixed(1)}s;--w:-${(a(5) * 18).toFixed(1)}s;--x:${(a(6) * 60 - 30).toFixed(0)}px"></i>`; }
+  let f = ""; for (let i = 0; i < 14; i++) { const r = n => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1, a = n => Math.abs(r(n));
+    f += `<i style="left:${(a(1) * 100).toFixed(1)}%;--s:${(2 + a(2) * 2.5).toFixed(1)}px;--o:${(.25 + a(3) * .35).toFixed(2)};--d:${(14 + a(4) * 10).toFixed(1)}s;--w:-${(a(5) * 18).toFixed(1)}s;--x:${(a(6) * 60 - 30).toFixed(0)}px"></i>`; }
   return `<div class="xm-snow" aria-hidden="true">${f}</div>`;
 }
 function xmasNoteHTML(){
