@@ -7,7 +7,7 @@ Checked 2026-12-03 by `node tools/check-site.mjs`. Sections are in the order we 
 | 1 | Calendar & race pages | ✅ 0 |
 | 2 | Results & picks | ✅ 0 |
 | 3 | Standings | ✅ 0 |
-| 4 | Series directory | ⚠️ 1 |
+| 4 | Series directory | ✅ 0 |
 | 5 | Watch | ✅ 0 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
@@ -86,7 +86,14 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 ## 4. Series directory
 _All 109 series: status, champion or leader, next round, season dates (world.js)_
 
-- [ ] Directory last researched Nov 22, 2026 (11 days ago)
+- Nothing to do.
+
+<details><summary>Up to date (2)</summary>
+
+- Directory last researched Dec 3, 2026 (0 days ago)
+- Every series has a current status and next round
+
+</details>
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
@@ -155,7 +162,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 3, 2026
+- Pages last rebuilt December 4, 2026
 - 568 pages in the sitemap
 
 </details>
