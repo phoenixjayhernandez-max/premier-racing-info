@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-04 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-05 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -14,7 +14,7 @@ Checked 2026-12-04 by `node tools/check-site.mjs`. Sections are in the order we 
 | 8 | News | ✅ 0 |
 | 9 | Search pages | ✅ 0 |
 | 14 | eSports | ⚠️ 3 |
-| 15 | Series data files | ⚠️ 9 |
+| 15 | Series data files | ⚠️ 10 |
 | 10 | Photos | by hand |
 | 11 | Accounts, alerts & picks game | by hand |
 | 12 | Design & speed | by hand |
@@ -90,7 +90,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 3, 2026 (1 days ago)
+- Directory last researched Dec 3, 2026 (2 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -151,7 +151,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.3 hours ago (600 headlines)
+- News last collected 0.4 hours ago (600 headlines)
 
 </details>
 
@@ -162,7 +162,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 4, 2026
+- Pages last rebuilt December 5, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -170,7 +170,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-11-26 (8 days ago)
+- [ ] eSports tab last checked 2026-11-26 (9 days ago)
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
 
@@ -188,6 +188,7 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 _Calendar, results, standings and entry lists for the 96 series outside the app (data/series/<id>.json, SERIES-DATA.md)_
 
 - [ ] Japanese Super Formula Championship: check whether the 2027 calendar is out
+- [ ] FIA Formula 2 Championship: check whether the 2027 calendar is out
 - [ ] FIA Formula 3 Championship: check whether the 2027 calendar is out
 - [ ] F1 Academy: check whether the 2027 calendar is out
 - [ ] No data file yet (full tier): Indy NXT by Firestone → data/series/indynxt.json
