@@ -1,6 +1,6 @@
 # Premier Racing Info
 
-> Free, independent motorsport guide: race start times in your time zone, where to watch in the US, tickets and standings for 109 racing series, with full session times for 13 of them (F1, NASCAR, IndyCar, MotoGP, IMSA, WEC, GT World Challenge and more). Updated 2026-12-06.
+> Free, independent motorsport guide: race start times in your time zone, where to watch in the US, tickets and standings for 109 racing series, with full session times for 13 of them (F1, NASCAR, IndyCar, MotoGP, IMSA, WEC, GT World Challenge and more). Updated 2026-12-07.
 
 ## Main guides
 - [Racing calendar](https://premierracinginfo.com/calendar/): every upcoming race with dates and start times
@@ -15,7 +15,6 @@
 - [About](https://premierracinginfo.com/about/): who runs the site and how data is checked
 
 ## Next races
-- [Formula 1 Abu Dhabi Grand Prix 2026](https://premierracinginfo.com/races/f1-abu-dhabi-grand-prix-2026/): Dec 4–6, 2026, Yas Marina
 - [Ford Mustang Challenge Daytona 2027](https://premierracinginfo.com/races/mustang-challenge-daytona-2027/): Jan 22–24, 2027, Daytona International Speedway
 - [Porsche Carrera Cup North America Daytona 2027](https://premierracinginfo.com/races/carrera-cup-na-daytona-2027/): Jan 27–29, 2027, Daytona International Speedway
 - [IMSA WeatherTech Rolex 24 at Daytona 2027](https://premierracinginfo.com/races/imsa-rolex-24-at-daytona-2027/): Jan 28–31, 2027, Daytona International Speedway
@@ -27,6 +26,7 @@
 - [MotoGP Thailand Grand Prix 2027](https://premierracinginfo.com/races/motogp-thailand-grand-prix-2027/): Mar 5–7, 2027, Chang International Circuit
 - [Formula 1 Bahrain Grand Prix 2027](https://premierracinginfo.com/races/f1-bahrain-grand-prix-2027/): Mar 12–14, 2027, Bahrain International Circuit
 - [NASCAR Cup Series Straight Talk Wireless 500 2027](https://premierracinginfo.com/races/nascar-straight-talk-wireless-500-2027/): Mar 12–14, 2027, Phoenix Raceway
+- [IndyCar Phoenix 2027](https://premierracinginfo.com/races/indycar-phoenix-2027/): Mar 12–13, 2027, Phoenix Raceway
 
 ## Notes
 - Times on race pages are given in US Central time in the HTML and converted to the reader's time zone in the browser.
