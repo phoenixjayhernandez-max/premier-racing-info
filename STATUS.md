@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-07 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-08 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -8,12 +8,12 @@ Checked 2026-12-07 by `node tools/check-site.mjs`. Sections are in the order we 
 | 2 | Results & picks | ⚠️ 1 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ✅ 0 |
-| 5 | Watch | ⚠️ 1 |
+| 5 | Watch | ⚠️ 2 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
 | 9 | Search pages | ✅ 0 |
-| 14 | eSports | ⚠️ 4 |
+| 14 | eSports | ⚠️ 5 |
 | 15 | Series data files | ⚠️ 11 |
 | 10 | Photos | by hand |
 | 11 | Accounts, alerts & picks game | by hand |
@@ -86,7 +86,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 3, 2026 (4 days ago)
+- Directory last researched Dec 3, 2026 (5 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -95,8 +95,9 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
 - [ ] Old start times to clear from WORLD_TIMES: f2, tcr-south-america, turismo-carretera, lemons
+- [ ] TC2000 races this weekend (Gran Premio Coronación, Alta Gracia (finale) · Dec 12–13) with no start time
 
-<details><summary>Up to date (13)</summary>
+<details><summary>Up to date (14)</summary>
 
 - Formula 1: Apple TV, F1 live timing
 - IMSA WeatherTech: Peacock, NBC / USA Network
@@ -111,6 +112,7 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 - NASCAR Cup Series: FOX Sports / FS1, Prime Video, TNT / HBO Max, NBC / USA / Peacock
 - IndyCar: FOX Sports / FS1
 - MotoGP: FOX Sports / FS1
+- Lemons: start time saved for this weekend
 
 </details>
 
@@ -143,7 +145,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.1 hours ago (600 headlines)
+- News last collected 0.5 hours ago (600 headlines)
 
 </details>
 
@@ -162,14 +164,14 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-11-26 (11 days ago)
+- [ ] eSports tab last checked 2026-11-26 (12 days ago)
+- [ ] 2 upcoming eSports events listed — add the next iRacing special events, pro finals and new seasons
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
 - [ ] Gran Turismo World Series: finals are over, add the champion and set status to Finished
 
-<details><summary>Up to date (4)</summary>
+<details><summary>Up to date (3)</summary>
 
-- 3 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
 - Porsche Esports Supercup: Finished
