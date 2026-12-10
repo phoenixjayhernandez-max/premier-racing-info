@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-08 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-09 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -8,7 +8,7 @@ Checked 2026-12-08 by `node tools/check-site.mjs`. Sections are in the order we 
 | 2 | Results & picks | ⚠️ 1 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ✅ 0 |
-| 5 | Watch | ⚠️ 2 |
+| 5 | Watch | ⚠️ 3 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
@@ -86,7 +86,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 3, 2026 (5 days ago)
+- Directory last researched Dec 3, 2026 (6 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -95,6 +95,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
 - [ ] Old start times to clear from WORLD_TIMES: f2, tcr-south-america, turismo-carretera, lemons
+- [ ] Stock Car Pro races this weekend (Super Final, Interlagos · Dec 13) with no start time
 - [ ] TC2000 races this weekend (Gran Premio Coronación, Alta Gracia (finale) · Dec 12–13) with no start time
 
 <details><summary>Up to date (14)</summary>
@@ -145,7 +146,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.5 hours ago (600 headlines)
+- News last collected 0.1 hours ago (600 headlines)
 
 </details>
 
@@ -156,7 +157,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 8, 2026
+- Pages last rebuilt December 10, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -164,7 +165,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-11-26 (12 days ago)
+- [ ] eSports tab last checked 2026-11-26 (13 days ago)
 - [ ] 2 upcoming eSports events listed — add the next iRacing special events, pro finals and new seasons
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
