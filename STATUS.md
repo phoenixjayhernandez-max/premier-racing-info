@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-09 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-10 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -30,7 +30,7 @@ _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, 
 
 - [ ] No highlights video yet: Abu Dhabi Grand Prix (Formula 1, 2026-12-06) (add to HIGHLIGHTS)
 
-<details><summary>Up to date (14)</summary>
+<details><summary>Up to date (12)</summary>
 
 - Winner saved: Las Vegas Grand Prix (Formula 1, 2026-11-21)
 - Winner saved: Qatar Grand Prix (Formula 1, 2026-11-29)
@@ -38,8 +38,6 @@ _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, 
 - Winner saved: Adelaide (GT World Challenge Australia, 2026-11-29)
 - Winner saved: Portuguese Grand Prix (MotoGP, 2026-11-22)
 - Winner saved: Valencia Grand Prix (MotoGP, 2026-11-29)
-- Highlights video: Qatar Grand Prix (Formula 1, 2026-11-29)
-- Highlights video: Valencia Grand Prix (MotoGP, 2026-11-29)
 - Picks scored: United States Grand Prix (Formula 1, 2026-10-25)
 - Picks scored: Mexico City Grand Prix (Formula 1, 2026-11-01)
 - Picks scored: São Paulo Grand Prix (Formula 1, 2026-11-08)
@@ -86,7 +84,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 3, 2026 (6 days ago)
+- Directory last researched Dec 3, 2026 (7 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -146,7 +144,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.1 hours ago (600 headlines)
+- News last collected 0.5 hours ago (600 headlines)
 
 </details>
 
@@ -157,7 +155,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 10, 2026
+- Pages last rebuilt December 11, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -165,7 +163,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-11-26 (13 days ago)
+- [ ] eSports tab last checked 2026-11-26 (14 days ago)
 - [ ] 2 upcoming eSports events listed — add the next iRacing special events, pro finals and new seasons
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
