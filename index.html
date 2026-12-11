@@ -2097,14 +2097,8 @@ const SESSIONS = {
 // Start times for directory series (no full calendar here) racing in the next few days.
 // worldId: [[session, UTC time, network?, link?], ...]. Kept current by the updater.
 const WORLD_TIMES = {
-  // F2 Yas Marina finale (GST = UTC+4): Sprint Sat Dec 5 16:15, Feature Sun Dec 6 13:15. Source: formula1.com Abu Dhabi GP 2026 timetable.
-  "f2":[["Abu Dhabi sprint race","2026-12-05T12:15:00Z"],["Abu Dhabi feature race","2026-12-06T09:15:00Z"]],
-  // TCR South America finale, El Pinar (UYT = UTC-3): qualifying Sat 17:00, races Sun 10:00 and 13:13. Sources: campeones.com.ar (Dec 2), motorsports.com.uy (Dec 2026).
-  "tcr-south-america":[["Qualifying","2026-12-05T20:00:00Z"],["Race 1","2026-12-06T13:00:00Z"],["Race 2","2026-12-06T16:13:00Z"]],
-  // Turismo Carretera Gran Premio Coronación, La Plata (ART = UTC-3): qualifying Sat 16:11, final Sun 14:00. Source: ACTC timetable via solotc.com.ar / elintransigente.com (Dec 2).
-  "turismo-carretera":[["Qualifying","2026-12-05T19:11:00Z"],["Final","2026-12-06T17:00:00Z"]],
-  // 24 Hours of Lemons Arse-Freeze-Apalooza, Sonoma (PST = UTC-8): race session I Sat 10:00-16:30, session II Sun 9:00-16:30. Source: 24hoursoflemons.com event page.
-  "lemons":[["Race session I","2026-12-05T18:00:00Z"],["Race session II","2026-12-06T17:00:00Z"]],
+  // Stock Car Pro Super Final, Interlagos (BRT = UTC-3): qualifying Sat Dec 12 08:15, sprint Sat 12:40, main race Sun Dec 13 12:15. Sources: atletapro.com.br and bnewssaopaulo.com.br (Dec 10, 2026), radiorock.com.br (official series schedule).
+  "stock-car-pro":[["Qualifying","2026-12-12T11:15:00Z"],["Sprint race","2026-12-12T15:40:00Z"],["Main race","2026-12-13T15:15:00Z"]],
 };
 // How long each session runs. Practice and qualifying lengths are the published session lengths; race lengths
 // vary, so their finish times are estimates and show with "~". To set an exact finish, add "eventId|Session"
