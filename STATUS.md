@@ -8,7 +8,7 @@ Checked 2026-12-12 by `node tools/check-site.mjs`. Sections are in the order we 
 | 2 | Results & picks | ⚠️ 1 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ✅ 0 |
-| 5 | Watch | ⚠️ 2 |
+| 5 | Watch | ⚠️ 1 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
@@ -92,10 +92,9 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
-- [ ] TC2000 races this weekend (Gran Premio Coronación, Alta Gracia (finale) · Dec 12–13) with no start time
-- [ ] Lemons races this weekend (Road Atlanta · Dec 12–13) with no start time
+- [ ] Lemons races this weekend (Road Atlanta · Dec 11–13) with no start time
 
-<details><summary>Up to date (14)</summary>
+<details><summary>Up to date (15)</summary>
 
 - Formula 1: Apple TV, F1 live timing
 - IMSA WeatherTech: Peacock, NBC / USA Network
@@ -111,6 +110,7 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 - IndyCar: FOX Sports / FS1
 - MotoGP: FOX Sports / FS1
 - Stock Car Pro: start time saved for this weekend
+- TC2000: start time saved for this weekend
 
 </details>
 
@@ -143,7 +143,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.5 hours ago (600 headlines)
+- News last collected 0.1 hours ago (600 headlines)
 
 </details>
 
