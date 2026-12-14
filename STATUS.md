@@ -7,8 +7,8 @@ Checked 2026-12-13 by `node tools/check-site.mjs`. Sections are in the order we 
 | 1 | Calendar & race pages | ✅ 0 |
 | 2 | Results & picks | ⚠️ 1 |
 | 3 | Standings | ✅ 0 |
-| 4 | Series directory | ✅ 0 |
-| 5 | Watch | ⚠️ 1 |
+| 4 | Series directory | ⚠️ 1 |
+| 5 | Watch | ✅ 0 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
@@ -79,21 +79,20 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 ## 4. Series directory
 _All 109 series: status, champion or leader, next round, season dates (world.js)_
 
-- Nothing to do.
+- [ ] Lemons: In progress, no next round listed
 
-<details><summary>Up to date (2)</summary>
+<details><summary>Up to date (1)</summary>
 
 - Directory last researched Dec 10, 2026 (3 days ago)
-- Every series has a current status and next round
 
 </details>
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
-- [ ] Lemons races this weekend (Road Atlanta · Dec 11–13) with no start time
+- Nothing to do.
 
-<details><summary>Up to date (15)</summary>
+<details><summary>Up to date (13)</summary>
 
 - Formula 1: Apple TV, F1 live timing
 - IMSA WeatherTech: Peacock, NBC / USA Network
@@ -108,8 +107,6 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 - NASCAR Cup Series: FOX Sports / FS1, Prime Video, TNT / HBO Max, NBC / USA / Peacock
 - IndyCar: FOX Sports / FS1
 - MotoGP: FOX Sports / FS1
-- Stock Car Pro: start time saved for this weekend
-- TC2000: start time saved for this weekend
 
 </details>
 
@@ -142,7 +139,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.5 hours ago (600 headlines)
+- News last collected 0.0 hours ago (600 headlines)
 
 </details>
 
