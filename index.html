@@ -3758,7 +3758,6 @@ function renderWeekend(){
   const hrStake = STAKES[feat.id] && !(fIso && Date.parse(fIso) < Date.now()) ? `<span class="hr-stake">${esc(STAKES[feat.id])}</span>` : "";
   const hrWhen = fIso ? `Race ${fmtDow.format(new Date(fIso))} ${isoRange(feat, fIso)}` : range(feat);
   const hrCd = cdIso && Date.parse(cdIso) > Date.now() ? ` · <span class="hr-cd" data-cd="${esc(cdIso)}">${esc(cdText(cdIso))}</span>` : "";
-  const hrOn = !!pushSub && alertOn(feat.series);
   el.innerHTML = `
     <section class="home-hero" aria-labelledby="homeTitle">
       <div class="hh-band">
@@ -3776,7 +3775,7 @@ function renderWeekend(){
           ${hrStake}
           <span class="hr-go" aria-hidden="true">→</span>
         </div>
-        <div class="hh-acts"><button class="cta cta-primary" data-ralert="${feat.series}" data-from="hero">${hrOn ? "🔔 Alerts on" : `🔔 Remind me`}</button><button class="cta cta-secondary" data-gotab="calendar">Full calendar</button></div>
+        <div class="hh-acts"><button class="cta cta-primary" data-open="${feat.id}" data-hfrom="hero_btn">Times, TV &amp; tickets</button><button class="cta cta-secondary" data-gotab="calendar">Full calendar</button></div>
       </div>
       <div class="hh-word" aria-hidden="true"><span>LIGHTS OUT</span><span>LIGHTS OUT</span><span>LIGHTS OUT</span><span>LIGHTS OUT</span></div>
       <div class="hh-stripe" aria-hidden="true"></div>
@@ -3885,7 +3884,7 @@ function featHTML(e){
         ${ns ? `<div class="feat-cd"><span>${live ? `${esc(ns[0])} is on now` : `${esc(ns[0])} starts in`}</span>${live ? "" : `<b data-cd="${esc(ns[1])}">${cdText(ns[1])}</b>`}</div>` : ""}
         ${resLine ? `<p class="res">${esc(resLine)}</p>` : ""}
         ${wxTarget(e) ? `<p class="feat-wx" data-wx="${e.id}" data-wxs="1" hidden></p>` : ""}
-        <div class="acts">${watchButtons(e.series, 1, "Watch on")}${phase(e) === "future" && ticketLinks(e)[0] ? `<a class="tlink" href="${esc(ticketLinks(e)[0][1])}" target="_blank" rel="noopener">Tickets</a>` : ""}${phase(e) !== "past" && !e.cancelled ? `<button class="tlink" data-ralert="${e.series}" data-from="featured">${pushSub && alertOn(e.series) ? "🔔 Alerts on" : "🔔 Remind me"}</button>` : ""}${e.series === "f1" && phase(e) !== "past" ? `<button class="tlink" data-gopredict="1">Make your pick</button>` : ""}${e.cancelled ? "" : `<a class="rp-link" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="featured_btn">Full race page →</a>`}</div>
+        <div class="acts">${watchButtons(e.series, 1, "Watch on")}${phase(e) === "future" && ticketLinks(e)[0] ? `<a class="tlink" href="${esc(ticketLinks(e)[0][1])}" target="_blank" rel="noopener">Tickets</a>` : ""}${e.series === "f1" && phase(e) !== "past" ? `<button class="tlink" data-gopredict="1">Make your pick</button>` : ""}${e.cancelled ? "" : `<a class="rp-link" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="featured_btn">Full race page →</a>`}</div>
       </div>
       ${SESSIONS[e.id] ? `<div class="feat-r">${schedHTML(e.id, true, true)}</div>` : ""}
     </div>
@@ -4258,7 +4257,19 @@ document.addEventListener("click", ev => {
 // ---------- Tickets ----------
 // Official sellers checked Oct 28, 2026; other rounds link to the circuit's own site, then a ticket search.
 const TICKETS = {
+  "imsa-daytona-27": ["Official Rolex 24 tickets", "https://www.daytonainternationalspeedway.com/events/rolex24/"],
 };
+// Trip planning for big races people travel to: shown near the top of the race page while the race is ahead.
+// Official track hotel/camping pages first; "Compare hotels nearby" is a plain search until the hotel affiliate is on.
+// Daytona links checked Dec 14, 2026 on daytonainternationalspeedway.com.
+const STAY = {
+  "imsa-daytona-27": { hotelQ: "Daytona International Speedway, Daytona Beach, FL", note: "Rolex 24 tickets include the Roar Before the Rolex 24 (Jan 22–24). Infield and garage tickets are close to selling out, so grandstand-only tickets were added Dec 11.", links: [["Official track hotels", "https://www.daytonainternationalspeedway.com/hotels/"], ["Infield camping", "https://www.daytonainternationalspeedway.com/rolex-24-camping/"], ["Directions & parking", "https://www.daytonainternationalspeedway.com/directions-and-parking/"]] },
+};
+// Hotel search for a race: the affiliate partner when switched on, otherwise a plain Google Hotels search
+function hotelSearch(q){
+  const u = affLink("hotels", q);
+  return u ? ["Hotels near the track · affiliate", u, "aff"] : ["Compare hotels nearby", "https://www.google.com/travel/hotels?q=" + encodeURIComponent("hotels near " + q)];
+}
 // Track coordinates (lat, lon) for race-start weather. Circuit-level accuracy is plenty for a forecast.
 const TRACK_LL = {
   "Daytona International Speedway":[29.185,-81.070], "Sebring International Raceway":[27.454,-81.348], "Streets of Long Beach":[33.765,-118.189], "WeatherTech Raceway Laguna Seca":[36.584,-121.753],
@@ -4357,8 +4368,9 @@ function ticketLinks(e){
   if (e.series === "f1") out.push(["F1 official tickets", "https://tickets.formula1.com/en"]);
   else if (CIRCUIT_SITES[e.circuit]) out.push(["Circuit website", CIRCUIT_SITES[e.circuit]]);
   out.push(ticketSearch(`${SERIES_FULL[e.series] || ""} ${e.name} ${e.end.getFullYear()} tickets`));
-  const hotel = affLink("hotels", `${e.location}`);
-  if (hotel) out.push([`Hotels near the track · affiliate`, hotel, "aff"]);
+  const st = STAY[e.id];
+  if (st) { st.links.forEach(l => out.push(l)); out.push(hotelSearch(st.hotelQ)); }
+  else { const hotel = affLink("hotels", `${e.location}`); if (hotel) out.push([`Hotels near the track · affiliate`, hotel, "aff"]); }
   return out;
 }
 
@@ -6013,7 +6025,7 @@ setInterval(renderAll, 60 * 60 * 1000);
 // Installable app: offline support
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
 </script>
-<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-2XEE8686TF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});try{var c=localStorage.getItem("pri-consent");if(c)gtag("consent","update",{analytics_storage:c==="yes"?"granted":"denied"})}catch(e){}gtag("js",new Date());gtag("config","G-2XEE8686TF");</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e52456a52f8540c69bb1ce758237400a"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-2XEE8686TF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});try{var c=localStorage.getItem("pri-consent");if(c)gtag("consent","update",{analytics_storage:c==="yes"?"granted":"denied"})}catch(e){}gtag("js",new Date());var pb=0;try{var u=navigator.userAgent||"",sw=screen.width,sh=screen.height;pb=navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pingdom|phantom|puppeteer|playwright|selenium/i.test(u)||/^(1280x1200|1280x1400|1280x1600|1600x1600|1600x1333|2000x2000|1024x1024|800x600)$/.test(sw+"x"+sh)?1:0}catch(e){}gtag("config","G-2XEE8686TF",pb?{traffic_type:"bot"}:{});</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e52456a52f8540c69bb1ce758237400a"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 // Ash, my little tiger. Tap the sleeping cat in the footer, or type "ash" or "tiger": he runs out, high-fives the screen, and heads off on another lap.
 (function(){
