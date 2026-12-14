@@ -1448,6 +1448,32 @@ main{max-width:1200px}
 #v-calendar .mcal-dayin h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--color-ink) 0 48px,var(--color-rule) 48px)}
 #v-calendar .mcal-dayrace{background:linear-gradient(100deg,color-mix(in oklab,var(--c) 9%,var(--panel)),var(--panel) 55%)}
 
+/* ---- New Year lineup on Home (Dec 13, 2026) ---- */
+.ny{margin:var(--space-xl) 0}
+.ny-mh{display:flex;align-items:baseline;gap:8px;margin:var(--space-md) 0 var(--space-xs);font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;letter-spacing:var(--tracking-display);font-size:1.15rem}
+.ny-mh span{font-family:var(--font-body);font-size:.75rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--sub)}
+.ny-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ny-row{box-sizing:border-box;position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:var(--space-sm);align-items:center;padding:10px 12px 10px 14px;border:1px solid var(--color-rule);border-radius:var(--r);background:linear-gradient(100deg,color-mix(in oklab,var(--c) 8%,var(--panel)),var(--panel) 55%);color:inherit;text-decoration:none;cursor:pointer;overflow:hidden}
+.ny-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.ny-row:hover{border-color:color-mix(in oklab,var(--c) 60%,var(--color-rule))}
+.ny-row:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.ny-dt{display:flex;flex-direction:column;align-items:center;border:1px solid var(--color-rule);border-radius:8px;overflow:hidden;background:var(--bg);line-height:1;align-self:start}
+.ny-dt .ny-m{display:block;width:100%;padding:3px 0;font-family:var(--display);font-weight:800;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;background:var(--c);color:#fff}
+.ny-dt b{font-size:1.35rem;font-weight:800;padding:4px 0 1px;color:var(--color-ink)}
+.ny-dt .ny-d{font-size:.64rem;font-weight:600;color:var(--sub);padding-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.ny-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ny-sr{display:flex;align-items:center;gap:6px;min-width:0;font-family:var(--display);font-weight:800;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in oklab,var(--c) 75%,var(--color-ink))}
+.ny-sr .dplate{min-width:0;height:20px;font-size:.6rem;padding:0 5px}
+.ny-sr span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ny-nm{font-size:1rem;font-weight:700;line-height:1.2}
+.ny-loc{font-size:.8rem;color:var(--sub)}
+.ny-note{font-size:.78rem;font-weight:600;color:color-mix(in oklab,var(--c) 70%,var(--color-ink))}
+.ny-when{display:flex;flex-direction:column;align-items:flex-end;line-height:1;text-align:right}
+.ny-when b{font-family:var(--display);font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.ny-when small{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.ny-live{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--signal);color:var(--signal-ink);white-space:nowrap}
+.ny-more summary{margin-top:var(--space-sm)}
+@media (max-width:460px){ .ny-row{grid-template-columns:46px minmax(0,1fr) auto;padding:9px 10px 9px 12px} .ny-when b{font-size:1.2rem} }
 /* ---- Off-season home (Nov 30, 2026) ---- */
 .os{margin:var(--space-xl) 0}
 .os-head{margin-bottom:var(--space-md)}
@@ -2196,7 +2222,15 @@ const MORE_STATS = {
     champs:[["Drivers","Kyle Larson","Hendrick Motorsports · 3rd Cup title, clinched in Stage 1 at Homestead"]],
     standingsTitle:"Chase standings (after Martinsville, before the finale)",
     standings:[["Kyle Larson","Hendrick Motorsports",2469],["Christopher Bell","Joe Gibbs Racing",2402],["Denny Hamlin","Joe Gibbs Racing",2399],["Chase Briscoe","Joe Gibbs Racing",2385],["Joey Logano","Team Penske",2366],["Tyler Reddick","23XI Racing",2344],["Ryan Blaney","Team Penske",2336],["Ty Gibbs","Joe Gibbs Racing",2309],["William Byron","Hendrick Motorsports",2303],["Chase Elliott","Hendrick Motorsports",2268]],
-    notes:["Season complete. Kyle Larson is the 2026 Cup Series champion.","The 2027 season starts with the Daytona 500 in February."]
+    gridTitle:"2027 lineup (36 chartered cars)",
+    grid:[["Hendrick Motorsports","Chevrolet","#5 Kyle Larson · #9 Chase Elliott · #24 William Byron · #48 Alex Bowman"],["Joe Gibbs Racing","Toyota","#11 Denny Hamlin · #19 Chase Briscoe · #20 Christopher Bell · #54 Ty Gibbs"],
+      ["Team Penske","Ford","#2 Austin Cindric · #12 Ryan Blaney · #22 Joey Logano"],["Trackhouse Racing","Chevrolet","#1 Ross Chastain · #88 Connor Zilisch · #97 Shane van Gisbergen"],
+      ["23XI Racing","Toyota","#23 Bubba Wallace · #45 Tyler Reddick · #67 Corey Heim"],["Spire Motorsports","Chevrolet","#7 Daniel Suárez · #71 Michael McDowell · #77 Carson Hocevar"],
+      ["Front Row Motorsports","Ford","#4 Noah Gragson · #34 Todd Gilliland · #38 Zane Smith"],["Legacy Motor Club","Toyota (third car for 2027)","#42 Josh Berry · #43 Erik Jones · #84 Riley Herbst"],
+      ["RFK Racing","Ford","#6 Ryan Preece · #17 Chris Buescher (plus the open #99, Broc Feeney for 12–14 races)"],["Richard Childress Racing","Chevrolet","#3 Austin Dillon · #33 Austin Hill"],
+      ["Kaulig Racing","Dodge (Dodge returns in 2027)","#10 Ty Dillon · #16 AJ Allmendinger"],["Wood Brothers Racing","Ford","#21 Jesse Love"],["Haas Factory Team","Chevrolet","#41 Cole Custer"],
+      ["Hyak Motorsports","Chevrolet","#47 Ricky Stenhouse Jr."],["Rick Ware Racing","Chevrolet","#51 Cody Ware"]],
+    notes:["Season complete. Kyle Larson is the 2026 Cup Series champion.","The 2027 season starts with the Daytona 500 on Feb 21 (the Clash is Feb 13 at Daytona).","2027 lineup as of Dec 13, 2026: Ryan Preece takes over Brad Keselowski's #6; Josh Berry replaces John Hunter Nemechek in the #42; Legacy grows to three cars with the charter RFK leased."]
   },
   "indycar": {
     race: { name:"Grand Prix of Monterey (season finale)", where:"WeatherTech Raceway Laguna Seca · Sep 6",
@@ -2206,7 +2240,14 @@ const MORE_STATS = {
     standingsTitle:"Final drivers' standings",
     standings:[["Álex Palou","Chip Ganassi Racing",631],["Kyle Kirkwood","Andretti Global",545],["Christian Lundgaard","Arrow McLaren",535],["Pato O'Ward","Arrow McLaren",522],["David Malukas","Team Penske",514],["Scott McLaughlin","Team Penske",483],["Marcus Ericsson","Andretti Global",429],["Josef Newgarden","Team Penske",423],["Felix Rosenqvist","Meyer Shank Racing",412],["Rinus VeeKay","Juncos Hollinger Racing",378]],
     makersTitle:"Engine manufacturers", makers:[["Honda",1571],["Chevrolet",1216]],
-    notes:["Season complete."]
+    gridTitle:"2027 lineup (25 chartered cars)",
+    grid:[["Team Penske","Chevrolet","Josef Newgarden · Scott McLaughlin · David Malukas"],["Arrow McLaren","Chevrolet","Pato O'Ward · Scott Dixon · Felix Rosenqvist"],
+      ["Chip Ganassi Racing","Honda","Álex Palou · Christian Lundgaard · Kyffin Simpson"],["Andretti Global","Honda","Kyle Kirkwood · Marcus Ericsson · Will Power"],
+      ["Meyer Shank Racing","Honda","Marcus Armstrong · Mick Schumacher"],["Rahal Letterman Lanigan Racing","Honda","Graham Rahal · Louis Foster"],
+      ["Ed Carpenter Racing","Chevrolet","Alexander Rossi · Christian Rasmussen"],["A.J. Foyt Enterprises","Chevrolet","Dennis Hauger · Josh Pierson (rookie)"],
+      ["Dale Coyne Racing","Honda","Nikita Johnson (rookie) · second seat not announced (Alex Dunne tested)"],["Juncos Hollinger Racing","Chevrolet","Rinus VeeKay (expected) · Nolan Siegel (expected)"],
+      ["Dreyer & Reinbold Racing","Full-time entry (charter bought from RLL)","Conor Daly"]],
+    notes:["Season complete.","2027 lineup as of Dec 13, 2026: Scott Dixon leaves Ganassi for Arrow McLaren, Christian Lundgaard takes his Ganassi seat, and Felix Rosenqvist joins McLaren from Meyer Shank. Three seats are still unannounced: both Juncos Hollinger cars (team sale pending) and Dale Coyne's second car."]
   },
   "motogp": {
     race: { name:"Valencia GP (season finale)", where:"Circuit Ricardo Tormo · Nov 29",
@@ -2219,7 +2260,14 @@ const MORE_STATS = {
     standingsTitle:"Final riders' championship",
     standings:[["Marc Márquez","Ducati Lenovo Team",459],["Marco Bezzecchi","Aprilia Racing",419],["Jorge Martín","Aprilia Racing",416],["Pedro Acosta","Red Bull KTM Factory Racing",334],["Ai Ogura","Trackhouse MotoGP Team",325],["Fabio Di Giannantonio","Pertamina Enduro VR46",310],["Raúl Fernández","Trackhouse MotoGP Team",308],["Álex Márquez","BK8 Gresini Racing",208],["Francesco Bagnaia","Ducati Lenovo Team",173],["Enea Bastianini","Red Bull KTM Tech3",167]],
     makersTitle:"Constructors (top two)", makers:[["Aprilia",635],["Ducati",614]],
-    notes:["Season complete. Marc Márquez is the 2026 champion and retired after Valencia.","Valencia was the last race of the 1000cc era; Acosta rode his last race for KTM; Binder, Morbidelli and Rins rode their final MotoGP races.","Aprilia beat Ducati 635 to 614 for the constructors' title, with all four RS-GP26s in the top six at Valencia."]
+    gridTitle:"2027 lineup (850cc era)",
+    grid:[["Ducati Lenovo Team","Ducati","Pedro Acosta · second seat not announced (Marc Márquez retired)"],["Aprilia Racing","Aprilia","Marco Bezzecchi · Francesco Bagnaia"],
+      ["Monster Energy Yamaha","Yamaha","Jorge Martín · Ai Ogura"],["Red Bull KTM Factory Racing","KTM","Álex Márquez · Fabio Di Giannantonio"],
+      ["Honda HRC Castrol","Honda","Fabio Quartararo · Diogo Moreira"],["BK8 Gresini Racing","Ducati","Joan Mir · Dani Holgado (rookie)"],
+      ["Pertamina Enduro VR46","Ducati","Fermín Aldeguer · Nicolò Bulega (rookie)"],["Trackhouse MotoGP","Aprilia","Raúl Fernández · Enea Bastianini"],
+      ["Red Bull KTM Tech3","KTM","Luca Marini · Senna Agius (rookie)"],["Castrol Honda LCR","Honda","Johann Zarco · David Alonso (rookie)"],
+      ["Prima Pramac Yamaha","Yamaha","Toprak Razgatlıoğlu · Izan Guevara (rookie)"]],
+    notes:["Season complete. Marc Márquez is the 2026 champion and retired after Valencia.","Valencia was the last race of the 1000cc era; Acosta rode his last race for KTM; Binder, Morbidelli and Rins rode their final MotoGP races.","Aprilia beat Ducati 635 to 614 for the constructors' title, with all four RS-GP26s in the top six at Valencia.","2027 lineup as of Dec 13, 2026: Ducati hasn't named Acosta's teammate yet. Reports name Raúl Fernández as the favorite, which would open a Trackhouse seat; neither team has confirmed it."]
   },
   "formulae": {
     race: { name:"London ePrix (season finale)", where:"London · Aug 16",
@@ -2307,14 +2355,14 @@ const STATS = {
       ["Ryo Hirakawa","Haas",1],["Lance Stroll","Aston Martin",0],["Valtteri Bottas","Cadillac",0],["Sergio Pérez","Cadillac",0],["Rafael Câmara","Haas",0]],
     makersTitle:"Final constructors' championship",
     makers:[["Mercedes",736],["Ferrari",545],["Red Bull",485],["McLaren",484],["Racing Bulls",116],["Alpine",89],["Haas",32],["Audi",29],["Williams",16],["Aston Martin",7],["Cadillac",0]],
-    gridTitle:"The grid",
+    gridTitle:"2027 grid (all 22 seats confirmed)",
     grid:[["Mercedes","Mercedes power","Kimi Antonelli · George Russell"],["Ferrari","Ferrari power","Lewis Hamilton · Charles Leclerc"],
       ["McLaren","Mercedes power","Lando Norris · Oscar Piastri"],["Red Bull","Red Bull Ford power","Max Verstappen · Isack Hadjar"],
       ["Racing Bulls","Red Bull Ford power","Liam Lawson · Arvid Lindblad"],["Alpine","Mercedes power","Pierre Gasly · Franco Colapinto"],
-      ["Haas","Ferrari power","Oliver Bearman · Rafael Câmara (from São Paulo; Ryo Hirakawa drove in Mexico City)"],["Audi","Audi power","Gabriel Bortoleto · Nico Hülkenberg"],
+      ["Haas","Ferrari power","Oliver Bearman · Rafael Câmara"],["Audi","Audi power","Gabriel Bortoleto · Nico Hülkenberg"],
       ["Williams","Mercedes power","Carlos Sainz · Alex Albon"],["Aston Martin","Honda power","Fernando Alonso · Lance Stroll"],
       ["Cadillac","Ferrari power","Valtteri Bottas · Sergio Pérez"]],
-    notes:["Season complete. Kimi Antonelli is the 2026 world champion (442), clinched in Mexico City; Mercedes sealed the constructors' title in São Paulo.","Verstappen finished 2nd (341) and Russell 3rd (294), ahead of Norris (284) and Hamilton (283).","Red Bull took 3rd in the constructors' by one point after Norris's post-race penalty; McLaren said it may request a right of review (96-hour window).","Haas dropped Esteban Ocon after Mexico City; Rafael Câmara has the seat for 2027."]
+    notes:["Season complete. Kimi Antonelli is the 2026 world champion (442), clinched in Mexico City; Mercedes sealed the constructors' title in São Paulo.","Verstappen finished 2nd (341) and Russell 3rd (294), ahead of Norris (284) and Hamilton (283).","Red Bull took 3rd in the constructors' by one point after Norris's post-race penalty; McLaren said it may request a right of review (96-hour window).","Haas dropped Esteban Ocon after Mexico City; Rafael Câmara has the seat for 2027.","2027 grid: all 22 seats are filled by the drivers who finished 2026. Haas confirmed Bearman on Nov 26; Câmara is the one new full-time driver."]
   },
   imsa: {
     race: { name:"Motul Petit Le Mans (season finale)", where:"Road Atlanta · Oct 3 · GTP class",
@@ -2463,6 +2511,34 @@ function ticketSearch(q){
   return u ? [`${AFFILIATE.tickets.name} tickets · affiliate`, u, "aff"] : ["Search tickets", "https://www.google.com/search?q=" + encodeURIComponent(q)];
 }
 const relOf = t => t && t[2] === "aff" ? "sponsored noopener" : "noopener";
+// ---------- New Year lineup (Dec 13, 2026): the big events of January and February 2027, shown on Home until they're done ----------
+// [startISO, endISO, series label, event, where, link kind ("open" race id | "world" directory id | "series" app id | "url"), link, note]
+// Dates checked Dec 13, 2026 against official announcements (series/track sites, IMSA, NASCAR, FIA, Creventic, ACO).
+const NEWYEAR = [
+  ["2027-01-08","2027-01-10","24H Series","24 Hours of Kyalami","Kyalami, South Africa","world","24h","Replaces the 24H Dubai this year"],
+  ["2027-01-09","2027-01-09","Supercross","Anaheim 1","Angel Stadium, Anaheim, CA","world","supercross","Season opener"],
+  ["2027-01-09","2027-01-23","Dakar Rally","Dakar 2027","Portugal to Morocco","world","w2rc","Back in Africa for the first time since 2007"],
+  ["2027-01-11","2027-01-16","Chili Bowl","Chili Bowl Nationals","SageNet Center, Tulsa, OK","url","https://chilibowl.com","41st running of the biggest midget race"],
+  ["2027-01-15","2027-01-17","Asian Le Mans","4 Hours of Jerez","Jerez, Spain","world","alms","Two races; the series runs in Europe this winter"],
+  ["2027-01-16","2027-01-16","Formula E","Mexico City E-Prix","Autódromo Hermanos Rodríguez","world","formulae","Season opener and Gen4 car debut"],
+  ["2027-01-21","2027-01-24","WRC","Rallye Monte-Carlo","Monaco and the French Alps","world","wrc","Season opener"],
+  ["2027-01-21","2027-02-06","Ultra4","King of the Hammers","Johnson Valley, CA","world","ultra4","Race week in the desert"],
+  ["2027-01-22","2027-01-24","Mustang Challenge","Roar Before the Rolex 24","Daytona International Speedway","open","mustang-daytona-27","IMSA test weekend; Mustang Challenge opener (provisional)"],
+  ["2027-01-27","2027-01-29","Carrera Cup NA","Daytona","Daytona International Speedway","open","pccna-daytona-27","Season opener"],
+  ["2027-01-28","2027-01-31","IMSA","Rolex 24 at Daytona","Daytona International Speedway","open","imsa-daytona-27","65th running; green flag Jan 30"],
+  ["2027-01-30","2027-01-30","Supercross","San Antonio","Alamodome, San Antonio, TX","world","supercross","First Supercross race at the Alamodome"],
+  ["2027-02-06","2027-02-06","Formula E","Austin E-Prix","Circuit of the Americas, TX","world","formulae","Formula E's first race at COTA"],
+  ["2027-02-11","2027-02-14","IGTC","Bathurst 12 Hour","Mount Panorama, Australia","world","igtc","Opens the Intercontinental GT Challenge"],
+  ["2027-02-13","2027-02-13","NASCAR Cup","The Clash","Daytona International Speedway","open","nascar-clash-27","Back at Daytona for the first time since 2021"],
+  ["2027-02-18","2027-02-21","WRC","Rally Sweden","Umeå, Sweden","world","wrc","The snow round"],
+  ["2027-02-19","2027-02-21","WorldSBK","Australian Round","Phillip Island, Australia","world","wsbk","Season opener; last visit to Phillip Island"],
+  ["2027-02-19","2027-02-21","Asian Le Mans","4 Hours of Portimão","Portimão, Portugal","world","alms","Season finale"],
+  ["2027-02-20","2027-02-20","Formula E","Miami E-Prix","Miami International Autodrome, FL","world","formulae",""],
+  ["2027-02-16","2027-02-21","NASCAR Cup","Daytona 500","Daytona International Speedway","open","nascar-daytona-500-27","69th running, Sunday Feb 21"],
+  ["2027-02-24","2027-02-27","Formula 1","Pre-season testing","Bahrain International Circuit","series","f1","Four days, then the opener at the same track Mar 12–14"],
+  ["2027-02-26","2027-02-28","Supercars","Sydney Super440","Sydney Motorsport Park, Australia","world","supercars","Season opener"],
+  ["2027-02-26","2027-02-28","NASCAR Cup","Autotrader 400","EchoPark Speedway, Hampton, GA","open","nascar-autotrader-400-27",""],
+];
 // eSports: sim racing championships, big online events and the official games. Checked by the Thursday updater (section 14 in SECTIONS.md).
 // events: [id, name, sim, venue, startISO, endISO, about, link, pro]  (pro = a pro championship final or live event, used for the tab header)
 const ESPORTS = {
@@ -3590,8 +3666,40 @@ function offseasonHTML(){
     <div class="os-head"><p class="os-kick">The off-season</p><h2 id="osTitle">${first ? `Racing returns in ${esc(dd(first.start))}` : "Still racing this month"}</h2>
       <p class="os-sub">${first ? `First back on track: ${esc(first.label)}, ${esc(first.name)}, on ${esc(fmtDay.format(first.start))}. Every season opener we follow, counting down:` : ""}</p></div>
     ${openers.length ? `<div class="os-grid">${openers.slice(0, 6).map(card).join("")}</div>${openers.length > 6 ? `<details class="g-more os-more"><summary class="btn">Show ${openers.length - 6} more openers</summary><div class="os-grid">${openers.slice(6).map(card).join("")}</div></details>` : ""}` : ""}
-    ${racing.length ? `<div class="wk-more"><h3 class="h4">Still racing before the new year</h3><div class="wk-rows">${racing.map(worldRow).join("")}</div></div>` : ""}
+    ${racing.length ? `<div class="wk-more"><h3 class="h4">Still racing this winter</h3><div class="wk-rows">${racing.map(worldRow).join("")}</div></div>` : ""}
     ${champs.length ? `<div class="os-champs"><h3 class="h4">${SEASON} champions</h3><ul>${champs.map(([s, c]) => `<li class="${s}">${plate(s, 18)}<span>${esc(c)}</span></li>`).join("")}</ul><a class="tlink" href="/recap/">${SEASON} season in review →</a></div>` : ""}
+  </section>`;
+}
+// ---------- New Year lineup on Home: NEWYEAR rows that haven't finished, grouped by month ----------
+function newYearHTML(){
+  const t = today(), D = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const rows = NEWYEAR.map(r => ({ r, s: D(r[0]), e: D(r[1]) })).filter(x => x.e >= t).sort((a, b) => a.s - b.s || a.e - b.e);
+  if (!rows.length) return "";
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const row = ({ r, s, e }) => {
+    const [, , label, name, where, kind, link, note] = r;
+    let cls = "d-mo", tag = "", attr = "";
+    if (kind === "open") { const ev = events.find(x => x.id === link); cls = ev ? ev.series : "d-mo"; tag = ev ? plate(ev.series, 22) : ""; attr = ev ? `data-open="${esc(link)}" role="button" tabindex="0"` : ""; }
+    else if (kind === "series") { cls = link; tag = plate(link, 22); attr = `data-series="${esc(link)}" role="button" tabindex="0"`; }
+    else if (kind === "world") { const x = WORLD_LIST.find(w => w.id === link); cls = x ? DISC_CLS[x.discipline] || "d-mo" : "d-mo"; tag = x ? `<span class="dplate">${esc(dirCode(x))}</span>` : ""; attr = x ? `data-world="${esc(link)}" role="button" tabindex="0"` : ""; }
+    else { cls = "d-dirt"; tag = `<span class="dplate">${esc(label.slice(0, 5).toUpperCase())}</span>`; }
+    const multi = +e !== +s, live = s <= t && e >= t, n = dayDiff(t, s);
+    const span = multi ? `${MON[s.getMonth()]} ${s.getDate()}–${e.getMonth() !== s.getMonth() ? MON[e.getMonth()] + " " : ""}${e.getDate()}` : `${DOW[s.getDay()]}, ${MON[s.getMonth()]} ${s.getDate()}`;
+    const inner = `<span class="ny-dt"><span class="ny-m">${MON[s.getMonth()]}</span><b>${s.getDate()}</b><span class="ny-d">${DOW[s.getDay()]}</span></span>
+      <span class="ny-main"><span class="ny-sr">${tag}<span>${esc(label)}</span></span><b class="ny-nm">${esc(name)}</b><span class="ny-loc">${esc(where)}${multi ? " · " + esc(span) : ""}</span>${note ? `<span class="ny-note">${esc(note)}</span>` : ""}</span>
+      <span class="ny-when">${live ? `<span class="ny-live">On now</span>` : `<b>${n}</b><small>${n === 1 ? "day" : "days"}</small>`}</span>`;
+    return kind === "url" ? `<li><a class="ny-row ${cls}" href="${esc(link)}" target="_blank" rel="noopener">${inner}</a></li>` : `<li><div class="ny-row ${cls}" ${attr} aria-label="${esc(label)}: ${esc(name)}, ${esc(span)}">${inner}</div></li>`;
+  };
+  const months = []; rows.forEach(x => { const k = x.s.getFullYear() * 12 + x.s.getMonth(); let g = months.find(m => m.k === k); if (!g) months.push(g = { k, d: x.s, list: [] }); g.list.push(x); });
+  const SHOW = 6; let shown = 0;
+  const block = (g, rest) => { const L = g.list.filter(x => rest ? x._more : !x._more), cont = rest && g.list.some(x => !x._more), n = g.list.length; return L.length ? `<h3 class="ny-mh">${["January","February","March","April","May","June","July","August","September","October","November","December"][g.d.getMonth()]} ${g.d.getFullYear()}${cont ? " <span>continued</span>" : ` <span>${n} event${n === 1 ? "" : "s"}</span>`}</h3><ol class="ny-list">${L.map(row).join("")}</ol>` : ""; };
+  months.forEach(g => g.list.forEach(x => { x._more = shown >= SHOW; shown++; }));
+  const more = rows.length - Math.min(SHOW, rows.length), yr = rows[0].s.getFullYear();
+  return `<section class="ny" aria-labelledby="nyTitle">
+    <div class="sec-head"><h2 id="nyTitle">The ${yr} lineup</h2><p class="sec-aside">Racing from New Year's to the end of February · ${rows.length} events</p></div>
+    ${months.map(g => block(g, false)).join("")}
+    ${more ? `<details class="g-more ny-more"><summary class="btn">Show ${more} more</summary>${months.map(g => block(g, true)).join("")}</details>` : ""}
+    <p class="fine">Tap a race for start times, where to watch and tickets. Driver and rider lineups for ${yr} are on each series page.</p>
   </section>`;
 }
 // ---------- Christmas: snow on the home hero Dec 1–25, plus a dismissible greeting on Dec 25 (preview both with ?xmas=1). ----------
@@ -3677,6 +3785,7 @@ function renderWeekend(){
     ${marqueeHTML()}
     ${startCardHTML()}
     ${offseasonHTML()}
+    ${newYearHTML()}
     <section class="feat-sec" aria-label="Featured race">
       <div class="hh-meta"><p class="fine hh-tz">${tzLine()}</p><p class="fine hh-credit" aria-live="off"></p></div>
       ${featHTML(feat)}
@@ -4092,7 +4201,7 @@ function renderStats(){
   if (st.extra && !stale(st.extraTitle)) pts += card(st.extraTitle, `<div class="scroll"><table class="tower"><tbody>${st.extra.map(x => `<tr><td><span class="who">${esc(x[0])}</span><div class="sub">${esc(x[1])}</div></td><td class="num">${x[2]}</td></tr>`).join("")}</tbody></table></div>`);
   if (!pts) pts = `<div class="card"><p class="lede" style="margin:0">Standings aren't loaded for this series yet.</p></div>`;
   const race = r ? card(`Latest race: ${r.name}`, `<p class="lede">${esc(r.where)}</p>${r.note ? `<p class="story">${esc(r.note)}</p>` : ""}${resultsBlock(r)}`, false) : "";
-  const grid = st.grid ? card(c === "f1" ? "Teams and drivers" : (st.gridTitle || "Drivers"), `<div class="teams">${st.grid.map(x => `<div class="team ${favHit(x.join(" ")) ? "fav" : ""}"><div class="a">${esc(x[0])}</div><div class="b">${esc(x[1])}</div><div class="d">${String(x[2]).split(" · ").some(n => avatar(n)) ? `<div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px">${String(x[2]).split(" · ").map(n => `<span class="who-wrap">${avatar(n, 28)}${esc(n)}</span>`).join("")}</div>` : esc(x[2])}</div></div>`).join("")}</div>`) : "";
+  const grid = st.grid ? card(st.gridTitle || (c === "f1" ? "Teams and drivers" : "Drivers"), `<div class="teams">${st.grid.map(x => `<div class="team ${favHit(x.join(" ")) ? "fav" : ""}"><div class="a">${esc(x[0])}</div><div class="b">${esc(x[1])}</div><div class="d">${String(x[2]).split(" · ").some(n => avatar(n)) ? `<div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px">${String(x[2]).split(" · ").map(n => `<span class="who-wrap">${avatar(n, 28)}${esc(n)}</span>`).join("")}</div>` : esc(x[2])}</div></div>`).join("")}</div>`) : "";
   const notes = st.notes ? card("Storylines", `<ul class="notes">${st.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`, false) : "";
   let h = `<div class="${c} acc-wrap">`
     + (r ? `<p class="asof" style="margin:0 0 var(--space-sm)">Latest: ${esc(r.name)}${r.where ? ", " + esc(String(r.where).split(" · ").slice(1, 2).join("")) : ""}${standingsStamp(st) ? ` · <b class="st-stamp">${esc(standingsStamp(st))}</b>` : ""}</p>` : "")
@@ -4976,11 +5085,19 @@ document.addEventListener("click", ev => {
 // ---------- 2027 season predictions: call each champion before the season starts (keys "p27:<series>" in Supabase "picks") ----------
 // Locks come from pick_locks (server); fallback = 12:00 UTC on the first points race. Driver lists are the 2026 top 10.
 // When a 2027 season ends, put the final top 3 in P27_FINAL (e.g. f1: ["A","B","C"]) and the leaderboard scores it.
+// 2027 grids: every named driver in a series' grid (car numbers and notes stripped, unannounced seats left out), in grid order;
+// falls back to this year's standings if a series has no grid.
+function gridNames(st){
+  if (!st || !st.grid) return (st && st.standings || []).map(r => r[0]);
+  const out = [];
+  st.grid.forEach(g => String(g[2]).replace(/\s*\((?:[^()]|\([^()]*\))*\)/g, "").split(" · ").forEach(n => { n = n.replace(/^#\d+\s+/, "").trim(); if (n && !/not announced|TBA/i.test(n) && !out.includes(n)) out.push(n); }));
+  return out;
+}
 const P27 = [
-  { id: "f1", name: "Formula 1", plate: "f1", first: "f1-bhr-27", names: () => STATS.f1.standings.map(r => r[0]) },
-  { id: "nascar", name: "NASCAR Cup Series", plate: "nascar", first: "nascar-daytona-500-27", names: () => MORE_STATS["nascar-cup"].standings.map(r => r[0]) },
-  { id: "indy", name: "IndyCar", plate: "indy", first: "indy-grand-prix-of-st-petersburg-27", names: () => MORE_STATS.indycar.standings.map(r => r[0]) },
-  { id: "motogp", name: "MotoGP", plate: "motogp", first: "motogp-thailand-27", names: () => MORE_STATS.motogp.standings.map(r => r[0]) },
+  { id: "f1", name: "Formula 1", plate: "f1", first: "f1-bhr-27", names: () => gridNames(STATS.f1) },
+  { id: "nascar", name: "NASCAR Cup Series", plate: "nascar", first: "nascar-daytona-500-27", names: () => gridNames(MORE_STATS["nascar-cup"]) },
+  { id: "indy", name: "IndyCar", plate: "indy", first: "indy-grand-prix-of-st-petersburg-27", names: () => gridNames(MORE_STATS.indycar) },
+  { id: "motogp", name: "MotoGP", plate: "motogp", first: "motogp-thailand-27", names: () => gridNames(MORE_STATS.motogp) },
 ];
 const P27_FINAL = {};
 let p27Rows = null, p27Err = "", p27Msg = {}, p27Draft = {};
@@ -5032,7 +5149,7 @@ function renderP27(el){
   else if (p27Err) h += `<p class="lede" style="margin:0">Couldn't load the leaderboard.</p><p class="fine">Supabase says: ${esc(p27Err)}</p>`;
   else if (p27Rows === null) h += `<p class="lede" style="margin:0">Loading…</p>`;
   else { const lb = p27Board(); h += lb.length ? lb.map((u, i) => `<div class="lb-row ${u.id === me.id ? "me" : ""}"><div class="ps" style="font-family:var(--display);font-weight:700;text-align:center">${i + 1}</div><div>${esc(u.name)}<div class="tm" style="font-size:.75rem;color:var(--sub);font-weight:500">${u.picks} of ${P27.length} series picked</div></div><div class="pts">${u.pts}</div></div>`).join("") : `<p class="lede" style="margin:0">No picks yet. Be the first!</p>`; }
-  h += `<p class="fine">Points come in as each 2027 season ends. Driver lists are this year's top 10 and get updated when the 2027 grids are set.</p></section></div>`;
+  h += `<p class="fine">Points come in as each 2027 season ends. Driver lists are the 2027 grids as confirmed on Dec 13, 2026.</p></section></div>`;
   el.innerHTML = h;
 }
 const myRow27 = sr => (p27Rows || []).find(r => me && r.user_id === me.id && r.key === "p27:" + sr.id);
