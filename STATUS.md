@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-14 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-15 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -82,14 +82,14 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (1)</summary>
 
-- Directory last researched Dec 10, 2026 (4 days ago)
+- Directory last researched Dec 10, 2026 (5 days ago)
 
 </details>
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
-- [ ] Old start times to clear from WORLD_TIMES: stock-car-pro
+- [ ] Old start times to clear from WORLD_TIMES: stock-car-pro, tc2000
 
 <details><summary>Up to date (13)</summary>
 
@@ -149,7 +149,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 14, 2026
+- Pages last rebuilt December 15, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -157,7 +157,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-11-26 (18 days ago)
+- [ ] eSports tab last checked 2026-11-26 (19 days ago)
 - [ ] 2 upcoming eSports events listed — add the next iRacing special events, pro finals and new seasons
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
@@ -177,7 +177,7 @@ _Calendar, results, standings and entry lists for the 96 series outside the app 
 - [ ] Japanese Super Formula Championship: check whether the 2027 calendar is out
 - [ ] FIA Formula 2 Championship: no winner for Yas Marina (finale)
 - [ ] FIA Formula 2 Championship: check whether the 2027 calendar is out
-- [ ] FIA Formula 2 Championship: in season, last checked 2026-12-03 (11 days ago)
+- [ ] FIA Formula 2 Championship: in season, last checked 2026-12-03 (12 days ago)
 - [ ] FIA Formula 3 Championship: check whether the 2027 calendar is out
 - [ ] F1 Academy: check whether the 2027 calendar is out
 - [ ] No data file yet (full tier): Indy NXT by Firestone → data/series/indynxt.json
