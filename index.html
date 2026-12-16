@@ -1474,6 +1474,11 @@ main{max-width:1200px}
 .ny-live{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--signal);color:var(--signal-ink);white-space:nowrap}
 .ny-more summary{margin-top:var(--space-sm)}
 @media (max-width:460px){ .ny-row{grid-template-columns:46px minmax(0,1fr) auto;padding:9px 10px 9px 12px} .ny-when b{font-size:1.2rem} }
+/* ---- Break badge on the home hero (Dec 16, 2026) ---- */
+.hh-break{display:inline-flex;align-items:center;gap:8px;margin:0 0 var(--space-sm);padding:6px 12px 6px 8px;border-radius:999px;border:1px solid color-mix(in oklab,#9fd8ff 55%,transparent);background:color-mix(in oklab,#9fd8ff 14%,transparent);color:#fff;font-size:.82rem;font-weight:600;line-height:1.2;max-width:100%}
+.hh-break b{font-family:var(--display);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#bfe6ff;white-space:nowrap}
+.hh-break svg{flex:none;width:18px;height:18px;color:#bfe6ff}
+.hh-break span{color:color-mix(in oklab,#fff 85%,transparent)}
 /* ---- Off-season home (Nov 30, 2026) ---- */
 .os{margin:var(--space-xl) 0}
 .os-head{margin-bottom:var(--space-md)}
@@ -3650,6 +3655,15 @@ function offseasonData(){
   racing.sort((a, b) => a[1][0] - b[1][0]);
   return { openers: out, racing };
 }
+// "Winter break" Nov–Feb, "Summer break" Jul–Aug, otherwise "Off-season".
+function breakLabel(){ const m = today().getMonth(); return m >= 10 || m <= 1 ? "Winter break" : m === 6 || m === 7 ? "Summer break" : "Off-season"; }
+function breakBadgeHTML(){
+  if (!offseasonOn()) return "";
+  const t = today(), first = offseasonData().openers[0], n = first ? dayDiff(t, first.start) : null;
+  const msg = n == null ? "Most series are off until the new season" : n <= 0 ? "Racing is back this week" : `Racing returns in ${n === 1 ? "1 day" : n + " days"}`;
+  const flake = breakLabel() === "Winter break" ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>` : "";
+  return `<p class="hh-break">${flake}<b>${esc(breakLabel())}</b><span>${esc(msg)}</span></p>`;
+}
 function offseasonHTML(){
   if (!offseasonOn()) return "";
   const t = today(), { openers, racing } = offseasonData();
@@ -3663,7 +3677,7 @@ function offseasonHTML(){
       <span class="os-dt">${esc(fmtShort(o.start))}${+o.end !== +o.start ? "–" + esc(o.end.getMonth() === o.start.getMonth() ? String(o.end.getDate()) : fmtShort(o.end)) : ""}</span>
     </button>`;
   return `<section class="os" aria-labelledby="osTitle">
-    <div class="os-head"><p class="os-kick">The off-season</p><h2 id="osTitle">${first ? `Racing returns in ${esc(dd(first.start))}` : "Still racing this month"}</h2>
+    <div class="os-head"><p class="os-kick">${esc(breakLabel())}</p><h2 id="osTitle">${first ? `Racing returns in ${esc(dd(first.start))}` : "Still racing this month"}</h2>
       <p class="os-sub">${first ? `First back on track: ${esc(first.label)}, ${esc(first.name)}, on ${esc(fmtDay.format(first.start))}. Every season opener we follow, counting down:` : ""}</p></div>
     ${openers.length ? `<div class="os-grid">${openers.slice(0, 6).map(card).join("")}</div>${openers.length > 6 ? `<details class="g-more os-more"><summary class="btn">Show ${openers.length - 6} more openers</summary><div class="os-grid">${openers.slice(6).map(card).join("")}</div></details>` : ""}` : ""}
     ${racing.length ? `<div class="wk-more"><h3 class="h4">Still racing this winter</h3><div class="wk-rows">${racing.map(worldRow).join("")}</div></div>` : ""}
@@ -3765,6 +3779,7 @@ function renderWeekend(){
       ${xmasSnowHTML()}
       <div class="hh-copy">
         ${xmasNoteHTML()}
+        ${breakBadgeHTML()}
         <div id="liveNow">${liveNowHTML()}</div>
         <h1 id="homeTitle">Never miss a start<span class="visually-hidden">: race start times in your time zone</span></h1>
         <p class="lead">Every session of ${ORDER.length} top series in your time zone, plus race dates for ${WORLD_LIST.length - ORDER.length} more, with where to watch.</p>
