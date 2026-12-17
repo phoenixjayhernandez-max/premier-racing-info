@@ -1,11 +1,11 @@
 # Site status
 
-Checked 2026-12-16 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-17 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
 | 1 | Calendar & race pages | ✅ 0 |
-| 2 | Results & picks | ⚠️ 1 |
+| 2 | Results & picks | ✅ 0 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ⚠️ 1 |
 | 5 | Watch | ⚠️ 1 |
@@ -14,7 +14,7 @@ Checked 2026-12-16 by `node tools/check-site.mjs`. Sections are in the order we 
 | 8 | News | ✅ 0 |
 | 9 | Search pages | ✅ 0 |
 | 14 | eSports | ⚠️ 5 |
-| 15 | Series data files | ⚠️ 12 |
+| 15 | Series data files | ⚠️ 11 |
 | 10 | Photos | by hand |
 | 11 | Accounts, alerts & picks game | by hand |
 | 12 | Design & speed | by hand |
@@ -28,7 +28,7 @@ _Race dates, session start times and per-session stream links (RAW, SESSIONS, SE
 ## 2. Results & picks
 _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, RESULT_FOR)_
 
-- [ ] No highlights video yet: Abu Dhabi Grand Prix (Formula 1, 2026-12-06) (add to HIGHLIGHTS)
+- Nothing to do.
 
 <details><summary>Up to date (10)</summary>
 
@@ -82,7 +82,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (1)</summary>
 
-- Directory last researched Dec 10, 2026 (6 days ago)
+- Directory last researched Dec 10, 2026 (7 days ago)
 
 </details>
 
@@ -138,7 +138,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.3 hours ago (600 headlines)
+- News last collected 0.2 hours ago (600 headlines)
 
 </details>
 
@@ -149,7 +149,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 16, 2026
+- Pages last rebuilt December 17, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -157,7 +157,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-11-26 (20 days ago)
+- [ ] eSports tab last checked 2026-11-26 (21 days ago)
 - [ ] 2 upcoming eSports events listed — add the next iRacing special events, pro finals and new seasons
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
@@ -177,7 +177,6 @@ _Calendar, results, standings and entry lists for the 96 series outside the app 
 - [ ] Japanese Super Formula Championship: check whether the 2027 calendar is out
 - [ ] FIA Formula 2 Championship: no winner for Yas Marina (finale)
 - [ ] FIA Formula 2 Championship: check whether the 2027 calendar is out
-- [ ] FIA Formula 2 Championship: in season, last checked 2026-12-03 (13 days ago)
 - [ ] FIA Formula 3 Championship: check whether the 2027 calendar is out
 - [ ] F1 Academy: check whether the 2027 calendar is out
 - [ ] No data file yet (full tier): Indy NXT by Firestone → data/series/indynxt.json
@@ -187,9 +186,10 @@ _Calendar, results, standings and entry lists for the 96 series outside the app 
 - [ ] No data file yet (full tier): Super GT Series → data/series/supergt.json
 - [ ] 87 more series still without a data file (see data/series/tiers.json)
 
-<details><summary>Up to date (3)</summary>
+<details><summary>Up to date (4)</summary>
 
 - Japanese Super Formula Championship (full): 7 rounds, checked 2026-11-30
+- FIA Formula 2 Championship (full): 14 rounds, checked 2026-12-03
 - FIA Formula 3 Championship (full): 9 rounds, checked 2026-12-03
 - F1 Academy (full): 7 rounds, checked 2026-12-03
 
