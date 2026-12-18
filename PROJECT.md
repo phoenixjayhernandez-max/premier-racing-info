@@ -73,3 +73,8 @@ The site is split into 13 sections (calendar, results, standings, series directo
 - "🔔 Remind me" was removed from the home hero and featured card (no taps). The hero button is now "Times, TV & tickets" (opens the race sheet, `home_race_tap` from `hero_btn`). Every upcoming race page has a "Don't miss the start" card near the top: add the series calendar feed, or lock-screen alerts (`/?alerts=<s>&from=race_top`). GA event `race_alert_click` (race, kind calendar|push).
 - `STAY` in index.html: trip links for big travel races (Daytona 24 for now). Those race pages get a "Plan your trip" card right under the intro with tickets and hotels, and their bottom Tickets card is skipped. `hotelSearch()` is a Google Hotels search until the Booking.com affiliate is switched on. GA event `trip_click` (race, kind tickets|stay).
 - Fixed: race-page FAQ ("Questions fans ask") wasn't being inserted since Nov 16 because the bottom button row changed.
+
+## Big-race guides (Dec 18, 2026)
+- `tools/race-guides.mjs`: deep guide for one race page, keyed by race id (Rolex 24 2027 first). Adds jump links, weekend highlights, the full entry list, TV windows, a going-to-the-race section, extra FAQ, and its own search title/description. It switches off once the race is done.
+- After editing it, run `node tools/build-pages.mjs` and commit the output (pages.yml isn't triggered by this file; the daily rebuild also picks it up).
+- Rolex 24: re-check IMSA's schedule, the entry list (TBD drivers), parking and camping weekly, and daily in race week; update `checked`.

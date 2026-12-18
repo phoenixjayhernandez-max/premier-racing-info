@@ -1561,7 +1561,7 @@ main{max-width:1200px}
 
 <main>
   <section class="view" id="v-weekend" role="tabpanel" aria-labelledby="t-weekend">
-    <div id="weekendTop"><!--seo--><div class="seo-static"><h2>Race start times in your time zone</h2><p>Premier Racing Info is a free guide to 109 racing series: every session start time for 13 top series in your own time zone, race dates for 96 more, where to watch in the US, tickets and standings.</p><h2>Coming up</h2><ul><li><a href="/races/mustang-challenge-daytona-2027/">Ford Mustang Challenge: Daytona</a> · Daytona International Speedway · Jan 22–24, 2027</li><li><a href="/races/carrera-cup-na-daytona-2027/">Porsche Carrera Cup North America: Daytona</a> · Daytona International Speedway · Jan 27–29, 2027</li><li><a href="/races/imsa-rolex-24-at-daytona-2027/">IMSA WeatherTech: Rolex 24 at Daytona</a> · Daytona International Speedway · Jan 28–31, 2027</li><li><a href="/races/nascar-clash-2027/">NASCAR Cup Series: Clash</a> · Daytona International Speedway · Feb 12–13, 2027</li><li><a href="/races/nascar-daytona-500-2027/">NASCAR Cup Series: Daytona 500</a> · Daytona International Speedway · Feb 16–21, 2027</li><li><a href="/races/nascar-autotrader-400-2027/">NASCAR Cup Series: Autotrader 400</a> · EchoPark Speedway · Feb 26–28, 2027</li><li><a href="/races/nascar-duramax-grand-prix-2027/">NASCAR Cup Series: DuraMAX Grand Prix</a> · Circuit of the Americas · Mar 5–7, 2027</li><li><a href="/races/indycar-grand-prix-of-st-petersburg-2027/">IndyCar: Grand Prix of St. Petersburg</a> · Streets of St. Petersburg · Mar 5–7, 2027</li></ul><p><a href="/calendar/">Full racing calendar</a> · <a href="/watch/">How to watch in the US</a> · <a href="/tickets/">Tickets</a> · <a href="/races-in/">Races near you</a> · <a href="/series/">All series</a> · <a href="/esports/">eSports</a> · <a href="/about/">About</a></p><p>Updated December 18, 2026.</p></div><!--/seo--></div>
+    <div id="weekendTop"><!--seo--><div class="seo-static"><h2>Race start times in your time zone</h2><p>Premier Racing Info is a free guide to 109 racing series: every session start time for 13 top series in your own time zone, race dates for 96 more, where to watch in the US, tickets and standings.</p><h2>Coming up</h2><ul><li><a href="/races/mustang-challenge-daytona-2027/">Ford Mustang Challenge: Daytona</a> · Daytona International Speedway · Jan 22–24, 2027</li><li><a href="/races/carrera-cup-na-daytona-2027/">Porsche Carrera Cup North America: Daytona</a> · Daytona International Speedway · Jan 27–29, 2027</li><li><a href="/races/imsa-rolex-24-at-daytona-2027/">IMSA WeatherTech: Rolex 24 at Daytona</a> · Daytona International Speedway · Jan 28–31, 2027 · race Sat, Jan 30, 12:40 PM–12:40 PM CST</li><li><a href="/races/nascar-clash-2027/">NASCAR Cup Series: Clash</a> · Daytona International Speedway · Feb 12–13, 2027</li><li><a href="/races/nascar-daytona-500-2027/">NASCAR Cup Series: Daytona 500</a> · Daytona International Speedway · Feb 16–21, 2027</li><li><a href="/races/nascar-autotrader-400-2027/">NASCAR Cup Series: Autotrader 400</a> · EchoPark Speedway · Feb 26–28, 2027</li><li><a href="/races/nascar-duramax-grand-prix-2027/">NASCAR Cup Series: DuraMAX Grand Prix</a> · Circuit of the Americas · Mar 5–7, 2027</li><li><a href="/races/indycar-grand-prix-of-st-petersburg-2027/">IndyCar: Grand Prix of St. Petersburg</a> · Streets of St. Petersburg · Mar 5–7, 2027</li></ul><p><a href="/calendar/">Full racing calendar</a> · <a href="/watch/">How to watch in the US</a> · <a href="/tickets/">Tickets</a> · <a href="/races-in/">Races near you</a> · <a href="/series/">All series</a> · <a href="/esports/">eSports</a> · <a href="/about/">About</a></p><p>Updated December 18, 2026.</p></div><!--/seo--></div>
     <div id="installBox"></div>
     <section class="sec" id="newsSec" aria-label="News"></section>
     <div class="sec" id="mySec"></div>
@@ -2068,7 +2068,7 @@ const MAKERS = {
 // Where to watch in the US
 const WATCH = {
   f1:[["Apple TV","https://tv.apple.com/",false,"Every session, US home of F1"],["F1 live timing","https://www.formula1.com/",false,"Free timing on F1.com"]],
-  imsa:[["Peacock","https://www.peacocktv.com/",false,"Every race live"],["NBC / USA Network","https://www.nbcsports.com/motor-sports",false,"Selected races on TV"]],
+  imsa:[["Peacock","https://www.peacocktv.com/",false,"Every race live"],["NBC / NBCSN","https://www.nbcsports.com/motor-sports",false,"Selected races on TV"]],
   wec:[["HBO Max","https://www.hbomax.com/",false,"Every race"],["truTV","https://www.trutv.com/",false,"Le Mans, São Paulo, COTA"]],
   gtwc:[["GT World on YouTube","https://www.youtube.com/gtworld",true,"Every race live"],["Twitch","https://www.twitch.tv/sromotorsports",true,"Live with chat"],["FS1","https://www.foxsports.com/",false,"1-hour highlights show"]],
   gte:[["GT World on YouTube","https://www.youtube.com/gtworld",true,"Every race live, including all 24 hours of Spa"],["Twitch","https://www.twitch.tv/sromotorsports",true,"Live with chat"]],
@@ -2097,6 +2097,8 @@ const TIMING = {
 const timingBtn = (series, from) => { const t = TIMING[series]; return t ? `<a class="btn" href="${esc(t[1])}" target="_blank" rel="noopener" data-timing="${esc(series)}" data-from="${from}">⏱ ${esc(t[0])}${t[2] ? ` <span class="free">Free</span>` : ""}</a>` : ""; };
 // Session times in US Central, where known
 const SESSIONS = {
+  // Rolex 24 (EST = UTC-5). Source: IMSA provisional schedule (Nov 18, 2026), matches imsa.com event page; checked Dec 18, 2026. Re-check race week.
+  "imsa-daytona-27":[["Practice 1","2027-01-28T14:55Z"],["Qualifying","2027-01-28T19:10Z"],["Night practice","2027-01-28T23:15Z"],["Practice 3","2027-01-29T16:05Z"],["Rolex 24 at Daytona","2027-01-30T18:40Z"]],
   // Added Nov 1, 2026 from the official schedules (UTC)
   "nascar-martinsville":[["Race","2026-11-01T19:00Z"]],
   "motogp-malaysia":[["Practice 1","2026-10-30T02:45Z"],["Practice","2026-10-30T07:00Z"],["Practice 2","2026-10-31T02:10Z"],["Qualifying","2026-10-31T02:50Z"],["Sprint","2026-10-31T07:00Z"],["Warm-up","2026-11-01T02:40Z"],["Race","2026-11-01T07:00Z"]],
@@ -2133,6 +2135,7 @@ const WORLD_TIMES = {
 // vary, so their finish times are estimates and show with "~". To set an exact finish, add "eventId|Session"
 // (or "worldId|Session" for WORLD_TIMES) to SESSION_END with the UTC end time or the length in minutes.
 const SESSION_END = {
+  "imsa-daytona-27|Practice 1":90, "imsa-daytona-27|Qualifying":75, "imsa-daytona-27|Night practice":90, "imsa-daytona-27|Practice 3":75, "imsa-daytona-27|Rolex 24 at Daytona":1440,
   // Abu Dhabi F2 finale, from the official F1 timetable (sprint 16:15–17:05, feature 13:15–14:20 local, UTC+4)
   "f1-abu|F2 sprint race":"2026-12-05T13:05Z", "f1-abu|F2 feature race (title decider)":"2026-12-06T10:20Z",
 };
@@ -4281,7 +4284,7 @@ const TICKETS = {
 // Official track hotel/camping pages first; "Compare hotels nearby" is a plain search until the hotel affiliate is on.
 // Daytona links checked Dec 14, 2026 on daytonainternationalspeedway.com.
 const STAY = {
-  "imsa-daytona-27": { hotelQ: "Daytona International Speedway, Daytona Beach, FL", note: "Rolex 24 tickets include the Roar Before the Rolex 24 (Jan 22–24). Infield and garage tickets are close to selling out, so grandstand-only tickets were added Dec 11.", links: [["Official track hotels", "https://www.daytonainternationalspeedway.com/hotels/"], ["Infield camping", "https://www.daytonainternationalspeedway.com/rolex-24-camping/"], ["Directions & parking", "https://www.daytonainternationalspeedway.com/directions-and-parking/"]] },
+  "imsa-daytona-27": { hotelQ: "Daytona International Speedway, Daytona Beach, FL", note: "Rolex 24 tickets include the Roar Before the Rolex 24 (Jan 22–24). Camping is sold out (waitlist only). Grandstand-only tickets were added Dec 11, but they don't include the infield or garage.", links: [["Official track hotels", "https://www.daytonainternationalspeedway.com/hotels/"], ["Camping waitlist", "https://www.daytonainternationalspeedway.com/rolex-24-camping/"], ["Directions & parking", "https://www.daytonainternationalspeedway.com/directions-and-parking/"]] },
 };
 // Hotel search for a race: the affiliate partner when switched on, otherwise a plain Google Hotels search
 function hotelSearch(q){
