@@ -7,13 +7,13 @@ Checked 2026-12-17 by `node tools/check-site.mjs`. Sections are in the order we 
 | 1 | Calendar & race pages | ✅ 0 |
 | 2 | Results & picks | ✅ 0 |
 | 3 | Standings | ✅ 0 |
-| 4 | Series directory | ⚠️ 1 |
-| 5 | Watch | ⚠️ 1 |
+| 4 | Series directory | ✅ 0 |
+| 5 | Watch | ✅ 0 |
 | 6 | Tickets | ✅ 0 |
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
 | 9 | Search pages | ✅ 0 |
-| 14 | eSports | ⚠️ 5 |
+| 14 | eSports | ⚠️ 2 |
 | 15 | Series data files | ⚠️ 11 |
 | 10 | Photos | by hand |
 | 11 | Accounts, alerts & picks game | by hand |
@@ -78,18 +78,19 @@ _Last race, standings and notes for all 21 series (STATS, MORE_STATS)_
 ## 4. Series directory
 _All 109 series: status, champion or leader, next round, season dates (world.js)_
 
-- [ ] Lemons: In progress, no next round listed
+- Nothing to do.
 
-<details><summary>Up to date (1)</summary>
+<details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 10, 2026 (7 days ago)
+- Directory last researched Dec 17, 2026 (0 days ago)
+- Every series has a current status and next round
 
 </details>
 
 ## 5. Watch
 _Where to watch in the US, per series and per session (WATCH, world.js watch, WORLD_TIMES)_
 
-- [ ] Old start times to clear from WORLD_TIMES: stock-car-pro, tc2000
+- Nothing to do.
 
 <details><summary>Up to date (13)</summary>
 
@@ -138,7 +139,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.2 hours ago (600 headlines)
+- News last collected 0.5 hours ago (600 headlines)
 
 </details>
 
@@ -149,7 +150,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 17, 2026
+- Pages last rebuilt December 18, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -157,17 +158,17 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-11-26 (21 days ago)
-- [ ] 2 upcoming eSports events listed — add the next iRacing special events, pro finals and new seasons
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
-- [ ] Gran Turismo World Series: finals are over, add the champion and set status to Finished
 
-<details><summary>Up to date (3)</summary>
+<details><summary>Up to date (6)</summary>
 
+- eSports tab last checked 2026-12-17 (0 days ago)
+- 7 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
 - Porsche Esports Supercup: Finished
+- Gran Turismo World Series: Finished
 
 </details>
 
