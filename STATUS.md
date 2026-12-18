@@ -95,7 +95,7 @@ _Where to watch in the US, per series and per session (WATCH, world.js watch, WO
 <details><summary>Up to date (13)</summary>
 
 - Formula 1: Apple TV, F1 live timing
-- IMSA WeatherTech: Peacock, NBC / USA Network
+- IMSA WeatherTech: Peacock, NBC / NBCSN
 - World Endurance: HBO Max, truTV
 - GT World Challenge America: GT World on YouTube, Twitch, FS1
 - GT World Challenge Europe: GT World on YouTube, Twitch
@@ -139,7 +139,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.3 hours ago (600 headlines)
+- News last collected 0.0 hours ago (600 headlines)
 
 </details>
 
