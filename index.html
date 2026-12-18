@@ -1561,7 +1561,7 @@ main{max-width:1200px}
 
 <main>
   <section class="view" id="v-weekend" role="tabpanel" aria-labelledby="t-weekend">
-    <div id="weekendTop"><!--seo--><div class="seo-static"><h2>Race start times in your time zone</h2><p>Premier Racing Info is a free guide to 109 racing series: every session start time for 13 top series in your own time zone, race dates for 96 more, where to watch in the US, tickets and standings.</p><h2>Coming up</h2><ul><li><a href="/races/mustang-challenge-daytona-2027/">Ford Mustang Challenge: Daytona</a> · Daytona International Speedway · Jan 22–24, 2027</li><li><a href="/races/carrera-cup-na-daytona-2027/">Porsche Carrera Cup North America: Daytona</a> · Daytona International Speedway · Jan 27–29, 2027</li><li><a href="/races/imsa-rolex-24-at-daytona-2027/">IMSA WeatherTech: Rolex 24 at Daytona</a> · Daytona International Speedway · Jan 28–31, 2027</li><li><a href="/races/nascar-clash-2027/">NASCAR Cup Series: Clash</a> · Daytona International Speedway · Feb 12–13, 2027</li><li><a href="/races/nascar-daytona-500-2027/">NASCAR Cup Series: Daytona 500</a> · Daytona International Speedway · Feb 16–21, 2027</li><li><a href="/races/nascar-autotrader-400-2027/">NASCAR Cup Series: Autotrader 400</a> · EchoPark Speedway · Feb 26–28, 2027</li><li><a href="/races/nascar-duramax-grand-prix-2027/">NASCAR Cup Series: DuraMAX Grand Prix</a> · Circuit of the Americas · Mar 5–7, 2027</li><li><a href="/races/indycar-grand-prix-of-st-petersburg-2027/">IndyCar: Grand Prix of St. Petersburg</a> · Streets of St. Petersburg · Mar 5–7, 2027</li></ul><p><a href="/calendar/">Full racing calendar</a> · <a href="/watch/">How to watch in the US</a> · <a href="/tickets/">Tickets</a> · <a href="/races-in/">Races near you</a> · <a href="/series/">All series</a> · <a href="/esports/">eSports</a> · <a href="/about/">About</a></p><p>Updated December 17, 2026.</p></div><!--/seo--></div>
+    <div id="weekendTop"><!--seo--><div class="seo-static"><h2>Race start times in your time zone</h2><p>Premier Racing Info is a free guide to 109 racing series: every session start time for 13 top series in your own time zone, race dates for 96 more, where to watch in the US, tickets and standings.</p><h2>Coming up</h2><ul><li><a href="/races/mustang-challenge-daytona-2027/">Ford Mustang Challenge: Daytona</a> · Daytona International Speedway · Jan 22–24, 2027</li><li><a href="/races/carrera-cup-na-daytona-2027/">Porsche Carrera Cup North America: Daytona</a> · Daytona International Speedway · Jan 27–29, 2027</li><li><a href="/races/imsa-rolex-24-at-daytona-2027/">IMSA WeatherTech: Rolex 24 at Daytona</a> · Daytona International Speedway · Jan 28–31, 2027</li><li><a href="/races/nascar-clash-2027/">NASCAR Cup Series: Clash</a> · Daytona International Speedway · Feb 12–13, 2027</li><li><a href="/races/nascar-daytona-500-2027/">NASCAR Cup Series: Daytona 500</a> · Daytona International Speedway · Feb 16–21, 2027</li><li><a href="/races/nascar-autotrader-400-2027/">NASCAR Cup Series: Autotrader 400</a> · EchoPark Speedway · Feb 26–28, 2027</li><li><a href="/races/nascar-duramax-grand-prix-2027/">NASCAR Cup Series: DuraMAX Grand Prix</a> · Circuit of the Americas · Mar 5–7, 2027</li><li><a href="/races/indycar-grand-prix-of-st-petersburg-2027/">IndyCar: Grand Prix of St. Petersburg</a> · Streets of St. Petersburg · Mar 5–7, 2027</li></ul><p><a href="/calendar/">Full racing calendar</a> · <a href="/watch/">How to watch in the US</a> · <a href="/tickets/">Tickets</a> · <a href="/races-in/">Races near you</a> · <a href="/series/">All series</a> · <a href="/esports/">eSports</a> · <a href="/about/">About</a></p><p>Updated December 18, 2026.</p></div><!--/seo--></div>
     <div id="installBox"></div>
     <section class="sec" id="newsSec" aria-label="News"></section>
     <div class="sec" id="mySec"></div>
@@ -2128,10 +2128,6 @@ const SESSIONS = {
 // Start times for directory series (no full calendar here) racing in the next few days.
 // worldId: [[session, UTC time, network?, link?], ...]. Kept current by the updater.
 const WORLD_TIMES = {
-  // Stock Car Pro Super Final, Interlagos (BRT = UTC-3): qualifying Sat Dec 12 08:15, sprint Sat 12:40, main race Sun Dec 13 12:15. Sources: atletapro.com.br and bnewssaopaulo.com.br (Dec 10, 2026), radiorock.com.br (official series schedule).
-  "stock-car-pro":[["Qualifying","2026-12-12T11:15:00Z"],["Sprint race","2026-12-12T15:40:00Z"],["Main race","2026-12-13T15:15:00Z"]],
-  // TC2000 Gran Premio Coronación, Alta Gracia (ART = UTC-3): qualifying Sat Dec 12 16:20, final Sun Dec 13 13:15 (30 min + 1 lap). Source: carburando.com timetable (Dec 12, 2026); automundo.com.ar's pole report says the final starts "desde las 13.05".
-  "tc2000":[["Qualifying","2026-12-12T19:20:00Z"],["Final race","2026-12-13T16:15:00Z"]],
 };
 // How long each session runs. Practice and qualifying lengths are the published session lengths; race lengths
 // vary, so their finish times are estimates and show with "~". To set an exact finish, add "eventId|Session"
@@ -2547,7 +2543,7 @@ const NEWYEAR = [
 // eSports: sim racing championships, big online events and the official games. Checked by the Thursday updater (section 14 in SECTIONS.md).
 // events: [id, name, sim, venue, startISO, endISO, about, link, pro]  (pro = a pro championship final or live event, used for the tab header)
 const ESPORTS = {
-  asof: "2026-11-26",
+  asof: "2026-12-17",
   events: [
     ["ir-mountain-showdown-2026", "Mountain Showdown", "iRacing", "Mount Panorama, Bathurst", "2026-11-13", "2026-11-15", "Super Formula Lights special event, open to every iRacing member", "https://www.iracing.com/specialevents/", false],
     ["ir-runoffs-2026", "iRacing SCCA Runoffs", "iRacing", "Road America", "2026-11-17", "2026-11-21", "A week of qualifying, then title races in six classes, from USF 2000 and GT4 to MX-5 and Formula Vee", "https://www.iracing.com/specialevents/", false],
@@ -2556,6 +2552,12 @@ const ESPORTS = {
     ["gtws-finals-2026", "Gran Turismo World Series Finals", "Gran Turismo 7", "Tokyo, Japan", "2026-12-05", "2026-12-06", "Season finale of Gran Turismo's official world championship, live with tickets on sale", "https://www.gran-turismo.com/us/gt7/championships/2026", true],
     ["ir-chili-bowl-2026", "Chili Bowl", "iRacing", "Chili Bowl, Tulsa", "2026-12-15", "2026-12-20", "Dirt midget heats building to a 55-lap A-Main", "https://www.iracing.com/specialevents/", false],
     ["ir-pcc-vir-2026", "THE Production Car Challenge", "iRacing", "VIRginia International Raceway", "2026-12-18", "2026-12-19", "4 hours in production cars (MX-5, BMW M2 CS, GR86, Clio), solo or as a team", "https://www.iracing.com/specialevents/", false],
+    // 2027 dates: iRacing's 2027 special events calendar, via traxion.gg and iracerhub.com (Dec 16, 2026)
+    ["ir-roar-2027", "Roar", "iRacing", "Daytona International Speedway", "2027-01-15", "2027-01-16", "Solo races in LMP3, GT4, TCR and MX-5", "https://www.iracing.com/specialevents/", false],
+    ["ir-daytona24-2027", "Daytona 24", "iRacing", "Daytona International Speedway", "2027-01-22", "2027-01-24", "Team endurance race in GTP, LMP2 and GT3", "https://www.iracing.com/specialevents/", false],
+    ["ir-daytona500-2027", "Daytona 500", "iRacing", "Daytona International Speedway", "2027-02-17", "2027-02-22", "Solo races in NASCAR Cup cars", "https://www.iracing.com/specialevents/", false],
+    ["ir-bathurst12-2027", "Bathurst 12", "iRacing", "Mount Panorama, Bathurst", "2027-02-26", "2027-02-28", "Team endurance race in GT3 and GT4", "https://www.iracing.com/specialevents/", false],
+    ["ir-sebring12-2027", "Sebring 12", "iRacing", "Sebring International Raceway", "2027-03-26", "2027-03-28", "Team endurance race in GTP, LMP2 and GT3", "https://www.iracing.com/specialevents/", false],
   ],
   // Where to watch each event: [label, link, free]. iRacing special events stream on iRacing's own Twitch (often with RACESPOT); GT World Series on Gran Turismo LIVE.
   watch: {
@@ -2579,9 +2581,10 @@ const ESPORTS = {
       champs: [["Champion", "Florian Lebigre", "Verstappen Sim Racing · 276 pts"]],
       note: "Lebigre won the Monza finale to beat Mitchell deJong by 9 points. Charlie Collins was third.", next: "2027 plans not announced yet.",
       watch: [["Porsche on Twitch", "https://www.twitch.tv/porsche"], ["iRacing on Twitch", "https://www.twitch.tv/iracing"]], site: "https://www.iracing.com/pesc/" },
-    { id: "gt-world-series", name: "Gran Turismo World Series", sim: "Gran Turismo 7", real: "", status: "In progress", season: "May 23 – Dec 6, 2026 · Milan, Tokyo, Singapore, then the finals",
+    { id: "gt-world-series", name: "Gran Turismo World Series", sim: "Gran Turismo 7", real: "", status: "Finished", season: "May 23 – Dec 6, 2026 · Milan, Tokyo, Singapore, then the finals",
       about: "Gran Turismo's official world championship, with the Nations Cup for drivers and the Manufacturers Cup for car brands.",
-      champs: [], note: "World Finals in Tokyo on December 5–6.", next: "",
+      champs: [["Nations Cup champion", "Jose Serrano", "Spain · 58 pts, his third title"], ["Manufacturers Cup champion", "BMW", "Samuel Moreno Baeza, Seiya Suzuki, Calen Roach · 55 pts"]],
+      note: "Serrano won the Nations Cup Grand Final in Tokyo. BMW took a surprise Manufacturers Cup title, 12 points ahead of Mazda.", next: "Back in 2027, opening at the Nürburgring.",
       watch: [["Gran Turismo LIVE", "https://www.gran-turismo.com/us/live/"], ["Find it on YouTube", "https://www.youtube.com/results?search_query=Gran+Turismo+World+Series+2026"]], site: "https://www.gran-turismo.com/us/gt7/championships/2026" },
   ],
   // Official games of real series: [game, maker or platform, what it covers, real-world series ids, link]
