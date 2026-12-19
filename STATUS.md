@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-18 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-19 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -82,7 +82,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 17, 2026 (1 days ago)
+- Directory last researched Dec 17, 2026 (2 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -139,7 +139,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.0 hours ago (600 headlines)
+- News last collected 0.4 hours ago (600 headlines)
 
 </details>
 
@@ -150,7 +150,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 18, 2026
+- Pages last rebuilt December 19, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -163,7 +163,7 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 
 <details><summary>Up to date (6)</summary>
 
-- eSports tab last checked 2026-12-17 (1 days ago)
+- eSports tab last checked 2026-12-17 (2 days ago)
 - 7 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
