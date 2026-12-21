@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-20 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-21 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -30,12 +30,9 @@ _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, 
 
 - Nothing to do.
 
-<details><summary>Up to date (10)</summary>
+<details><summary>Up to date (7)</summary>
 
-- Winner saved: Qatar Grand Prix (Formula 1, 2026-11-29)
 - Winner saved: Abu Dhabi Grand Prix (Formula 1, 2026-12-06)
-- Winner saved: Adelaide (GT World Challenge Australia, 2026-11-29)
-- Winner saved: Valencia Grand Prix (MotoGP, 2026-11-29)
 - Picks scored: United States Grand Prix (Formula 1, 2026-10-25)
 - Picks scored: Mexico City Grand Prix (Formula 1, 2026-11-01)
 - Picks scored: São Paulo Grand Prix (Formula 1, 2026-11-08)
@@ -82,7 +79,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 17, 2026 (3 days ago)
+- Directory last researched Dec 17, 2026 (4 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -139,7 +136,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.1 hours ago (600 headlines)
+- News last collected 0.3 hours ago (600 headlines)
 
 </details>
 
@@ -163,8 +160,8 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 
 <details><summary>Up to date (6)</summary>
 
-- eSports tab last checked 2026-12-17 (3 days ago)
-- 6 upcoming eSports events listed
+- eSports tab last checked 2026-12-17 (4 days ago)
+- 5 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
 - Porsche Esports Supercup: Finished
