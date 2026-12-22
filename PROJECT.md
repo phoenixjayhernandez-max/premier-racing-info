@@ -68,6 +68,11 @@ Runs Thu, Sat and Sun at 10:25 PM Central. It starts from `node tools/check-site
 ## Keeping it up to date, section by section
 The site is split into 13 sections (calendar, results, standings, series directory, watch, tickets, tracks, news, search pages, photos, accounts, design, legal). See `SECTIONS.md`. Run `node tools/check-site.mjs` to list what's out of date in each one (the daily rebuild saves it to `STATUS.md`), then fix one section at a time, lowest number first.
 
+## Daytona 500 and Clash guides, next-race links (Dec 21, 2026)
+- `tools/race-guides.mjs` now has the Daytona 500 and the Clash. New optional fields are listed at the top of that file (`on`/`onText` name the race's real channel instead of every NASCAR partner). Re-check entry lists, practice times and the No. 99 and Keselowski entries in late January and again on race week.
+- Every race page has "Next races to follow": the next race in the series plus upcoming guides. The home page has a "Race guides" list (`GUIDE_LINKS` in index.html, GA event `race_guide_click`). Add a line there with each new guide.
+- GA4 has an active "Bot Traffic" filter (traffic_type = bot) since Dec 21, 2026, so sessions drop from that date.
+
 ## Bot traffic, race-page reminders, trip links (Dec 14, 2026)
 - Bot traffic: GA showed lots of Direct, 0-second visits from screen size 1280x1200 (plus 1600x1600, 800x600, 1280x1600 etc.), mostly China/Singapore and data centers. The GA snippet (index.html and `ANALYTICS` in build-pages.mjs) tags these, plus `navigator.webdriver` and bot/headless user agents, with `traffic_type: "bot"`. A GA4 data filter (Admin › Data collection › Data filters, type Internal traffic, value `bot`) drops them. Filters only apply going forward.
 - "🔔 Remind me" was removed from the home hero and featured card (no taps). The hero button is now "Times, TV & tickets" (opens the race sheet, `home_race_tap` from `hero_btn`). Every upcoming race page has a "Don't miss the start" card near the top: add the series calendar feed, or lock-screen alerts (`/?alerts=<s>&from=race_top`). GA event `race_alert_click` (race, kind calendar|push).

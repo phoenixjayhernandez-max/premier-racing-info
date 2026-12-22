@@ -130,7 +130,7 @@ function page({ url, title, desc, h1, crumbs = [], body, color, jsonld, appLink 
 }
 const pages = [];
 const write = (url, content) => { const dir = path.join(root, url); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, "index.html"), content); pages.push(url); };
-const watchList = s => (WATCH[s] || []).map(w => `<a class="btn" href="${esc(w[1])}" rel="noopener">${esc(w[0])}${w[2] ? " (free)" : ""}</a>`).join("");
+const watchList = (s, only) => (WATCH[s] || []).filter(w => !only || only.includes(w[0])).map(w => `<a class="btn" href="${esc(w[1])}" rel="noopener">${esc(w[0])}${w[2] ? " (free)" : ""}</a>`).join("");
 const endOf = (e, x) => sessEnd(e.id, e.s, x, e.name);
 const rangeCT = (iso, [m, ap]) => { const a = fTime.format(new Date(iso)).replace(":00 ", " "), b = fTime.format(new Date(m)).replace(":00 ", " "), pa = a.split(" "); return `${pa[1] === b.split(" ")[1] && m - Date.parse(iso) < 432e5 ? pa[0] : pa[0] + " " + pa[1]}–${ap ? "~" : ""}${b}`; };
 const raceLink = e => `<a href="/races/${e.slug}/">${esc(e.name)}</a>`;
@@ -152,7 +152,7 @@ for (const e of EV) {
   const mainRace = sess.filter(x => !x[2]).slice(-1)[0];
   let body = `<p class="lede">${esc(full)} · ${esc(e.circuit)}, ${esc(e.location)} · ${range(e.start, e.end)}${e.tags.length ? " · " + e.tags.map(esc).join(", ") : ""}</p>`;
   const RG = !done && RACE_GUIDES[e.id]; // deep guide for big races (tools/race-guides.mjs)
-  if (RG) body += `<p class="jump"><a href="#times">Schedule</a><a href="#entries">Entry list</a><a href="#watch">TV times</a><a href="#going">Parking & bags</a></p>`.replace("& bags", "&amp; bags");
+  if (RG) body += `<p class="jump"><a href="#times">Schedule</a><a href="#entries">${RG.entryUnit === "drivers" ? "Drivers" : "Entry list"}</a><a href="#watch">TV times</a><a href="#going">Parking & bags</a></p>`.replace("& bags", "&amp; bags");
   const tk = ticketLinks(e), trip = !done && STAY[e.id] && tk.length;
   // Big travel races: tickets and hotels right under the intro while people are planning trips
   if (trip) { const isStay = t => /hotel|camping|parking/i.test(t[0]), tix = tk.filter(t => !isStay(t) && !(t[0] === "Circuit website" && TICKETS[e.id])), stay = tk.filter(isStay);
@@ -175,31 +175,37 @@ for (const e of EV) {
   }
   if (RG) {
     const row = r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`;
-    body += `<section class="card"><h2>Weekend highlights</h2><p>Track time (Eastern).</p><table>${RG.fan.map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td><b>${esc(r[2])}</b><br><small>${esc(r[1])}</small></td></tr>`).join("")}</table></section>`;
-    body += `<section class="card entries" id="entries"><h2>${e.year} entry list</h2><p>${esc(RG.entryIntro)}</p>${RG.entries.map(([c, about, rows], i) => `<details${i ? "" : " open"}><summary>${esc(c)} <small>${rows.length} cars</small></summary><p>${esc(about)}</p><table><tr><th>No.</th><th>Team and drivers</th></tr>${rows.map(r => `<tr><td class="no">${esc(r[0])}</td><td><b>${esc(r[1])}</b>${r[2] ? ` · ${esc(r[2])}` : ""}<br><small>${esc(r[3])}</small></td></tr>`).join("")}</table></details>`).join("")}<p><small>TBD means the team hasn't named that driver yet. Lineups can change until race week. Checked ${fUpd.format(new Date(RG.checked))}.</small></p></section>`;
-    body += `<section class="card" id="watch"><h2>How to watch in the US</h2><p>${esc(RG.watch.intro)}</p><table><tr><th>Part</th><th>When</th><th>Where</th></tr>${RG.watch.rows.map(r => row([r[0], r[1] + ", " + r[2], r[3]])).join("")}</table><p><small>${esc(RG.watch.note)}</small></p><div class="btns">${watchList(e.s)}</div></section>`;
+    body += `<section class="card"><h2>${esc(RG.fanTitle || "Weekend highlights")}</h2><p>Track time (Eastern).</p><table>${RG.fan.map(r => `<tr><td style="white-space:nowrap">${esc(r[0])}</td><td><b>${esc(r[2])}</b><br><small>${esc(r[1])}</small></td></tr>`).join("")}</table></section>`;
+    body += `<section class="card entries" id="entries"><h2>${esc(RG.entryTitle || `${e.year} entry list`)}</h2><p>${esc(RG.entryIntro)}</p>${RG.entries.map(([c, about, rows], i) => `<details${i ? "" : " open"}><summary>${esc(c)} <small>${rows.length} ${esc(RG.entryUnit || "cars")}</small></summary><p>${esc(about)}</p><table>${rows[0][0] ? "<tr><th>No.</th><th>Team and drivers</th></tr>" : "<tr><th>Driver</th></tr>"}${rows.map(r => `<tr>${r[0] ? `<td class="no">${esc(r[0])}</td>` : ""}<td><b>${esc(r[1])}</b>${r[2] ? ` · ${esc(r[2])}` : ""}<br><small>${esc(r[3])}</small></td></tr>`).join("")}</table></details>`).join("")}<p><small>${esc(RG.entryNote || "TBD means the team hasn't named that driver yet.")} Lineups can change until race week. Checked ${fUpd.format(new Date(RG.checked))}.</small></p></section>`;
+    for (const [h, a] of RG.extra || []) body += `<section class="card guide"><h2>${esc(h)}</h2><ul class="tips">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`;
+    body += `<section class="card" id="watch"><h2>How to watch in the US</h2><p>${esc(RG.watch.intro)}</p><table><tr><th>Part</th><th>When</th><th>Where</th></tr>${RG.watch.rows.map(r => row([r[0], r[1] + ", " + r[2], r[3]])).join("")}</table><p><small>${esc(RG.watch.note)}</small></p><div class="btns">${watchList(e.s, RG.on)}</div></section>`;
     body += `<section class="card guide" id="going"><h2>Going to the race</h2>${RG.going.map(([h, a]) => `<h3>${esc(h)}</h3><ul class="tips">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p><small>Rules and lots can change, so check before you go. Sources: ${RG.src.map(x => `<a href="${esc(x[1])}" rel="noopener">${esc(x[0])}</a>`).join(", ")}. Last checked ${fUpd.format(new Date(RG.checked))}.</small></p></section>`;
   } else body += `<section class="card"><h2>How to watch in the US</h2><div class="btns">${watchList(e.s)}</div></section>`;
   if (tk.length && !trip) body += `<section class="card"><h2>Tickets</h2><div class="btns">${tk.map((t, i) => `<a class="btn${i === 0 ? " p" : ""}" href="${esc(t[1])}" rel="${relOf(t)}">${esc(t[0])}</a>`).join("")}</div>${tk.some(t => t[2] === "aff") ? `<p><small>${esc(AFF_NOTE)}</small></p>` : ""}</section>`;
   body += `<section class="card"><h2>The track</h2><figure class="tmap" data-tmap="${esc(e.circuit)}" data-loc="${esc(e.location.split(",")[0])}"${tl.layout ? ` data-layout="${tl.layout}"` : ""}></figure><p><a href="/tracks/${trackSlug(e.circuit)}/">${esc(e.circuit)}</a>, ${esc(e.location)}${tr ? ` · ${tr[0] ? tr[0].toFixed(2) + " km lap" : ""}${tr[1] ? ", " + tr[1] + " corners" : ""} · ${esc(tr[2])}. ${esc(tr[3])}.` : ""}</p></section>`;
   const same = EV.filter(o => o.circuit === e.circuit && o.id !== e.id && o.start <= e.end && o.end >= e.start);
   if (same.length) body += `<section class="card"><h2>Also racing this weekend</h2><ul class="list">${same.map(o => `<li>${raceLink(o)} <small>${esc(SERIES_FULL[o.s])}</small></li>`).join("")}</ul></section>`;
+  // Where to go next: the next race in this series, then the upcoming races with a full guide
+  const nextIn = EV.filter(o => o.s === e.s && o.id !== e.id && o.end >= today && o.start >= (past ? today : e.start)).sort((a, b) => a.start.localeCompare(b.start))[0];
+  const nextUp = [nextIn, ...Object.keys(RACE_GUIDES).map(id => evById[id]).filter(o => o && o.end >= today).sort((a, b) => a.start.localeCompare(b.start))].filter((o, i, L) => o && o.id !== e.id && L.findIndex(v => v && v.id === o.id) === i).slice(0, 4).sort((a, b) => a.start.localeCompare(b.start));
+  if (nextUp.length) body += `<section class="card"><h2>Next races to follow</h2><ul class="list">${nextUp.map(o => `<li>${raceLink(o)} <small>${esc(SERIES_FULL[o.s])} · ${range(o.start, o.end)}${RACE_GUIDES[o.id] ? " · Full guide" : ""}</small></li>`).join("")}</ul></section>`;
   body += `<p><a class="btn p" href="/?race=${e.id}">Open in the app for live updates and picks ›</a> <a class="btn" href="/series/${APP_TO_WORLD[e.s]}/">${esc(full)} calendar &amp; standings</a></p>`;
   // Direct answer up top + FAQ (start time, how to watch, free option, tickets, where)
-  const place = GEO.places?.[e.circuit] || [], country = place[0] || "", watchN = (WATCH[e.s] || []).filter(w => !/timing|official site/i.test(w[0]));
+  const place = GEO.places?.[e.circuit] || [], country = place[0] || "", watchN = RG && RG.onText ? [[RG.onText]] : (WATCH[e.s] || []).filter(w => !/timing|official site/i.test(w[0]));
   const free = (WATCH[e.s] || []).filter(w => w[2] && !/search_query/.test(w[1])).map(w => w[0]);
   const where = `${e.circuit} in ${e.location}${country && !e.location.includes(country) && country !== "United States" ? ", " + country : ""}`;
+  const fn = full.startsWith(SERIES[e.s]) ? `${full} ${e.name}` : `${full} ${nm}`; // "NASCAR Cup Series Daytona 500", not "... NASCAR Daytona 500"
   let answer, qa = [];
   if (mainRace && !done) {
     const d = new Date(mainRace[1]), longRace = endOf(e, mainRace)[0] - d > 432e5; // 12h+: name the finish day too
-    answer = `The ${full} ${nm} ${e.year} starts <b>${fLong.format(d)} at <span data-time="${mainRace[1]}">${fTime.format(d)}</span></b> (${fUTC.format(d)} UTC) at ${esc(where)}, and ${endOf(e, mainRace)[1] ? "should finish around" : longRace ? "finishes" : "finishes at"} ${longRace ? `<span data-day="${new Date(endOf(e, mainRace)[0]).toISOString()}">${fDay.format(new Date(endOf(e, mainRace)[0]))}</span> at ` : ""}<span data-time="${new Date(endOf(e, mainRace)[0]).toISOString()}">${fTime.format(new Date(endOf(e, mainRace)[0]))}</span>.${watchN.length ? ` In the US it's live on ${esc(listAnd(watchN.map(w => w[0])))}.` : ""}`;
+    answer = `The ${fn} ${e.year} starts <b>${fLong.format(d)} at <span data-time="${mainRace[1]}">${fTime.format(d)}</span></b> (${fUTC.format(d)} UTC) at ${esc(where)}, and ${endOf(e, mainRace)[1] ? "should finish around" : longRace ? "finishes" : "finishes at"} ${longRace ? `<span data-day="${new Date(endOf(e, mainRace)[0]).toISOString()}">${fDay.format(new Date(endOf(e, mainRace)[0]))}</span> at ` : ""}<span data-time="${new Date(endOf(e, mainRace)[0]).toISOString()}">${fTime.format(new Date(endOf(e, mainRace)[0]))}</span>.${watchN.length ? ` In the US it's live on ${esc(listAnd(watchN.map(w => w[0])))}.` : ""}`;
     qa.push([`What time does the ${nm} ${e.year} start?`, `The main race starts ${fLong.format(d)} at ${fTime.format(d)} US Central time (${fUTC.format(d)} UTC) and ${endOf(e, mainRace)[1] ? "should finish around" : "finishes at"} ${fTime.format(new Date(endOf(e, mainRace)[0]))}. ${sess.length > 1 ? `The weekend runs ${range(e.start, e.end)}, with ${sess.length} sessions listed above in your own time zone.` : ""}`.trim()]);
   } else if (!done) {
-    answer = `The ${full} ${nm} ${e.year} runs ${range(e.start, e.end)} at ${esc(where)}. Session times are usually published about a week before; this page updates when they're out.`;
+    answer = `The ${fn} ${e.year} runs ${range(e.start, e.end)} at ${esc(where)}. Session times are usually published about a week before; this page updates when they're out.`;
     qa.push([`When is the ${nm} ${e.year}?`, `The ${nm} runs ${range(e.start, e.end)} at ${esc(where)}. Exact start times are usually published about a week before the race.`]);
   } else {
     const w = WINNERS[e.id];
-    answer = `The ${full} ${nm} ${e.year} took place ${range(e.start, e.end)} at ${esc(where)}.${w ? ` Winner: ${esc(w)}.` : ""}`;
+    answer = `The ${fn} ${e.year} took place ${range(e.start, e.end)} at ${esc(where)}.${w ? ` Winner: ${esc(w)}.` : ""}`;
     if (w) qa.push([`Who won the ${nm} ${e.year}?`, esc(w) + "."]);
   }
   body = `<p class="answer">${answer}</p>` + body;
