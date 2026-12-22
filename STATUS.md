@@ -136,7 +136,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.3 hours ago (600 headlines)
+- News last collected 0.1 hours ago (600 headlines)
 
 </details>
 
@@ -147,7 +147,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 21, 2026
+- Pages last rebuilt December 22, 2026
 - 568 pages in the sitemap
 
 </details>
