@@ -3730,7 +3730,7 @@ function newYearHTML(){
     <p class="fine">Tap a race for start times, where to watch and tickets. Driver and rider lineups for ${yr} are on each series page.</p>
   </section>`;
 }
-// ---------- Christmas: snow on the home hero Dec 1–25, plus a dismissible greeting on Dec 25 (preview both with ?xmas=1). ----------
+// ---------- Christmas: snow on the home hero Dec 1–25, plus a dismissible greeting on Dec 24 and 25 (preview both with ?xmas=1). ----------
 function xmasOn(){ if (/[?&]xmas=1\b/.test(location.search)) return true; const t = today(); return t.getMonth() === 11 && t.getDate() <= 25; }
 function xmasSnowHTML(){
   if (!xmasOn()) return "";
@@ -3738,15 +3738,16 @@ function xmasSnowHTML(){
     f += `<i style="left:${(a(1) * 100).toFixed(1)}%;--s:${(3 + a(2) * 3).toFixed(1)}px;--o:${(.65 + a(3) * .3).toFixed(2)};--d:${(12 + a(4) * 9).toFixed(1)}s;--w:-${(a(5) * 18).toFixed(1)}s;--x:${(a(6) * 60 - 30).toFixed(0)}px"></i>`; }
   return `<div class="xm-snow" aria-hidden="true">${f}</div>`;
 }
+function xmasKey(){ const t = today(); return `pri-xmas-${t.getFullYear()}-${t.getDate()}`; }
 function xmasNoteHTML(){
-  // The greeting shows on Christmas Day only; the snow runs all of Dec 1–25.
-  const t = today(); if (!(/[?&]xmas=1\b/.test(location.search) || (t.getMonth() === 11 && t.getDate() === 25))) return "";
-  try { if (localStorage.getItem("pri-xmas-" + new Date().getFullYear())) return ""; } catch (e) {}
-  return `<p class="xm-note" id="xmNote"><span>🎄 Merry Christmas from Premier Racing Info</span><button type="button" aria-label="Hide holiday message" data-xmclose>×</button></p>`;
+  // "Merry Christmas Eve" on Dec 24, "Merry Christmas" on Dec 25; the snow runs all of Dec 1–25. Hiding one day's greeting doesn't hide the other.
+  const t = today(); if (!(/[?&]xmas=1\b/.test(location.search) || (t.getMonth() === 11 && (t.getDate() === 24 || t.getDate() === 25)))) return "";
+  try { if (localStorage.getItem(xmasKey())) return ""; } catch (e) {}
+  return `<p class="xm-note" id="xmNote"><span>🎄 Merry Christmas${t.getMonth() === 11 && t.getDate() === 24 ? " Eve" : ""} from Premier Racing Info</span><button type="button" aria-label="Hide holiday message" data-xmclose>×</button></p>`;
 }
 document.addEventListener("click", ev => {
   const b = ev.target.closest && ev.target.closest("[data-xmclose]"); if (!b) return;
-  try { localStorage.setItem("pri-xmas-" + new Date().getFullYear(), "1"); } catch (e) {}
+  try { localStorage.setItem(xmasKey(), "1"); } catch (e) {}
   const n = document.getElementById("xmNote"); if (n) n.remove();
 });
 function renderWeekend(){
