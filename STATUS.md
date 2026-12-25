@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-24 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-25 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -13,7 +13,7 @@ Checked 2026-12-24 by `node tools/check-site.mjs`. Sections are in the order we 
 | 7 | Tracks & races near you | ✅ 0 |
 | 8 | News | ✅ 0 |
 | 9 | Search pages | ✅ 0 |
-| 14 | eSports | ⚠️ 2 |
+| 14 | eSports | ⚠️ 3 |
 | 15 | Series data files | ⚠️ 11 |
 | 10 | Photos | by hand |
 | 11 | Accounts, alerts & picks game | by hand |
@@ -79,7 +79,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 24, 2026 (0 days ago)
+- Directory last researched Dec 24, 2026 (1 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -136,7 +136,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.5 hours ago (600 headlines)
+- News last collected 0.3 hours ago (600 headlines)
 
 </details>
 
@@ -155,12 +155,12 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
+- [ ] eSports tab last checked 2026-12-17 (8 days ago)
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
 
-<details><summary>Up to date (6)</summary>
+<details><summary>Up to date (5)</summary>
 
-- eSports tab last checked 2026-12-17 (7 days ago)
 - 5 upcoming eSports events listed
 - F1 Sim Racing World Championship: Finished
 - eNASCAR Coca-Cola iRacing Series: Finished
