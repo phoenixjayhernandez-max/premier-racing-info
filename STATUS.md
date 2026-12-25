@@ -79,7 +79,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 17, 2026 (7 days ago)
+- Directory last researched Dec 24, 2026 (0 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -136,7 +136,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.3 hours ago (600 headlines)
+- News last collected 0.5 hours ago (600 headlines)
 
 </details>
 
@@ -147,7 +147,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 24, 2026
+- Pages last rebuilt December 25, 2026
 - 568 pages in the sitemap
 
 </details>
