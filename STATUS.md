@@ -1,6 +1,6 @@
 # Site status
 
-Checked 2026-12-26 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2026-12-27 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
@@ -79,7 +79,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 24, 2026 (2 days ago)
+- Directory last researched Dec 24, 2026 (3 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -147,7 +147,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 
 <details><summary>Up to date (2)</summary>
 
-- Pages last rebuilt December 26, 2026
+- Pages last rebuilt December 27, 2026
 - 568 pages in the sitemap
 
 </details>
@@ -155,7 +155,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-12-17 (9 days ago)
+- [ ] eSports tab last checked 2026-12-17 (10 days ago)
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
 
