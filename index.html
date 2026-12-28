@@ -350,6 +350,7 @@ html,body{overflow-x:clip}
 .sched.compact{font-size:.85rem;max-width:420px}
 .s-watch{display:block;font-size:.8rem;font-weight:600;margin-top:2px;color:inherit;text-underline-offset:3px}.sched tr.nx .s-watch{color:inherit}
 .sched.compact td{padding:var(--space-2xs) var(--space-2xs)}
+.chg{display:block;font-size:.8rem;margin-top:2px;color:inherit}.chg b{font-weight:700}
 
 /* ---------- Series directory ---------- */
 .dir-top{display:flex;gap:var(--space-xs);align-items:center;margin:var(--space-2xs) 0 var(--space-xs)}
@@ -1562,7 +1563,7 @@ main{max-width:1200px}
 
 <main>
   <section class="view" id="v-weekend" role="tabpanel" aria-labelledby="t-weekend">
-    <div id="weekendTop"><!--seo--><div class="seo-static"><h2>Race start times in your time zone</h2><p>Premier Racing Info is a free guide to 109 racing series: every session start time for 13 top series in your own time zone, race dates for 96 more, where to watch in the US, tickets and standings.</p><h2>Coming up</h2><ul><li><a href="/races/mustang-challenge-daytona-2027/">Ford Mustang Challenge: Daytona</a> · Daytona International Speedway · Jan 22–24, 2027</li><li><a href="/races/carrera-cup-na-daytona-2027/">Porsche Carrera Cup North America: Daytona</a> · Daytona International Speedway · Jan 27–29, 2027</li><li><a href="/races/imsa-rolex-24-at-daytona-2027/">IMSA WeatherTech: Rolex 24 at Daytona</a> · Daytona International Speedway · Jan 28–31, 2027 · race Sat, Jan 30, 12:40 PM–12:40 PM CST</li><li><a href="/races/nascar-clash-2027/">NASCAR Cup Series: Clash</a> · Daytona International Speedway · Feb 13, 2027 · race Sat, Feb 13, 7–~8:30 PM CST</li><li><a href="/races/nascar-daytona-500-2027/">NASCAR Cup Series: Daytona 500</a> · Daytona International Speedway · Feb 17–21, 2027 · race Sun, Feb 21, 1:30–~5 PM CST</li><li><a href="/races/nascar-autotrader-400-2027/">NASCAR Cup Series: Autotrader 400</a> · EchoPark Speedway · Feb 26–28, 2027</li><li><a href="/races/nascar-duramax-grand-prix-2027/">NASCAR Cup Series: DuraMAX Grand Prix</a> · Circuit of the Americas · Mar 5–7, 2027</li><li><a href="/races/indycar-grand-prix-of-st-petersburg-2027/">IndyCar: Grand Prix of St. Petersburg</a> · Streets of St. Petersburg · Mar 5–7, 2027</li></ul><p><a href="/calendar/">Full racing calendar</a> · <a href="/watch/">How to watch in the US</a> · <a href="/tickets/">Tickets</a> · <a href="/races-in/">Races near you</a> · <a href="/series/">All series</a> · <a href="/esports/">eSports</a> · <a href="/about/">About</a></p><p>Updated December 27, 2026.</p></div><!--/seo--></div>
+    <div id="weekendTop"><!--seo--><div class="seo-static"><h2>Race start times in your time zone</h2><p>Premier Racing Info is a free guide to 109 racing series: every session start time for 13 top series in your own time zone, race dates for 96 more, where to watch in the US, tickets and standings.</p><h2>Coming up</h2><ul><li><a href="/races/mustang-challenge-daytona-2027/">Ford Mustang Challenge: Daytona</a> · Daytona International Speedway · Jan 22–24, 2027</li><li><a href="/races/carrera-cup-na-daytona-2027/">Porsche Carrera Cup North America: Daytona</a> · Daytona International Speedway · Jan 27–29, 2027</li><li><a href="/races/imsa-rolex-24-at-daytona-2027/">IMSA WeatherTech: Rolex 24 at Daytona</a> · Daytona International Speedway · Jan 28–31, 2027 · race Sat, Jan 30, 12:40 PM–12:40 PM CST</li><li><a href="/races/nascar-clash-2027/">NASCAR Cup Series: Clash</a> · Daytona International Speedway · Feb 13, 2027 · race Sat, Feb 13, 7–~8:30 PM CST</li><li><a href="/races/nascar-daytona-500-2027/">NASCAR Cup Series: Daytona 500</a> · Daytona International Speedway · Feb 17–21, 2027 · race Sun, Feb 21, 1:30–~5 PM CST</li><li><a href="/races/nascar-autotrader-400-2027/">NASCAR Cup Series: Autotrader 400</a> · EchoPark Speedway · Feb 26–28, 2027</li><li><a href="/races/nascar-duramax-grand-prix-2027/">NASCAR Cup Series: DuraMAX Grand Prix</a> · Circuit of the Americas · Mar 5–7, 2027</li><li><a href="/races/indycar-grand-prix-of-st-petersburg-2027/">IndyCar: Grand Prix of St. Petersburg</a> · Streets of St. Petersburg · Mar 5–7, 2027</li></ul><p><a href="/calendar/">Full racing calendar</a> · <a href="/watch/">How to watch in the US</a> · <a href="/tickets/">Tickets</a> · <a href="/races-in/">Races near you</a> · <a href="/series/">All series</a> · <a href="/esports/">eSports</a> · <a href="/about/">About</a></p><p>Updated December 28, 2026.</p></div><!--/seo--></div>
     <div id="installBox"></div>
     <section class="sec" id="newsSec" aria-label="News"></section>
     <div class="sec" id="mySec"></div>
@@ -2778,6 +2779,27 @@ function sessWatch(id, name){
   if (TV_LISTINGS[e.series]) return [TV_LISTINGS[e.series][0], TV_LISTINGS[e.series][1], false];
   const w = (WATCH[e.series] || []).find(v => !/timing/i.test(v[0])); return w ? [w[0], w[1], false] : null;
 }
+// ---------- Schedule changes: session times that moved (schedule-changes.json, written by tools/send-push.mjs) ----------
+let CHANGES = [];
+const changeOf = (id, title, iso, world) => CHANGES.find(c => c.kind === "time" && c.id === id && c.title === title && !!c.world === !!world && c.to === iso);
+function changeTag(c){
+  if (!c) return "";
+  const a = new Date(c.from), d = fmtDay.format(a);
+  return `<span class="chg"><b>Updated</b> was ${d === fmtDay.format(new Date(c.to)) ? "" : esc(d) + ", "}${esc(txTime(c.from).replace(/ (?!AM|PM)\S+$/, ""))}</span>`;
+}
+function datesTag(id){
+  const c = CHANGES.find(x => x.kind === "dates" && x.id === id); if (!c) return "";
+  const [a, b] = c.from.split("/").map(d => fmtShort(new Date(d + "T12:00:00")));
+  return `<span class="chg"><b>Updated</b> was ${esc(a === b ? a : a + " to " + b)}</span>`;
+}
+function loadChanges(){
+  fetch("schedule-changes.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !Array.isArray(d.items) || JSON.stringify(d.items) === JSON.stringify(CHANGES)) return;
+    CHANGES = d.items; renderAll();
+    const q = new URLSearchParams(location.search).get("race"), t = document.querySelector("#sheet .sched");
+    if (q && t && events.some(e => e.id === q)) { const n = document.createElement("div"); n.innerHTML = schedHTML(q, false); t.replaceWith(n.firstElementChild); }
+  }).catch(() => {});
+}
 function schedHTML(id, compact, lit = true){
   const L = SESSIONS[id]; if (!L) return "";
   const nx = lit ? nextSession(id) : null, now = Date.now(), ev = events.find(v => v.id === id) || { id, series: id.split("-")[0], name: "" };
@@ -2786,7 +2808,7 @@ function schedHTML(id, compact, lit = true){
   return `<table class="sched${compact ? " compact" : ""}">${rows.map(x => {
     const t = Date.parse(x[1]), [em, ap] = evEnd(ev, x), done = em + (ap ? 1800000 : 0) < now, on = t <= now && !done; if (ap) est = true;
     const sw = !compact && !done ? sessWatch(id, x[0]) : null;
-    return `<tr class="${x === nx ? "nx" : ""} ${done ? "done" : ""} ${x[2] ? "sup" : ""}"><td>${esc(x[0])}${on ? ` <span class="status live">Now</span>` : ""}${sw ? `<a class="s-watch" href="${esc(sw[1])}" target="_blank" rel="noopener" aria-label="Watch ${esc(x[0])}: ${esc(sw[0])}">${sw[2] ? (on ? "Watch live" : "Watch") + " on " + esc(sw[0]) : /schedule/i.test(sw[0]) ? esc(sw[0]) : "On " + esc(sw[0])} ↗</a>` : ""}</td><td>${fmtDay.format(new Date(t))}</td><td>${rangeTxt(x[1], em, ap)}</td></tr>`;
+    return `<tr class="${x === nx ? "nx" : ""} ${done ? "done" : ""} ${x[2] ? "sup" : ""}"><td>${esc(x[0])}${on ? ` <span class="status live">Now</span>` : ""}${sw ? `<a class="s-watch" href="${esc(sw[1])}" target="_blank" rel="noopener" aria-label="Watch ${esc(x[0])}: ${esc(sw[0])}">${sw[2] ? (on ? "Watch live" : "Watch") + " on " + esc(sw[0]) : /schedule/i.test(sw[0]) ? esc(sw[0]) : "On " + esc(sw[0])} ↗</a>` : ""}${done ? "" : changeTag(changeOf(id, x[0], x[1]))}</td><td>${fmtDay.format(new Date(t))}</td><td>${rangeTxt(x[1], em, ap)}</td></tr>`;
   }).join("")}</table>${est && !compact ? approxNote : ""}`;
 }
 // Race highlights: the official video plays here (privacy-enhanced, loads only when tapped), or a YouTube search for this race
@@ -4028,7 +4050,7 @@ function worldRow([x]){
   return `<div class="wk-row ${DISC_CLS[x.discipline] || "d-mo"}" data-world="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.short || x.name)} details">
     <span class="pic thumb" data-pic="${esc(x.id)}" data-key="${esc(x.id)}-wk" aria-hidden="true"><span class="dplate">${esc(dirCode(x))}</span></span>
     <div class="wk-main"><div class="nm">${esc(x.short || x.name)}${freeWatch(x).length ? ` <span class="free-tag">Free stream</span>` : ""}</div><div class="loc">${esc(where)}</div></div>
-    <div class="wk-next">${n ? `<span>${esc(n[0])}</span><b>${whenLbl(n[1], sessEnd(x.id, x.id, n))}</b>` : `<span class="state">${esc((x.next.split(" · ")[1] || "").replace(/\s*\(.*$/, ""))}</span>`}</div>
+    <div class="wk-next">${n ? `<span>${esc(n[0])}</span><b>${whenLbl(n[1], sessEnd(x.id, x.id, n))}</b>${changeTag(changeOf(x.id, n[0], n[1], true))}` : `<span class="state">${esc((x.next.split(" · ")[1] || "").replace(/\s*\(.*$/, ""))}</span>`}</div>
     <div class="wk-watch">${n && n[3] ? `<a class="btn watch" href="${esc(n[3])}" target="_blank" rel="noopener">${esc(n[2])}</a>` : x.site ? `<a class="btn" href="${esc(x.site)}" target="_blank" rel="noopener">Times ↗</a>` : ""}</div>
   </div>`;
 }
@@ -4420,7 +4442,7 @@ function openRace(id){
   const pr = k => !!state[k][e.id];
   let h = `${picHTML(c, e.id + "-sheet", "sh-pic")}<div class="sh-head ${c}">${plate(c, 38)}
       <div><span class="status ${cls}">${esc(stt)}</span> <span class="fine" style="margin:0">${esc(SERIES_FULL[c])}</span>
-      <h2 id="sheetTitle">${esc(e.name)}</h2><div class="m">${esc(e.circuit)}, ${esc(e.location)}<br>${range(e)}</div></div>
+      <h2 id="sheetTitle">${esc(e.name)}</h2><div class="m">${esc(e.circuit)}, ${esc(e.location)}<br>${range(e)}${datesTag(e.id)}</div></div>
       <button class="close" id="sheetClose" aria-label="Close">×</button></div>
     <div class="${c}">`;
   if (!e.cancelled) h += `<div class="mine">
@@ -4769,7 +4791,7 @@ document.addEventListener("click", ev => {
 // ---------- Lock-screen notifications (Web Push) ----------
 const VAPID_PUBLIC = "BD4h-3AEuLOTSx84cDe5cVF_OJMN6QvzN7HlXgn3txL2ayo1ookp6P3mMzHI7qMjtGqMl1y0tSgdzSKThfZu1oY";
 const PKEY = KEY + "-push";
-let pushPrefs = { types: { week: true, soon: true, live: true, result: true, news: false }, series: [], level: {} };
+let pushPrefs = { types: { week: true, change: true, soon: true, live: true, result: true, news: false }, series: [], level: {} };
 try { pushPrefs = Object.assign(pushPrefs, JSON.parse(localStorage.getItem(PKEY) || "{}")); } catch(e){}
 if (!pushPrefs.level) pushPrefs.level = {};
 if (!Array.isArray(pushPrefs.leads) || !pushPrefs.leads.length) pushPrefs.leads = [45];
@@ -4875,7 +4897,7 @@ function renderPush(){
   } else {
     const t = pushPrefs.types;
     const tog = (k, label, on) => `<label class="toggle" style="display:flex;margin:6px 0"><input type="checkbox" data-ptype="${k}" ${(on ? t[k] !== false : t[k]) ? "checked" : ""}> ${label}</label>`;
-    h += tog("week", "Weekend preview (Thursday) and results (Sunday night)", true) + tog("soon", "Starting soon <small class=\"fine\" style=\"margin:0 0 0 4px\">pick one or more</small>") + (t.soon !== false ? `<div class="pa-seg pa-lead" role="group" aria-label="When to send starting-soon alerts">${ALERT_LEADS.map(([v, l]) => `<button data-plead="${v}" aria-pressed="${pushPrefs.leads.includes(v)}">${l}</button>`).join("")}</div>` : "") + tog("live", "Race is live") + tog("result", "Results, pole and winners") + tog("news", "News about your favorite drivers and teams")
+    h += tog("week", "Weekend preview (Thursday) and results (Sunday night)", true) + tog("change", "Start time changed or race cancelled", true) + tog("soon", "Starting soon <small class=\"fine\" style=\"margin:0 0 0 4px\">pick one or more</small>") + (t.soon !== false ? `<div class="pa-seg pa-lead" role="group" aria-label="When to send starting-soon alerts">${ALERT_LEADS.map(([v, l]) => `<button data-plead="${v}" aria-pressed="${pushPrefs.leads.includes(v)}">${l}</button>`).join("")}</div>` : "") + tog("live", "Race is live") + tog("result", "Results, pole and winners") + tog("news", "News about your favorite drivers and teams")
       + `<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><label class="toggle" style="display:flex;margin:0"><input type="checkbox" id="pushSound" ${pushPrefs.sound !== false ? "checked" : ""}> Alert sound when the app is open</label><button class="btn" id="pushSoundTry" aria-label="Play the alert sound">▶ Play</button></div>`;
   }
   h += (pushSub ? "" : `<p class="fine" style="margin:12px 0 0"><b>Pick your series now.</b> They're saved on this phone and apply as soon as alerts are on.</p>`) + ps;
@@ -6033,9 +6055,10 @@ renderAll();
 initAccounts();
 loadNews();
 loadVideos();
+loadChanges();
 pushInit();
-setInterval(() => { loadNews(); loadVideos(); }, 15 * 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadNews(); loadVideos(); } });
+setInterval(() => { loadNews(); loadVideos(); loadChanges(); }, 15 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadNews(); loadVideos(); loadChanges(); } });
 (() => {
   const h = (location.hash || "").slice(1);
   const TABS = ["weekend","calendar","standings","series","tickets","videos","esports"];
