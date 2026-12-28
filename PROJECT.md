@@ -68,6 +68,12 @@ Runs Thu, Sat and Sun at 10:25 PM Central. It starts from `node tools/check-site
 ## Keeping it up to date, section by section
 The site is split into 13 sections (calendar, results, standings, series directory, watch, tickets, tracks, news, search pages, photos, accounts, design, legal). See `SECTIONS.md`. Run `node tools/check-site.mjs` to list what's out of date in each one (the daily rebuild saves it to `STATUS.md`), then fix one section at a time, lowest number first.
 
+## Time changed alerts (Dec 28, 2026)
+- Every push run compares RAW dates/status, SESSIONS and WORLD_TIMES with the last run (`state.sched` in push-state.json; rules in `tools/schedule-changes.mjs`, test with `node tools/test-schedule-changes.mjs`). Moved sessions, new race dates and cancellations go to followers of that series, 8 AM to 10 PM Central unless the session is within 12 hours. Moves under 5 minutes and renamed sessions are ignored, and races over 60 days out get a tag but no alert.
+- To announce a change, just edit the time and keep the session name the same.
+- `schedule-changes.json` (written by the push robot) feeds the "Updated, was 1:40 PM" tags in the app and on race pages. On by default; people can switch it off under Alerts ("Start time changed or race cancelled", `types.change`).
+- Also fixed: old winners were sent again every 30 days (results now only go out within 10 days of the race), and races named after themselves (Rolex 24, Daytona 500, The Clash) now count as races for "Races" followers.
+
 ## Daytona 500 and Clash guides, next-race links (Dec 21, 2026)
 - `tools/race-guides.mjs` now has the Daytona 500 and the Clash. New optional fields are listed at the top of that file (`on`/`onText` name the race's real channel instead of every NASCAR partner). Re-check entry lists, practice times and the No. 99 and Keselowski entries in late January and again on race week.
 - Every race page has "Next races to follow": the next race in the series plus upcoming guides. The home page has a "Race guides" list (`GUIDE_LINKS` in index.html, GA event `race_guide_click`). Add a line there with each new guide.

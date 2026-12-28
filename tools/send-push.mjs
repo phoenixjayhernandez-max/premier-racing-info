@@ -5,6 +5,8 @@
 //                   race (races only), quali (qualifying, sprints and races) or all (every session, the default).
 //                   Series from the Series tab get alerts from WORLD_TIMES when their start times are posted.
 //   Live now      : a race (not practice/qualifying) has just started
+//   Time changed  : a session, race weekend or cancellation changed on the site since the last run (tools/schedule-changes.mjs).
+//                   Sent 8 AM–10 PM Central unless the session is within 12 hours. The site reads schedule-changes.json for its "Updated" tags.
 //   Results       : a new winner, pole or session result was added to the app
 //   This weekend  : Thursday from 5 PM Central, one summary of the weekend's races in the person's series and time zone
 //   Results recap : Sunday from 10:45 PM Central (after the results update) until Monday noon, the weekend's winners in the person's series
@@ -15,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import webpush from "web-push";
+import { snapshot, findChanges, mergeChanges, dueChanges, changeAlerts } from "./schedule-changes.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -39,7 +42,9 @@ if (!SECRET) { console.log("PUSH_SECRET isn't set yet. Add it in GitHub → Sett
 const statePath = path.join(root, "push-state.json");
 const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : { sent: {} };
 const now = process.env.PUSH_NOW ? Date.parse(process.env.PUSH_NOW) : Date.now(); // PUSH_NOW only for testing
-const EV = Object.fromEntries(RAW.map(([id, s, name, circuit, loc, start, end, tags, status]) => [id, { id, s, name, circuit, status }]));
+const EV = Object.fromEntries(RAW.map(([id, s, name, circuit, loc, start, end, tags, status]) => [id, { id, s, name, circuit, end, status }]));
+// Results only go out while they're news. Sent keys are forgotten after 30 days, so without this old winners were sent again every month.
+const recentRace = e => now - Date.parse(e.end + "T23:59:59Z") < 10 * 86400000;
 
 // ---- Work out what to announce ----
 const alerts = []; // {key, type, series, title, body, url}
@@ -48,14 +53,17 @@ const kindOf = t => isRace(t) ? "race" : /qualif|shootout|pole|sprint/i.test(t) 
 // Alert lead times in minutes. Each one is its own alert (sent once), so a person who picks
 // both "day before" and "15 min" gets two. A late run still sends it, with the real time left.
 const LEADS = [15, 45, 120, 1440];
+// Races named after themselves ("Rolex 24 at Daytona", "Daytona 500", "The Clash") are the weekend's last main session.
+const NAMED_RACES = new Set(Object.entries(SESSIONS).map(([id, list]) => { const x = list.filter(v => !v[2]).pop(); return x && !/practice|qualif|shootout|hyperpole|warm|test/i.test(x[0]) ? `${id}|${x[0]}` : ""; }));
+const raceIn = (id, title) => isRace(title) || NAMED_RACES.has(`${id}|${title}`);
 const levelAllows = (level, kind) => level === "all" || kind === "race" || (level === "quali" && kind === "quali");
 for (const [id, list] of Object.entries(SESSIONS)) {
   const e = EV[id]; if (!e || e.status === "cancelled") continue;
   for (const [title, iso, support] of list) {
     if (support) continue;
     const t = Date.parse(iso), mins = Math.round((t - now) / 60000);
-    for (const L of LEADS) if (mins > 0 && mins <= L) alerts.push({ key: `soon${L === 45 ? "" : L}:${id}:${title}`, type: "soon", lead: L, iso, kind: kindOf(title), series: e.s, name: SHORT[e.s] || e.s, what: title, title: `${SHORT[e.s] || e.s}: ${title} in ${mins} min`, body: `${e.name} · ${e.circuit}. Tap for times and where to watch.`, url: SITE + "#weekend" });
-    if (isRace(title) && mins <= 0 && mins >= -25) alerts.push({ key: `live:${id}:${title}`, type: "live", kind: "race", series: e.s, title: `🟢 ${SHORT[e.s] || e.s} is live`, body: `${e.name}: ${title} has started. Tap to watch.`, url: SITE + "#weekend" });
+    for (const L of LEADS) if (mins > 0 && mins <= L) alerts.push({ key: `soon${L === 45 ? "" : L}:${id}:${title}`, type: "soon", lead: L, iso, kind: raceIn(id, title) ? "race" : kindOf(title), series: e.s, name: SHORT[e.s] || e.s, what: title, title: `${SHORT[e.s] || e.s}: ${title} in ${mins} min`, body: `${e.name} · ${e.circuit}. Tap for times and where to watch.`, url: SITE + "#weekend" });
+    if (raceIn(id, title) && mins <= 0 && mins >= -25) alerts.push({ key: `live:${id}:${title}`, type: "live", kind: "race", series: e.s, title: `🟢 ${SHORT[e.s] || e.s} is live`, body: `${e.name}: ${title} has started. Tap to watch.`, url: SITE + "#weekend" });
   }
 }
 // Other series (Series tab): start times posted in WORLD_TIMES. Only sent to people who picked that series.
@@ -68,11 +76,11 @@ for (const [wid, list] of Object.entries(WORLD_TIMES)) {
   }
 }
 for (const [id, w] of Object.entries(WINNERS)) {
-  const e = EV[id]; if (!e) continue;
+  const e = EV[id]; if (!e || !recentRace(e)) continue;
   alerts.push({ key: `win:${id}`, type: "result", series: e.s, title: `🏁 ${SHORT[e.s] || e.s}: ${e.name}`, body: `Won by ${w}. Tap for the full results.`, url: SITE + "#standings" });
 }
 for (const [id, w] of Object.entries(WINNERS_LIVE)) {
-  const e = EV[id]; if (!e || !w) continue;
+  const e = EV[id]; if (!e || !w || !recentRace(e)) continue;
   alerts.push({ key: `wl:${id}:${w}`, type: "result", series: e.s, title: `${SHORT[e.s] || e.s}: ${e.name}`, body: `${w}. Tap for the latest order.`, url: SITE + "#weekend" });
 }
 // ---- Thursday "this weekend" summary (sent once per weekend, Thu 5 PM Central until Fri noon) ----
@@ -152,6 +160,19 @@ if (!state.seeded) {
   for (const x of news) state.sent["news:" + x.link] = new Date().toISOString();
   state.seeded = true;
 }
+// ---- Schedule changes since the last run (the first run only takes the snapshot) ----
+const sched = snapshot(RAW, SESSIONS, WORLD_TIMES, now);
+const found = state.sched ? findChanges(state.sched, sched, RAW, now) : [];
+state.sched = sched;
+state.changes = mergeChanges(state.changes, found, now);
+for (const c of found) if (c.kind === "time" && !c.world) { // a moved session gets its reminders again at the new time
+  const mins = (Date.parse(c.to) - now) / 60000;
+  for (const L of LEADS) if (mins > L) delete state.sent[`soon${L === 45 ? "" : L}:${c.id}:${c.title}`];
+  delete state.sent[`live:${c.id}:${c.title}`];
+}
+const changesDue = dueChanges(state.changes, now);
+const changeName = c => c.world ? { series: WORLD_SHORT[c.id] || c.id, event: "" } : { series: SHORT[c.series] || c.series, event: (EV[c.id] || {}).name || "" };
+if (found.length) console.log(`${found.length} schedule changes: ${found.map(c => `${c.id} ${c.title || c.kind}`).join(", ")}`);
 const fresh = alerts.filter(a => !state.sent[a.key]);
 const weekDue = weekRaces.length > 0 && !state.sent[weekKey];
 const recapDue = recapRaces.some(r => r.win) && !state.sent[recapKey];
@@ -178,7 +199,7 @@ try {
   state.lockSync = { at: new Date().toISOString(), result: n, races: Object.keys(locks).length };
   if (n === -1) console.log("Lock sync: secret not accepted");
 } catch (e) { state.lockSync = { at: new Date().toISOString(), error: String(e.message).slice(0, 160) }; console.log("Lock sync skipped:", String(e.message).slice(0, 120)); }
-if (!fresh.length && !freshNews.length && !weekDue && !TEST) { save(); console.log("Nothing new to send"); process.exit(0); }
+if (!fresh.length && !freshNews.length && !weekDue && !changesDue.length && !TEST) { save(); console.log("Nothing new to send"); process.exit(0); }
 const cfg = await rpc("get_push_config", { p_secret: SECRET });
 if (!cfg || !cfg.vapid_private) { console.log("Supabase didn't return the push settings. Check that setup/push.sql was run and PUSH_SECRET matches."); process.exit(1); }
 webpush.setVapidDetails("mailto:premier-racing-info@users.noreply.github.com", cfg.vapid_public, cfg.vapid_private);
@@ -187,9 +208,9 @@ console.log(`${subs.length} phones, ${fresh.length} new alerts, ${freshNews.leng
 
 const gone = [];
 let sentCount = 0, failCount = 0;
-async function send(sub, payload){
+async function send(sub, { ttl = 3600, ...payload }){
   try {
-    await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(payload), { TTL: 3600, urgency: "high" });
+    await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(payload), { TTL: ttl, urgency: "high" });
     sentCount++;
   } catch (e) {
     if (e.statusCode === 404 || e.statusCode === 410) gone.push(sub.endpoint);
@@ -198,7 +219,7 @@ async function send(sub, payload){
 }
 for (const sub of subs) {
   const p = sub.prefs || {};
-  const types = Object.assign({ week: true, soon: true, live: true, result: true, news: false }, p.types || {});
+  const types = Object.assign({ week: true, change: true, soon: true, live: true, result: true, news: false }, p.types || {});
   const series = Array.isArray(p.series) && p.series.length ? new Set(p.series) : null;
   const favNames = (p.favs || []).filter(n => n && n.length > 3);
   const out = [];
@@ -214,6 +235,10 @@ for (const sub of subs) {
     const title = a.lead >= 120 ? `${a.name}: ${a.what} ${clock(a.iso, p.tz)}` : a.title;
     out.push({ title, body: a.body, url: a.url, tag: a.key });
   }
+  if (types.change !== false && changesDue.length) {
+    const mine = changesDue.filter(c => (series ? series.has(c.series) : !c.world) && (c.kind !== "time" || levelAllows(level[c.series] || (series ? "all" : "race"), !c.world && raceIn(c.id, c.title) ? "race" : kindOf(c.title))));
+    if (mine.length) out.unshift(...changeAlerts(mine, p.tz, changeName, SITE).map(a => ({ ...a, ttl: 12 * 3600 })));
+  }
   if (weekDue && types.week !== false) { const w = weekAlert(series, p.tz); if (w) out.unshift(w); }
   if (recapDue && types.week !== false) { const r = recapAlert(series); if (r) out.unshift(r); }
   if (types.news && favNames.length) {
@@ -224,6 +249,7 @@ for (const sub of subs) {
 }
 for (const a of fresh) state.sent[a.key] = new Date().toISOString();
 for (const x of freshNews) state.sent["news:" + x.link] = new Date().toISOString();
+for (const c of changesDue) c.sent = true;
 if (weekDue) state.sent[weekKey] = new Date().toISOString();
 if (recapDue) state.sent[recapKey] = new Date().toISOString();
 if (gone.length) await rpc("drop_push_subs", { p_secret: SECRET, p_endpoints: gone }).catch(e => console.log(e.message));
@@ -243,4 +269,7 @@ function save(){
   // forget entries older than 30 days
   for (const [k, t] of Object.entries(state.sent)) if (now - Date.parse(t) > 30 * 86400000) delete state.sent[k];
   fs.writeFileSync(statePath, JSON.stringify(state, null, 0));
+  // What the site shows as "Updated" tags
+  const items = (state.changes || []).map(({ id, title, kind, from, to, at, world }) => ({ id, title, kind, from, to, at, ...(world ? { world } : {}) }));
+  fs.writeFileSync(path.join(root, "schedule-changes.json"), JSON.stringify({ items }) + "\n");
 }
