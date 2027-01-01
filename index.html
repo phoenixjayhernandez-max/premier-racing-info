@@ -1424,6 +1424,7 @@ main{max-width:1200px}
 #v-calendar .rt{margin-top:6px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 8px 3px 3px;border-radius:6px;background:color-mix(in oklab,var(--c) 12%,transparent);max-width:100%}
 #v-calendar .rt-k{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--c);color:var(--stub-ink);white-space:nowrap}
 #v-calendar .rt-t{white-space:nowrap;padding-left:3px}
+#v-calendar .rw-hid{font-weight:500;color:var(--sub)}
 #v-calendar .rw{margin-top:6px;font-size:.84rem;font-weight:600;color:var(--color-ink)}
 #v-calendar .row .tags{margin-top:4px}
 #v-calendar .staricon{align-self:center}
@@ -1945,6 +1946,10 @@ const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","
 
 const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const SEASON = new Date().getFullYear(); // the current season; next season's calendars show under "Next season"
+// The season a series' champion and final table belong to, from its world.js "season" text ("Jan–Nov 2026" = 2026).
+// Not the calendar year: in January the latest champions are still last year's. "" when the text has no year.
+const yearIn = t => +((String(t || "").match(/20\d\d/g) || []).pop()) || "";
+const champYear = id => yearIn((WORLD_LIST.find(x => x.id === (APP_TO_WORLD[id] || id)) || {}).season);
 const inSeason = e => e.start.getFullYear() === SEASON || (e.start.getFullYear() < SEASON && e.end.getFullYear() >= SEASON);
 const events = RAW.map(([id,series,name,circuit,location,start,end,tags,status]) => ({
   id, series, name, circuit, location, start:parse(start), end:parse(end), tags, cancelled: status==="cancelled"
@@ -2829,7 +2834,7 @@ function vidCard(x, from){
   </button>`;
 }
 function vidList(){
-  const L = (VIDEOS && VIDEOS.items) || [];
+  const L = feedItems(VIDEOS);
   if (vidFilter === "all") return L;
   if (vidFilter === "mine") return L.filter(isForMe);
   return L.filter(x => x.tags.includes(vidFilter));
@@ -2838,7 +2843,7 @@ function renderVideos(){
   const chipsEl = document.getElementById("vidChips"), body = document.getElementById("vidBody");
   const home = document.getElementById("vidHome"); if (home) home.innerHTML = homeVideosHTML();
   if (!chipsEl || !body) return;
-  const L = (VIDEOS && VIDEOS.items) || [];
+  const L = feedItems(VIDEOS);
   if (!L.length) { chipsEl.innerHTML = ""; body.innerHTML = `<div class="empty" style="margin-top:14px">${VIDEOS ? "Highlights are on their way. New videos from the official series channels show up here within 30 minutes of being posted." : "Loading highlights…"}</div>`; return; }
   const counts = {}; L.forEach(x => x.tags.forEach(t => { if (worldById(t)) counts[t] = (counts[t] || 0) + 1; }));
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([t]) => t);
@@ -2858,12 +2863,13 @@ function renderVideos(){
     <p class="fine">Official highlights from the series' own YouTube channels (F1, NASCAR, IndyCar, MotoGP, IMSA, WEC, GT World, Formula E, WRC, WorldSBK, Supercross and NHRA), played with YouTube's player. New videos appear within 30 minutes.</p>`;
 }
 function homeVideosHTML(){
-  const L = (VIDEOS && VIDEOS.items) || []; if (!L.length) return "";
+  const L = feedItems(VIDEOS); if (!L.length) return "";
   const mine = L.filter(isForMe), pick = (mine.length >= 3 ? mine : L).slice(0, 8);
   return `<div class="sec-head"><h2>${mine.length >= 3 ? "Highlights for you" : "Latest highlights"}</h2><button class="tlink" data-gotab="videos">All videos</button></div>
     <div class="vrow">${pick.map(x => vidCard(x, "home")).join("")}</div>`;
 }
 function seriesVideosHTML(id){
+  if (hushed(id)) return spoilCard(id, "Latest highlights");
   const list = ((VIDEOS && VIDEOS.items) || []).filter(x => x.tags.includes(id)).slice(0, 12);
   return list.length ? `<section class="card"><h3>Latest highlights</h3><div class="vgrid vg-sheet">${list.map(x => vidCard(x, "series")).join("")}</div><p class="fine">From ${esc([...new Set(list.map(x => x.ch))].join(", "))} on YouTube.</p></section>` : "";
 }
@@ -2907,7 +2913,7 @@ function highlightsHTML(e){
   const h = HIGHLIGHTS[e.id] || autoHighlight(e);
   // A link instead of a YouTube id = the series posts highlights only on its own site (MotoGP.com, for one).
   if (h && /^https:\/\//.test(h[0])) return `<section class="card hl"><h3>Race highlights</h3><div class="mine" style="margin:8px 0 0"><a class="btn watch ${e.series}" href="${esc(h[0])}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">▶ Watch highlights on ${esc(h[1])}</a></div><p class="fine">Official highlights from ${esc(h[1])}.</p></section>`;
-  if (h) return `<section class="card hl"><h3>Race highlights</h3><button class="hl-play" type="button" data-yt="${esc(h[0])}" aria-label="Play ${esc(e.name)} highlights"><img src="https://i.ytimg.com/vi/${esc(h[0])}/hqdefault.jpg" alt="" loading="lazy"><span class="hl-btn" aria-hidden="true">▶</span></button><p class="fine">Video: ${esc(h[1])} on YouTube. <a href="https://www.youtube.com/watch?v=${esc(h[0])}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">Open on YouTube</a></p></section>`;
+  if (h) return `<section class="card hl"><h3>Race highlights</h3><button class="hl-play" type="button" data-yt="${esc(h[0])}" aria-label="Play ${esc(e.name)} highlights">${hushed(e.series) ? "" : `<img src="https://i.ytimg.com/vi/${esc(h[0])}/hqdefault.jpg" alt="" loading="lazy">`}<span class="hl-btn" aria-hidden="true">▶</span></button><p class="fine">Video: ${esc(h[1])} on YouTube. <a href="https://www.youtube.com/watch?v=${esc(h[0])}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">Open on YouTube</a></p></section>`;
   return `<section class="card hl"><h3>Race highlights</h3><div class="mine" style="margin:8px 0 0"><a class="btn watch ${e.series}" href="${hlSearch(e)}" target="_blank" rel="noopener" data-hl="${esc(e.id)}">Watch highlights on YouTube</a></div><p class="fine">Opens YouTube with this race's highlights from the official channels.</p></section>`;
 }
 document.addEventListener("click", ev => {
@@ -3365,7 +3371,8 @@ function candidates(s){
   return { drivers: [...drivers].sort(), teams: [...teams].sort() };
 }
 function favSummary(f){
-  const st = STATS[f.s] || {}, lines = [];
+  const st = hushed(f.s) ? {} : STATS[f.s] || {}, lines = [];
+  if (hushed(f.s)) lines.push("Results hidden");
   const find = (list, idx) => (list || []).findIndex(x => String(idx === 1 ? x[0] + " " + (x.length > 2 ? x[1] : "") : x[0]).includes(f.n));
   const exact = (st.makers || []).findIndex(x => x[0] === f.n);
   const order = exact >= 0 ? [[st.makers, st.makersTitle, true]] : [[st.standings, st.standingsTitle], [st.makers, st.makersTitle]];
@@ -3374,7 +3381,7 @@ function favSummary(f){
     if (i >= 0) { const pts = list[i][list[i].length - 1]; lines.push(`<b>P${i + 1}</b> in ${esc((title || "standings").replace(/ \(.*\)/, ""))}, ${pts} pts${i ? ` · ${+(list[0][list[0].length-1] - pts).toFixed(1)} behind` : " · leader"}`); break; }
   }
   const champ = (st.champs || []).find(c => String(c[1] + " " + c[2]).includes(f.n));
-  if (champ) lines.push(`🏆 <b>2026 ${esc(champ[0].replace(/s$/, ""))} champion</b>`);
+  if (champ) lines.push(`🏆 <b>${champYear(f.s)} ${esc(champ[0].replace(/s$/, ""))} champion</b>`);
   const r = st.race;
   if (r && r.rows) {
     const hit = r.rows.filter(x => String(x[2] + " " + x[3]).includes(f.n)).slice(0, 2);
@@ -3541,7 +3548,7 @@ function openAccount(msg){
     const been = events.filter(e => state.going[e.id] && phase(e) === "past");
     body = `<section class="card"><h3>Your season</h3><div class="stats4"><div><b>${favs.length}</b><span>following</span></div><div><b>${n("starred")}</b><span>starred</span></div><div><b>${n("going")}</b><span>going</span></div><div><b>${n("watched")}</b><span>watched</span></div></div>
         <p class="fine" id="syncLine">${esc(syncState || "Synced")}</p></section>
-      ${been.length ? `<section class="card"><h3>Races you went to</h3><div class="list">${been.map(e => `<div class="team ${e.series}"><div class="a">${esc(e.name)}</div><div class="b">${esc(SERIES_FULL[e.series])} · ${range(e)}</div>${WINNERS[e.id] ? `<div class="d">${esc(WINNERS[e.id])}</div>` : ""}</div>`).join("")}</div></section>` : ""}
+      ${been.length ? `<section class="card"><h3>Races you went to</h3><div class="list">${been.map(e => `<div class="team ${e.series}"><div class="a">${esc(e.name)}</div><div class="b">${esc(SERIES_FULL[e.series])} · ${range(e)}</div>${WINNERS[e.id] ? `<div class="d">${hushed(e.series) ? "Result hidden" : esc(WINNERS[e.id])}</div>` : ""}</div>`).join("")}</div></section>` : ""}
       <section class="card"><h3>Your profile</h3><form class="form" id="nameForm">
         <div class="prof-photo">${avatarHTML(88)}<div class="prof-photo-btns"><label class="btn" for="avFile">${myAvatar ? "Change photo" : "Add a photo"}</label><input id="avFile" type="file" accept="image/*" hidden>${myAvatar ? `<button class="btn" type="button" id="avRemove">Remove</button>` : ""}</div></div>
         <label for="dispName">Display name</label><input id="dispName" maxlength="40" value="${esc(myName)}" autocomplete="nickname">
@@ -3708,7 +3715,8 @@ function offseasonHTML(){
   const t = today(), { openers, racing } = offseasonData();
   if (!openers.length && !racing.length) return "";
   const first = openers[0], dd = d => { const n = dayDiff(t, d); return n <= 0 ? "Now" : n === 1 ? "1 day" : `${n} days`; };
-  const champs = ORDER.map(s => { const w = WORLD_LIST.find(x => x.app === s); return w && w.champion && w.status === "Finished" ? [s, w.champion.split(/[;·]| \(drivers\)/)[0].split(" (")[0].split(", ")[0].trim()] : null; }).filter(Boolean);
+  const champs = ORDER.map(s => { const w = WORLD_LIST.find(x => x.app === s); return w && w.champion && w.status === "Finished" && !hushed(s) ? [s, w.champion.split(/[;·]| \(drivers\)/)[0].split(" (")[0].split(", ")[0].trim(), yearIn(w.season)] : null; }).filter(Boolean);
+  const chYr = Math.max(0, ...champs.map(x => x[2] || 0)), chNow = champs.filter(x => x[2] === chYr); // only the newest finished season
   const card = o => `<button type="button" class="os-card ${o.cls}" ${o.attr} aria-label="${esc(o.label)}: ${esc(o.name)}, ${esc(fmtShort(o.start))}, in ${esc(dd(o.start))}">
       <span class="os-top">${o.plateHTML}<span class="os-ser">${esc(o.label)}</span></span>
       <span class="os-cd"><b>${dayDiff(t, o.start) <= 0 ? "On" : dayDiff(t, o.start)}</b><small>${dayDiff(t, o.start) <= 0 ? "now" : dayDiff(t, o.start) === 1 ? "day" : "days"}</small></span>
@@ -3720,7 +3728,7 @@ function offseasonHTML(){
       <p class="os-sub">${first ? `First back on track: ${esc(first.label)}, ${esc(first.name)}, on ${esc(fmtDay.format(first.start))}. Every season opener we follow, counting down:` : ""}</p></div>
     ${openers.length ? `<div class="os-grid">${openers.slice(0, 6).map(card).join("")}</div>${openers.length > 6 ? `<details class="g-more os-more"><summary class="btn">Show ${openers.length - 6} more openers</summary><div class="os-grid">${openers.slice(6).map(card).join("")}</div></details>` : ""}` : ""}
     ${racing.length ? `<div class="wk-more"><h3 class="h4">Still racing this winter</h3><div class="wk-rows">${racing.map(worldRow).join("")}</div></div>` : ""}
-    ${champs.length ? `<div class="os-champs"><h3 class="h4">${SEASON} champions</h3><ul>${champs.map(([s, c]) => `<li class="${s}">${plate(s, 18)}<span>${esc(c)}</span></li>`).join("")}</ul><a class="tlink" href="/recap/">${SEASON} season in review →</a></div>` : ""}
+    ${chYr ? `<div class="os-champs"><h3 class="h4">${chYr} champions</h3><ul>${chNow.map(([s, c]) => `<li class="${s}">${plate(s, 18)}<span>${esc(c)}</span></li>`).join("")}</ul><a class="tlink" href="/recap/">${chYr} season in review →</a></div>` : ""}
   </section>`;
 }
 // ---------- New Year lineup on Home: NEWYEAR rows that haven't finished, grouped by month ----------
@@ -3821,7 +3829,7 @@ function renderWeekend(){
   const fIso = raceIso(feat), fNs = nextSession(feat.id), cdIso = fIso || (fNs && fNs[1]);
   const isFinale = (feat.tags || []).includes("Finale");
   const hrLbl = wk.length ? (wk.some(e => phase(e) === "now") ? "On track now" : "This weekend") + (isFinale ? " · Season finale" : "") : crownPick ? "Next big race" : "Next race";
-  const hrStake = STAKES[feat.id] && !(fIso && Date.parse(fIso) < Date.now()) ? `<span class="hr-stake">${esc(STAKES[feat.id])}</span>` : "";
+  const hrStake = !hushed(feat.series) && STAKES[feat.id] && !(fIso && Date.parse(fIso) < Date.now()) ? `<span class="hr-stake">${esc(STAKES[feat.id])}</span>` : "";
   const hrWhen = fIso ? `Race ${fmtDow.format(new Date(fIso))} ${isoRange(feat, fIso)}` : range(feat);
   const hrCd = cdIso && Date.parse(cdIso) > Date.now() ? ` · <span class="hr-cd" data-cd="${esc(cdIso)}">${esc(cdText(cdIso))}</span>` : "";
   el.innerHTML = `
@@ -3891,7 +3899,9 @@ setInterval(tickCountdowns, 1000);
 // Real links into the static race pages (/races/<slug>/), so visitors and search engines can reach them from the app.
 // Same slug rule as tools/build-pages.mjs. Cancelled races have no page.
 function racePath(e){ return `/races/${String(`${SERIES[e.series]} ${e.name} ${e.start.getFullYear()}`).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/`; }
-function raceA(e, from){ return e.cancelled ? esc(e.name) : `<a class="race-a" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="${from}">${esc(e.name)}</a>`; }
+// Race pages show the winner, so a hidden series keeps the name as plain text once the race weekend has started.
+const pageSpoils = e => hushed(e.series) && phase(e) !== "future";
+function raceA(e, from){ return e.cancelled || pageSpoils(e) ? esc(e.name) : `<a class="race-a" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="${from}">${esc(e.name)}</a>`; }
 // ---------- Weekend results (Sunday night through Wednesday) ----------
 // The last Fri–Mon window: app races that ended in it, plus directory series whose latest race (MORE_STATS) did.
 function lastWeekend(){
@@ -3910,10 +3920,10 @@ function recapItems(){
     const st = STATS[e.series] || {}, win = WINNERS[e.id] || WINNERS_LIVE[e.id] || "";
     let champ = "";
     const ms = MORE_STATS[APP_TO_WORLD[e.series]] || {};
-    if (st.champs && st.champs[0]) champ = `🏆 ${st.champs[0][1]} is the ${SEASON} champion`;
-    else if (ms.champs && ms.champs[0]) champ = `🏆 ${ms.champs[0][1]} is the ${SEASON} champion`;
+    if (st.champs && st.champs[0]) champ = `🏆 ${st.champs[0][1]} is the ${champYear(e.series)} champion`;
+    else if (ms.champs && ms.champs[0]) champ = `🏆 ${ms.champs[0][1]} is the ${champYear(e.series)} champion`;
     else if (st.standings && st.standings[0]) { const a = st.standings[0], b = st.standings[1], pa = +a[a.length - 1], pb = b ? +b[b.length - 1] : 0; champ = `Leader: ${a[0]}${pa ? `, ${pa} pts` : ""}${b && pa ? `, ${+(pa - pb).toFixed(1)} ahead` : ""}`; }
-    out.push({ e, label: SERIES[e.series], name: e.name, win, champ });
+    out.push(hushed(e.series) ? { e, label: SERIES[e.series], name: e.name, win: "", champ: "", hush: !!win } : { e, label: SERIES[e.series], name: e.name, win, champ });
   }
   const appWids = new Set(out.map(x => APP_TO_WORLD[x.e.series]));
   for (const [wid, st] of Object.entries(MORE_STATS)) {
@@ -3921,29 +3931,29 @@ function recapItems(){
     const rg = nextRange(r.where); if (!rg || rg[1] < W.fri || rg[1] > W.mon) continue;
     const x = WORLD_LIST.find(w => w.id === wid);
     let champ = "";
-    if (st.champs && st.champs[0]) champ = `🏆 ${st.champs[0][1]} is the ${SEASON} champion`;
+    if (st.champs && st.champs[0]) champ = `🏆 ${st.champs[0][1]} is the ${champYear(wid)} champion`;
     else if (st.standings && st.standings[0]) { const p0 = st.standings[0], p1 = st.standings[1], pa = +p0[p0.length - 1], pb = p1 ? +p1[p1.length - 1] : 0; champ = `Leader: ${p0[0]}${pa ? `, ${pa.toLocaleString("en-US")} pts` : ""}${p1 && pa ? `, ${+(pa - pb).toFixed(1)} ahead` : ""}`; }
-    out.push({ wid, label: x ? (x.short || x.name) : wid, name: r.name.replace(/ \(.*\)$/, ""), win: (r.note || "").split(/(?<=\.)\s/)[0], champ });
+    out.push({ wid, label: x ? (x.short || x.name) : wid, name: r.name.replace(/ \(.*\)$/, ""), win: hushed(wid) ? "" : (r.note || "").split(/(?<=\.)\s/)[0], champ: hushed(wid) ? "" : champ, hush: hushed(wid) });
   }
   return out;
 }
 function recapHTML(){
   const W = lastWeekend(), items = recapItems();
   if (!W || !items.length) return "";
-  if (W.isSunday && !items.some(x => x.win)) return ""; // Sunday: only once the first results are in
+  if (W.isSunday && !items.some(x => x.win || x.hush)) return ""; // Sunday: only once the first results are in
   const span = `${MON[W.fri.getMonth()]} ${W.fri.getDate()}–${W.sun.getMonth() !== W.fri.getMonth() ? MON[W.sun.getMonth()] + " " : ""}${W.sun.getDate()}`;
   return `<section class="recap" id="recapSec" aria-labelledby="recapTitle">
     <div class="sec-head"><h2 id="recapTitle">Weekend results</h2><p class="sec-aside">${esc(span)} · ${items.length} race${items.length === 1 ? "" : "s"}</p></div>
     <ol class="rc-list">${items.map(x => `<li class="rc-row ${x.e ? x.e.series : ""}"${x.e ? ` data-open="${x.e.id}" tabindex="0" role="button"` : x.wid ? ` data-world="${esc(x.wid)}" tabindex="0" role="button"` : ""}>
       <span class="rc-pl">${x.e ? plate(x.e.series, 24) : `<span class="rc-tag">${esc(x.label)}</span>`}</span>
-      <span class="rc-what"><b>${x.e ? raceA(x.e, "recap") : esc(x.name)}</b>${x.win ? `<span class="rc-win">${x.e ? "Won by " : ""}${esc(x.win)}</span>` : `<span class="rc-win pend">Result coming soon</span>`}${x.champ ? `<span class="rc-champ">${esc(x.champ)}</span>` : ""}</span>
+      <span class="rc-what"><b>${x.e ? raceA(x.e, "recap") : esc(x.name)}</b>${x.win ? `<span class="rc-win">${x.e ? "Won by " : ""}${esc(x.win)}</span>` : `<span class="rc-win pend">${x.hush ? "Result hidden" : "Result coming soon"}</span>`}${x.champ ? `<span class="rc-champ">${esc(x.champ)}</span>` : ""}</span>
     </li>`).join("")}</ol>
   </section>`;
 }
 function featHTML(e){
   if (!e) return "";
   const [st, cls] = statusOf(e), ns = nextSession(e.id), live = ns && Date.parse(ns[1]) <= Date.now();
-  const resLine = WINNERS_LIVE[e.id] || "";
+  const resLine = hushed(e.series) ? "" : WINNERS_LIVE[e.id] || "";
   return `<article class="feat ${e.series}" data-open="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)} details">
     <div class="feat-in">
       <div class="feat-l">
@@ -3953,7 +3963,7 @@ function featHTML(e){
         ${ns ? `<div class="feat-cd"><span>${live ? `${esc(ns[0])} is on now` : `${esc(ns[0])} starts in`}</span>${live ? "" : `<b data-cd="${esc(ns[1])}">${cdText(ns[1])}</b>`}</div>` : ""}
         ${resLine ? `<p class="res">${esc(resLine)}</p>` : ""}
         ${wxTarget(e) ? `<p class="feat-wx" data-wx="${e.id}" data-wxs="1" hidden></p>` : ""}
-        <div class="acts">${watchButtons(e.series, 1, "Watch on")}${phase(e) === "future" && ticketLinks(e)[0] ? `<a class="tlink" href="${esc(ticketLinks(e)[0][1])}" target="_blank" rel="noopener">Tickets</a>` : ""}${e.series === "f1" && phase(e) !== "past" ? `<button class="tlink" data-gopredict="1">Make your pick</button>` : ""}${e.cancelled ? "" : `<a class="rp-link" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="featured_btn">Full race page →</a>`}</div>
+        <div class="acts">${watchButtons(e.series, 1, "Watch on")}${phase(e) === "future" && ticketLinks(e)[0] ? `<a class="tlink" href="${esc(ticketLinks(e)[0][1])}" target="_blank" rel="noopener">Tickets</a>` : ""}${e.series === "f1" && phase(e) !== "past" ? `<button class="tlink" data-gopredict="1">Make your pick</button>` : ""}${e.cancelled || pageSpoils(e) ? "" : `<a class="rp-link" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="featured_btn">Full race page →</a>`}</div>
       </div>
       ${SESSIONS[e.id] ? `<div class="feat-r">${schedHTML(e.id, true, true)}</div>` : ""}
     </div>
@@ -4079,7 +4089,7 @@ function wkRow(e){
 }
 function evCard(e){
   const [st, cls] = statusOf(e);
-  const resLine = WINNERS_LIVE[e.id] || (phase(e) === "past" && WINNERS[e.id] ? `Won by ${WINNERS[e.id]}` : "");
+  const resLine = hushed(e.series) ? "" : WINNERS_LIVE[e.id] || (phase(e) === "past" && WINNERS[e.id] ? `Won by ${WINNERS[e.id]}` : "");
   const sched = SESSIONS[e.id] && phase(e) !== "past" ? schedHTML(e.id, true, e.id === LIT_ID) : "";
   return `<article class="ev ${e.series}" data-open="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)} details">
     <div class="ev-top">
@@ -4164,7 +4174,7 @@ function dayPanelHTML(key){
       ${picHTML(e.series, e.id + "-day", "thumb", plate(e.series, 20))}
       <div class="body"><div class="nm">${raceA(e, "calendar")}</div><div class="loc">${esc(e.circuit)} · ${esc(range(e))}${e.cancelled ? " · Cancelled" : ""}</div>
       ${sess.length ? `<ul class="mcal-sess">${sess.map(x => `<li><span>${esc(x[0])}</span><b>${esc(evRange(e, x))}</b></li>`).join("")}</ul>` : `<p class="fine">${(SESSIONS[e.id] || []).length ? "No sessions this day." : "Session times are added about a week before the race."}</p>`}
-      ${WINNERS[e.id] && ymdLocal(e.end) <= key ? `<p class="fine">Won by ${esc(WINNERS[e.id])}</p>` : ""}</div></article>`).join("")}</div>`;
+      ${WINNERS[e.id] && ymdLocal(e.end) <= key ? `<p class="fine">${hushed(e.series) ? "Result hidden" : `Won by ${esc(WINNERS[e.id])}`}</p>` : ""}</div></article>`).join("")}</div>`;
 }
 document.addEventListener("click", ev => {
   const n = ev.target.closest("[data-mnav]");
@@ -4203,8 +4213,8 @@ function renderList(){
     const ph = phase(e), [st] = statusOf(e);
     const tags = [];
     if (e.cancelled) tags.push(`<span class="tag">Cancelled</span>`);
-    if (WINNERS_LIVE[e.id]) tags.push(`<span class="tag win">${esc(WINNERS_LIVE[e.id])}</span>`);
-    if (WINNERS[e.id] && favHit(WINNERS[e.id])) tags.push(`<span class="tag win">★ Your pick won</span>`);
+    if (WINNERS_LIVE[e.id] && !hushed(e.series)) tags.push(`<span class="tag win">${esc(WINNERS_LIVE[e.id])}</span>`);
+    if (WINNERS[e.id] && !hushed(e.series) && favHit(WINNERS[e.id])) tags.push(`<span class="tag win">★ Your pick won</span>`);
     e.tags.forEach(t => tags.push(`<span class="tag">${esc(t)}</span>`));
     if (e.clashes.length && ph !== "past") tags.push(`<span class="tag clash">Same weekend: ${e.clashes.map(c => SERIES[c.series]).join(", ")}</span>`);
     if (state.going[e.id]) tags.push(`<span class="tag">Going</span>`);
@@ -4212,7 +4222,7 @@ function renderList(){
     // the race itself (last non-support session), shown as day + time in the visitor's zone
     const L = (SESSIONS[e.id] || []).filter(x => !x[2]), rs = L[L.length - 1];
     const when = ph !== "past" && !e.cancelled && rs ? `<div class="rt"><span class="rt-k">${esc(rs[0])}</span><span class="rt-t">${esc(fmtDow.format(new Date(rs[1])))} ${esc(evRange(e, rs))}</span></div>` : "";
-    const win = WINNERS[e.id] ? `<div class="rw"><span aria-hidden="true">🏆</span> ${esc(WINNERS[e.id])}</div>` : "";
+    const win = !WINNERS[e.id] ? "" : hushed(e.series) ? `<div class="rw rw-hid">Result hidden</div>` : `<div class="rw"><span aria-hidden="true">🏆</span> ${esc(WINNERS[e.id])}</div>`;
     const badge = ph === "now" ? `<span class="rb live">${esc(st)}</span>` : e === nxt ? `<span class="rb nx">Next up · ${esc(st)}</span>` : "";
     h += `<article class="row ${e.series} ${ph}${e === nxt ? " is-next" : ""}" data-open="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)} details">
       <div class="dt"><span class="dt-m">${MON[e.end.getMonth()]}</span><b>${e.end.getDate()}</b><span class="dt-d">${DOW[e.end.getDay()]}</span></div>
@@ -4242,6 +4252,14 @@ function renderStatChips(){
       <p class="sd-group">More series</p>${MORE_ORDER.map(([v, l]) => { const w = worldById(v); return `<button class="chip sd-item" role="listitem" data-v="${v}" aria-pressed="${v === statsSeries}"><span class="dplate ${w ? DISC_CLS[w.discipline] || "" : ""}">${esc(w ? dirCode(w) : v)}</span><span>${esc(l)}</span></button>`; }).join("")}</div></details>`;
 }
 function renderStats(){
+  { // spoiler-free: the whole tab for that series, and the F1 forecast (it's built from the points)
+    const sid = statsSeries === "predict" ? "f1" : statsSeries;
+    if (statsSeries !== "p27" && hushed(sid)) {
+      document.getElementById("statsBody").innerHTML = spoilCard(sid, statsSeries === "predict" ? "F1 predictions" : "Standings");
+      if (!document.getElementById("v-standings").hidden) { tabHero("standings", document.querySelector(".hh-standings")); heroSetup(); }
+      return;
+    }
+  }
   if (statsSeries === "p27") {
     const el = document.getElementById("statsBody");
     if (!window.__locksLoaded) { window.__locksLoaded = true; loadLocks().then(() => { if (statsSeries === "p27") renderP27(el); }); }
@@ -4263,7 +4281,7 @@ function renderStats(){
   // Points tables first. Hide "before the finale" tables once the champions are known.
   const stale = t => st.champs && /before/i.test(t || "");
   let pts = "";
-  if (st.champs) pts += card(`${SEASON} champions`, `<div class="champs">${st.champs.map(x => `<div class="champ"><div class="cl">${esc(x[0])}</div><div class="w">${esc(x[1])}</div><div class="x">${esc(x[2])}</div></div>`).join("")}</div>`);
+  if (st.champs) pts += card(`${champYear(statsSeries)} champions`.trim(), `<div class="champs">${st.champs.map(x => `<div class="champ"><div class="cl">${esc(x[0])}</div><div class="w">${esc(x[1])}</div><div class="x">${esc(x[2])}</div></div>`).join("")}</div>`);
   if (st.standings && !stale(st.standingsTitle)) pts += card(st.standingsTitle, pointsTower(st.standings, c));
   if (st.makers && !stale(st.makersTitle)) pts += card(st.makersTitle, pointsTower(st.makers, c));
   if (st.extra && !stale(st.extraTitle)) pts += card(st.extraTitle, `<div class="scroll"><table class="tower"><tbody>${st.extra.map(x => `<tr><td><span class="who">${esc(x[0])}</span><div class="sub">${esc(x[1])}</div></td><td class="num">${x[2]}</td></tr>`).join("")}</tbody></table></div>`);
@@ -4463,7 +4481,7 @@ function openRace(id){
       <button class="btn star" data-k="starred" data-id="${e.id}" aria-pressed="${pr("starred")}">★ Can't miss</button>
       <button class="btn" data-k="going" data-id="${e.id}" aria-pressed="${pr("going")}">Going</button>
       <button class="btn" data-k="watched" data-id="${e.id}" aria-pressed="${pr("watched")}">Watched</button>
-      <a class="btn" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="sheet">Full race page</a><button class="btn" data-share="race:${e.id}">Share</button>${alertBtn(e.series, "Alerts for " + SERIES[e.series])}</div>`;
+      ${pageSpoils(e) ? "" : `<a class="btn" href="${racePath(e)}" data-rp="${esc(e.id)}" data-from="sheet">Full race page</a>`}<button class="btn" data-share="race:${e.id}">Share</button>${alertBtn(e.series, "Alerts for " + SERIES[e.series])}${spoilBtn(e.series)}</div>`;
 
   if (!e.cancelled) {
     h += `<section class="card"><h3>${ph === "past" ? "Watch the replay" : "Where to watch"}</h3><div class="mine" style="margin:8px 0 0">${watchButtons(c)}${ph !== "past" && !(WATCH[c] || []).some(w => /timing/i.test(w[0])) ? timingBtn(c, "sheet") : ""}</div>
@@ -4473,12 +4491,15 @@ function openRace(id){
   }
   const tk = ticketLinks(e);
   if (tk.length) h += `<section class="card"><h3>Tickets</h3><div class="mine" style="margin:8px 0 0">${tk.map((t, i) => `<a class="btn ${i === 0 ? "star" : ""}" ${i === 0 ? 'aria-pressed="true"' : ""} href="${esc(t[1])}" target="_blank" rel="${relOf(t)}">${esc(t[0])} ↗</a>`).join("")}</div><p class="fine">Buy from the official seller where you can; resale prices vary.${tk.some(t => t[2] === "aff") ? " " + AFF_NOTE : ""}</p></section>`;
-  if (LIVE[e.id]) {
+  const hid = hushed(e.series) && (LIVE[e.id] || RESULT_FOR[e.id] || WINNERS[e.id]);
+  if (hid) h += spoilCard(e.series, "Results");
+  if (LIVE[e.id] && !hid) {
     const L = LIVE[e.id];
     h += `<section class="card"><h3>This weekend so far</h3><p class="lede">Updated ${esc(L.updated)}</p>` +
       L.blocks.map(b => `<h3 class="h4">${esc(b.title)}</h3>${b.note ? `<p class="story">${esc(b.note)}</p>` : ""}${tower(b.rows)}`).join("") + `</section>`;
   }
-  if (RESULT_FOR[e.id]) {
+  if (hid) { /* shown above */ }
+  else if (RESULT_FOR[e.id]) {
     const r = STATS[RESULT_FOR[e.id]].race;
     h += `<section class="card"><h3>Results</h3>${r.note ? `<p class="story">${esc(r.note)}</p>` : ""}${resultsBlock(r)}</section>`;
   } else if (WINNERS[e.id]) {
@@ -4550,6 +4571,7 @@ const GROUP_OF = d => ({"Open-wheel":"Open-wheel","Sports car & endurance":"spor
 let dirGroup = "all", dirQuery = "";
 function dirCode(x){ return x.code || (x.short || x.name).replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).map((w,i,a) => a.length === 1 ? w.slice(0,5) : (/\d/.test(w) ? w : w[0])).join("").slice(0,5).toUpperCase(); }
 function dirLine(x){
+  if (hushed(x.id) && (x.champion || x.leader)) return `<span>Results hidden</span>${x.next ? `<br><span style="color:var(--sub)">Next: ${esc(String(x.next).replace(/ · /g, ", "))}</span>` : ""}`;
   if (x.champion) return `<span>Champion: <b>${esc(x.champion)}</b></span>`;
   if (x.leader) return `<span>Leader: <b>${esc(x.leader)}</b></span>${x.next ? `<br><span style="color:var(--sub)">Next: ${esc(String(x.next).replace(/ · /g, ", "))}</span>` : ""}`;
   if (x.next) return `<span>Next: <b>${esc(String(x.next).replace(/ · /g, ", "))}</b></span>`;
@@ -4562,7 +4584,7 @@ function renderDirChips(){
 function renderDir(){
   const q = dirQuery.trim().toLowerCase();
   let list = WORLD_LIST.filter(x => dirGroup === "all" || (dirGroup === "tracked" ? x.app : dirGroup === "free" ? freeWatch(x).length : dirGroup === "mine" ? isMine(x.id) : GROUP_OF(x.discipline) === dirGroup));
-  if (q) list = list.filter(x => [x.name, x.short, x.region, x.cars, x.discipline, x.level, x.about, x.champion, x.leader].join(" ").toLowerCase().includes(q));
+  if (q) list = list.filter(x => [x.name, x.short, x.region, x.cars, x.discipline, x.level, x.about].concat(hushed(x.id) ? [] : [x.champion, x.leader]).join(" ").toLowerCase().includes(q));
   document.getElementById("dirCount").textContent = `${list.length} series`;
   document.getElementById("dirAsof").textContent = (window.WORLD && window.WORLD.asof) ? `Every series we could verify, worldwide. Champions, leaders and next rounds checked ${window.WORLD.asof}. ★ = full calendar, times and results in this app.` : "";
   let h = "";
@@ -4619,7 +4641,7 @@ function openWorld(id){
   const ww = worldWatch(x).filter(w => !(x.site && w[1] === x.site)).sort((a, b) => isFreeLink(b) - isFreeLink(a));
   h += `<section class="card ${cls}"><h3>Watch in the US</h3><div class="mine" style="margin:8px 0 0">${ww.map((w, i) => `<a class="btn ${i === 0 ? "watch" : ""}" href="${esc(w[1])}" target="_blank" rel="noopener" title="${esc(w[3] || "")}">${esc(w[0])}${isFreeLink(w) ? ` <span class="free">Free</span>` : ""}</a>`).join("")}</div>
     <p class="fine">Free means a live stream with no subscription needed.</p><div class="mine" style="margin:12px 0 0">`;
-  h += `<button class="btn star" data-mystar="${esc(x.id)}" aria-pressed="${isMine(x.id)}">${favLbl(isMine(x.id))}</button><button class="btn" data-share="series:${esc(x.id)}">Share</button>${alertBtn(x.app || x.id)}`;
+  h += `<button class="btn star" data-mystar="${esc(x.id)}" aria-pressed="${isMine(x.id)}">${favLbl(isMine(x.id))}</button><button class="btn" data-share="series:${esc(x.id)}">Share</button>${alertBtn(x.app || x.id)}${spoilBtn(x.id)}`;
   if (x.app) h += `<button class="btn" data-goapp="${esc(x.app)}" aria-pressed="true">Open calendar in app</button>`;
   if (x.site) h += `<a class="btn" href="${esc(x.site)}" target="_blank" rel="noopener">Official site ↗</a>`;
   { const tl = seriesTicketLinks(x); h += `<a class="btn" href="${esc(tl[0][0] === "Official tickets" ? tl[0][1] : tl[tl.length - 1][1])}" target="_blank" rel="noopener">Tickets ↗</a>`; }
@@ -4638,7 +4660,7 @@ function openWorld(id){
     panes.push(["drivers", x.discipline.startsWith("Moto") ? "Riders" : "Drivers", wrap(P.drivers) + racing]);
   } else {
     const S = D ? sdataHTML(x, D) : {};
-    panes.push(["overview", "Overview", (S.next || "") + h + `<section class="card"><h3>${SEASON} season</h3><dl class="kv">${row("Status", x.status)}${row("Champion", x.champion)}${row("Leader", x.leader)}${row("Next", x.next)}${row("Season", x.season)}${row("Rounds", x.rounds)}</dl></section>` + (S.top || "") + racing]);
+    panes.push(["overview", "Overview", (S.next || "") + h + `<section class="card"><h3>${x.status === "Finished" ? `${yearIn(x.season)} season`.trim() : `${SEASON} season`}</h3><dl class="kv">${row("Status", x.status)}${hushed(x.id) ? row("Results", x.champion || x.leader ? "Hidden" : "") : row("Champion", x.champion) + row("Leader", x.leader)}${row("Next", x.next)}${row("Season", x.season)}${row("Rounds", x.rounds)}</dl></section>` + (S.top || "") + racing]);
     if (S.cal) panes.push(["cal", "Calendar", S.cal + S.src]);
     if (S.stand) panes.push(["stand", "Standings", S.stand + S.src]);
     if (S.entries) panes.push(["drivers", x.discipline.startsWith("Moto") ? "Riders" : "Drivers", S.entries + S.src]);
@@ -4685,6 +4707,65 @@ document.addEventListener("click", ev => {
 // ---------- News (headlines collected every 30 min into news.json) ----------
 let NEWS = null, newsFilter = "all", newsQuery = "";
 const APP_TO_WORLD = {f1:"f1",imsa:"imsa",wec:"wec",gtwc:"gtwc-america",gte:"gtwc-europe",gtas:"gtwc-asia",gtau:"gtwc-australia",psc:"porsche-supercup",pccna:"carrera-cup-na",mustang:"mustang-challenge",nascar:"nascar-cup",indy:"indycar",motogp:"motogp"};
+// ---------- Spoiler-free mode: hide results for the series someone watches later ----------
+// Ids are world.js ids. "Show results" opens that one series for SPOIL_MS, then it hides itself again,
+// so next weekend's race isn't given away in an app that stayed open.
+const SPKEY = KEY + "-spoil", SPOIL_MS = 6 * 3600000;
+let spoilIds = [];
+try { const v = JSON.parse(localStorage.getItem(SPKEY) || "[]"); if (Array.isArray(v)) spoilIds = v.filter(x => typeof x === "string"); } catch(e){}
+const spoilSeen = {};
+const spoilId = id => APP_TO_WORLD[id] || id;
+const spoilOn = id => spoilIds.includes(spoilId(id));
+const hushed = id => spoilOn(id) && !(spoilSeen[spoilId(id)] > Date.now());
+const spoilName = id => { const w = worldById(spoilId(id)); return w ? w.short || w.name : id; };
+const spoilCard = (id, title) => `<section class="card sp-card"><h3>${esc(title || "Results")}</h3><p class="lede" style="margin:0 0 10px">Hidden by spoiler-free mode.</p><button class="btn" data-unspoil="${esc(spoilId(id))}">Show ${esc(spoilName(id))} results</button></section>`;
+const spoilBtn = id => `<button class="btn" data-spoil="${esc(spoilId(id))}" aria-pressed="${spoilOn(id)}">${spoilOn(id) ? "Spoiler-free on" : "Hide results"}</button>`;
+// Headlines and videos: a hidden series drops out of every list.
+const noSpoil = x => !(x.tags || []).some(hushed);
+const feedItems = d => ((d && d.items) || []).filter(noSpoil);
+function spoilRedraw(){
+  const sh = document.getElementById("sheet"), y = sh.scrollTop, open = !document.getElementById("sheetBg").hidden;
+  renderAll(); renderVideos();
+  if (!open) return;
+  const q = new URLSearchParams(sheetQs), back = lastFocus;
+  if (document.getElementById("spoilList")) openSpoil();
+  else if (q.get("race")) openRace(q.get("race"));
+  else if (q.get("series")) openWorld(q.get("series"));
+  else return;
+  lastFocus = back; sh.scrollTop = y;
+}
+function spoilSet(id, on){
+  id = spoilId(id);
+  spoilIds = spoilIds.filter(x => x !== id).concat(on ? id : []);
+  delete spoilSeen[id];
+  try { localStorage.setItem(SPKEY, JSON.stringify(spoilIds)); } catch(e){}
+  track("spoiler_free", { series: id, on });
+  pushSave(); // alerts read the same list
+  spoilRedraw();
+}
+function openSpoil(){
+  const sheet = document.getElementById("sheet"), fresh = document.getElementById("sheetBg").hidden;
+  const rest = WORLD_LIST.filter(x => !x.app && !spoilIds.includes(x.id)).sort((a, b) => (a.short || a.name).localeCompare(b.short || b.name));
+  const extra = spoilIds.map(worldById).filter(x => x && !x.app);
+  sheet.innerHTML = `<div class="sh-head" style="--c:var(--rule)"><div><h2 id="sheetTitle">Spoiler-free mode</h2><div class="m">Watching later? Pick the series to keep results hidden for</div></div><button class="close" id="sheetClose" aria-label="Close">×</button></div>
+    <section class="card" id="spoilList"><h3>Hide results for</h3><div class="feeds">${ORDER.map(s => `<button class="btn" data-spoil="${esc(spoilId(s))}" aria-pressed="${spoilOn(s)}">${plate(s, 18)} ${esc(SERIES[s])}</button>`).join("")}${extra.map(x => `<button class="btn" data-spoil="${esc(x.id)}" aria-pressed="true">${esc(x.short || x.name)}</button>`).join("")}</div>
+    <label class="fine" for="spoilMore" style="display:block;margin-top:10px">More series</label><select id="spoilMore" class="pa-more"><option value="">Choose a series…</option>${rest.map(x => `<option value="${esc(x.id)}">${esc(x.short || x.name)}</option>`).join("")}</select></section>
+    <section class="card"><h3>What it hides</h3><p class="lede" style="margin:0">Winners, standings, champions, headlines and videos for those series. Result alerts say the result is in, without the winner. Tap “Show results” on a race when you're ready. They hide again after 6 hours.</p>
+    <p class="fine">It can't hide results on race pages opened from Google, in your browser's search, or in stories that aren't tagged with a series. Saved on this phone.</p></section>`;
+  if (fresh) { lastFocus = document.activeElement; document.getElementById("sheetBg").hidden = false; document.body.style.overflow = "hidden"; sheet.scrollTop = 0; document.getElementById("sheetClose").focus(); track("spoiler_open"); }
+}
+document.addEventListener("click", ev => {
+  const un = ev.target.closest("[data-unspoil]"), b = ev.target.closest("[data-spoil]");
+  if (!un && !b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if (un) { spoilSeen[un.dataset.unspoil] = Date.now() + SPOIL_MS; track("spoiler_show", { series: un.dataset.unspoil }); spoilRedraw(); }
+  else { const id = b.dataset.spoil; spoilSet(id, !spoilOn(id)); const again = document.querySelector(`#sheet [data-spoil="${CSS.escape(id)}"]`); if (again) again.focus({ preventScroll: true }); }
+}, true);
+document.addEventListener("change", ev => { if (ev.target.id === "spoilMore" && ev.target.value) spoilSet(ev.target.value, true); });
+// Hide again once the 6 hours are up, or when the app comes back to the screen after that.
+function spoilExpire(){ let n = 0; for (const k of Object.keys(spoilSeen)) if (spoilSeen[k] <= Date.now()) { delete spoilSeen[k]; n++; } if (n) spoilRedraw(); }
+setInterval(spoilExpire, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) spoilExpire(); });
 function ago(iso){
   const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
   return m < 60 ? `${m}m ago` : m < 1440 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`;
@@ -4705,7 +4786,7 @@ function newsItemHTML(x){
 function newsHay(x){ return [x.title, x.source].concat(x.tags.map(t => { const w = worldById(t); return w ? [w.short, w.name, t].join(" ") : t; })).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 function newsMatches(x, q){ const words = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).filter(Boolean); if (!words.length) return true; const h = newsHay(x); return words.every(w => h.includes(w)); }
 function newsListHTML(){
-  const items = (NEWS && NEWS.items) || [];
+  const items = feedItems(NEWS);
   const q = newsQuery.trim();
   const list = items.filter(x => (newsFilter === "all" || (newsFilter === "mine" ? isForMe(x) : x.tags.includes(newsFilter))) && newsMatches(x, q));
   const elsewhere = q && newsFilter !== "all" && !list.length ? items.filter(x => newsMatches(x, q)).length : 0;
@@ -4716,9 +4797,10 @@ function newsListHTML(){
 function renderNews(){
   const el = document.getElementById("newsSec");
   if (!el) return;
-  if (!NEWS || !NEWS.items || !NEWS.items.length) { el.innerHTML = ""; return; }
-  const mine = NEWS.items.filter(isForMe);
-  const pool = mine.length >= 2 ? mine : NEWS.items;
+  const all = feedItems(NEWS);
+  if (!all.length) { el.innerHTML = ""; return; }
+  const mine = all.filter(isForMe);
+  const pool = mine.length >= 2 ? mine : all;
   const lead = pool[0];
   const rest = pool.filter(x => x !== lead).slice(0, 6);
   const tag = x => { const w = x.tags.map(worldById).filter(Boolean)[0]; return w ? esc(w.short || w.name) : esc(x.source); };
@@ -4731,7 +4813,7 @@ function renderNews(){
     <button class="search nsearch-open" data-newssearch="1" aria-label="Search news">Search all news</button>`;
 }
 function openNews(focusSearch){
-  const items = (NEWS && NEWS.items) || [];
+  const items = feedItems(NEWS);
   const counts = {};
   items.forEach(x => x.tags.forEach(t => { if (worldById(t)) counts[t] = (counts[t] || 0) + 1; }));
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 16).map(([t]) => t);
@@ -4775,13 +4857,14 @@ function sdataHTML(x, D){
   const done = r => sdDay(r.end || r.start) < t, nx = cal.find(r => !done(r) && !r.cancelled), last = [...cal].reverse().find(r => done(r) && (r.winner || r.results));
   const where = r => [r.circuit, r.location].filter(Boolean).map(esc).join(" · ");
   if (nx) S.next = `<section class="card"><h3>${sdDay(nx.start) <= t ? "This weekend" : "Next round"}</h3><div class="hub-next"><div class="nm">${nx.rd ? `Round ${esc(nx.rd)}: ` : ""}${esc(nx.name)}</div><div class="loc">${where(nx)} · ${sdRange(nx.start, nx.end)}${sdDay(nx.start).getFullYear() !== SEASON ? " " + sdDay(nx.start).getFullYear() : ""}</div>${nx.note ? `<p class="fine" style="margin:4px 0 0">${esc(nx.note)}</p>` : ""}</div></section>`;
-  if (last) S.top = `<section class="card"><h3>Latest result</h3><p class="lede" style="margin:0 0 6px">${esc(last.name)} · ${sdRange(last.start, last.end)}</p>${last.results ? last.results.map(b => `<h3 class="h4">${esc(b.title || "Race")}</h3>${tower(b.rows.map(r => [String(r[0]), r[1] || "", r[2] || "", r[3] || "", r[4] || ""]), b.head3)}`).join("") : `<p style="margin:0;font-weight:700">Winner: ${esc(last.winner)}</p>`}</section>`;
+  if (hushed(x.id)) { if (last) S.top = spoilCard(x.id, "Latest result"); }
+  else if (last) S.top = `<section class="card"><h3>Latest result</h3><p class="lede" style="margin:0 0 6px">${esc(last.name)} · ${sdRange(last.start, last.end)}</p>${last.results ? last.results.map(b => `<h3 class="h4">${esc(b.title || "Race")}</h3>${tower(b.rows.map(r => [String(r[0]), r[1] || "", r[2] || "", r[3] || "", r[4] || ""]), b.head3)}`).join("") : `<p style="margin:0;font-weight:700">Winner: ${esc(last.winner)}</p>`}</section>`;
   if (cal.length) {
     const yrs = [...new Set(cal.map(r => r.start.slice(0, 4)))];
-    S.cal = yrs.map(y => `<section class="card"><h3>${y} calendar</h3><div class="sd-cal">${cal.filter(r => r.start.startsWith(y)).map(r => `<div class="sd-rd${r === nx ? " nx" : ""}${done(r) ? " done" : ""}${r.cancelled ? " cx" : ""}"><div class="sd-n">${esc(r.rd || "")}</div><div class="sd-m"><div class="nm">${esc(r.name)}${r.cancelled ? ' <span class="tag">Cancelled</span>' : ""}${r.provisional ? ' <span class="tag">Provisional</span>' : ""}</div><div class="fine" style="margin:0">${where(r)}</div>${r.winner ? `<div class="sd-w">🏆 ${esc(r.winner)}</div>` : ""}${r.pole ? `<div class="fine" style="margin:0">Pole: ${esc(r.pole)}</div>` : ""}${r.note ? `<div class="fine" style="margin:0">${esc(r.note)}</div>` : ""}</div><div class="sd-d">${sdRange(r.start, r.end)}</div></div>`).join("")}</div></section>`).join("");
+    S.cal = yrs.map(y => `<section class="card"><h3>${y} calendar</h3><div class="sd-cal">${cal.filter(r => r.start.startsWith(y)).map(r => `<div class="sd-rd${r === nx ? " nx" : ""}${done(r) ? " done" : ""}${r.cancelled ? " cx" : ""}"><div class="sd-n">${esc(r.rd || "")}</div><div class="sd-m"><div class="nm">${esc(r.name)}${r.cancelled ? ' <span class="tag">Cancelled</span>' : ""}${r.provisional ? ' <span class="tag">Provisional</span>' : ""}</div><div class="fine" style="margin:0">${where(r)}</div>${hushed(x.id) ? (r.winner ? `<div class="sd-w">Result hidden</div>` : "") : `${r.winner ? `<div class="sd-w">🏆 ${esc(r.winner)}</div>` : ""}${r.pole ? `<div class="fine" style="margin:0">Pole: ${esc(r.pole)}</div>` : ""}`}${r.note && !(hushed(x.id) && done(r)) ? `<div class="fine" style="margin:0">${esc(r.note)}</div>` : ""}</div><div class="sd-d">${sdRange(r.start, r.end)}</div></div>`).join("")}</div></section>`).join("");
   }
   if ((D.champions || []).length || (D.standings || []).length) {
-    S.stand = `<section class="card"><h3>Standings</h3>${D.standingsNote ? `<p class="fine" style="margin:0 0 6px">${esc(D.standingsNote)}</p>` : ""}${(D.champions || []).length ? `<div class="champs">${D.champions.map(c => `<div class="champ"><div class="cl">${esc(c[0])}</div><div class="w">${esc(c[1])}</div><div class="x">${esc(c[2] || "")}</div></div>`).join("")}</div>` : ""}`
+    S.stand = hushed(x.id) ? spoilCard(x.id, "Standings") : `<section class="card"><h3>Standings</h3>${D.standingsNote ? `<p class="fine" style="margin:0 0 6px">${esc(D.standingsNote)}</p>` : ""}${(D.champions || []).length ? `<div class="champs">${D.champions.map(c => `<div class="champ"><div class="cl">${esc(c[0])}</div><div class="w">${esc(c[1])}</div><div class="x">${esc(c[2] || "")}</div></div>`).join("")}</div>` : ""}`
       + (D.standings || []).map(tb => `<h3 class="h4">${esc(tb.title)}</h3>${pointsTower(tb.rows, x.app || "")}`).join("") + `</section>`;
   }
   if ((D.entries || []).length) S.entries = `<section class="card"><h3>${esc(D.entriesTitle || "Teams and drivers")}</h3><div class="teams">${D.entries.map(e => `<div class="team ${favHit(e.join(" ")) ? "fav" : ""}"><div class="a">${esc(e[1])}${e[0] ? ` <span class="fine" style="margin:0">#${esc(e[0])}</span>` : ""}</div><div class="b">${esc(e[2] || "")}</div>${e[3] ? `<div class="d">${esc(e[3])}</div>` : ""}</div>`).join("")}</div></section>`;
@@ -4789,6 +4872,7 @@ function sdataHTML(x, D){
   return S;
 }
 function seriesNewsHTML(id, n = 4){
+  if (hushed(id)) return spoilCard(id, "Latest news");
   const list = ((NEWS && NEWS.items) || []).filter(x => x.tags.includes(id)).slice(0, n);
   return list.length ? `<section class="card"><h3>Latest news</h3><div class="nlist">${list.map(newsItemHTML).join("")}</div></section>` : "";
 }
@@ -4824,7 +4908,7 @@ async function pushRpc(fn, body){
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SUPABASE_ANON_KEY, authorization: `Bearer ${SUPABASE_ANON_KEY}`, "content-type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error("HTTP " + r.status);
 }
-function pushPayloadPrefs(){ let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){} return { types: pushPrefs.types, series: pushPrefs.series, level: pushPrefs.level, leads: pushPrefs.leads, favs: favs.map(f => f.n), tz }; }
+function pushPayloadPrefs(){ let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){} return { types: pushPrefs.types, series: pushPrefs.series, level: pushPrefs.level, leads: pushPrefs.leads, favs: favs.map(f => f.n), spoil: spoilIds, tz }; }
 // When "starting soon" alerts arrive, in minutes before the session. Pick one or more.
 const ALERT_LEADS = [[1440, "Day before"], [120, "2 hours"], [45, "45 min"], [15, "15 min"]];
 // Per-series alert levels. Ids are app ids (f1, nascar…) or Series-tab ids for the other series.
@@ -4911,7 +4995,7 @@ function renderPush(){
   } else {
     const t = pushPrefs.types;
     const tog = (k, label, on) => `<label class="toggle" style="display:flex;margin:6px 0"><input type="checkbox" data-ptype="${k}" ${(on ? t[k] !== false : t[k]) ? "checked" : ""}> ${label}</label>`;
-    h += tog("week", "Weekend preview (Thursday) and results (Sunday night)", true) + tog("change", "Start time changed or race cancelled", true) + tog("soon", "Starting soon <small class=\"fine\" style=\"margin:0 0 0 4px\">pick one or more</small>") + (t.soon !== false ? `<div class="pa-seg pa-lead" role="group" aria-label="When to send starting-soon alerts">${ALERT_LEADS.map(([v, l]) => `<button data-plead="${v}" aria-pressed="${pushPrefs.leads.includes(v)}">${l}</button>`).join("")}</div>` : "") + tog("live", "Race is live") + tog("result", "Results, pole and winners") + tog("news", "News about your favorite drivers and teams")
+    h += tog("week", "Weekend preview (Thursday) and results (Sunday night)", true) + tog("change", "Start time changed or race cancelled", true) + tog("soon", "Starting soon <small class=\"fine\" style=\"margin:0 0 0 4px\">pick one or more</small>") + (t.soon !== false ? `<div class="pa-seg pa-lead" role="group" aria-label="When to send starting-soon alerts">${ALERT_LEADS.map(([v, l]) => `<button data-plead="${v}" aria-pressed="${pushPrefs.leads.includes(v)}">${l}</button>`).join("")}</div>` : "") + tog("live", "Race is live") + tog("result", `Results, pole and winners${spoilIds.length ? ` <small class="fine" style="margin:0 0 0 4px">no winner for ${spoilIds.length} spoiler-free series</small>` : ""}`) + tog("news", "News about your favorite drivers and teams")
       + `<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><label class="toggle" style="display:flex;margin:0"><input type="checkbox" id="pushSound" ${pushPrefs.sound !== false ? "checked" : ""}> Alert sound when the app is open</label><button class="btn" id="pushSoundTry" aria-label="Play the alert sound">▶ Play</button></div>`;
   }
   h += (pushSub ? "" : `<p class="fine" style="margin:12px 0 0"><b>Pick your series now.</b> They're saved on this phone and apply as soon as alerts are on.</p>`) + ps;
@@ -5298,6 +5382,7 @@ function openSettings(){
       ${setRow({ go: "calendar", icon: "📅", label: "Calendar sync", sub: "Add every session to your phone's calendar" })}
     </div>
     <p class="set-h">Preferences</p><div class="set-grp">
+      ${setRow({ go: "spoil", icon: "🙈", label: "Spoiler-free mode", sub: "Hide results for series you watch later", value: spoilIds.length ? spoilIds.length + " series" : "Off" })}
       ${setRow({ go: "tz", icon: "🕒", label: "Time zone", value: esc(tzLabel()) + (tzPref === "auto" ? " (auto)" : "") })}
       <div class="set-row set-static"><span class="set-ic" aria-hidden="true">🌓</span><span class="set-l">Appearance</span>
         <div class="pa-seg set-seg" role="group" aria-label="Appearance">${[["light", "Light"], ["dark", "Dark"], ["system", "Auto"]].map(([v, l]) => `<button data-settheme="${v}" aria-pressed="${tm === v}">${l}</button>`).join("")}</div></div>
@@ -5344,6 +5429,7 @@ document.addEventListener("click", ev => {
   if (go === "account") openAccount();
   else if (go === "alerts") openReminders();
   else if (go === "calendar") { openReminders(); setTimeout(() => { const c = [...document.querySelectorAll("#sheet h3")].find(h => /calendar/i.test(h.textContent)); if (c) c.scrollIntoView({ block: "start" }); }, 50); }
+  else if (go === "spoil") openSpoil();
   else if (go === "tz") openTZ();
   else if (go === "onboard") openOnboard();
   else if (go === "guide") openGuide();
@@ -5783,7 +5869,8 @@ function seriesHubHTML(c){
       <div class="mine" style="margin:10px 0 0"><button class="btn star" aria-pressed="true" data-open="${nx.id}">Race details</button>${tk[0] ? `<a class="btn" href="${esc(tk[0][1])}" target="_blank" rel="noopener">Tickets</a>` : ""}</div></section>`;
   } else P.next += `<section class="card"><h3>Next race</h3><p class="lede" style="margin:0">No more races announced yet.</p></section>`;
   // Standings
-  if (st.champs || st.standings || st.makers) {
+  if (hushed(c) && (st.champs || st.standings || st.makers)) P.stand = spoilCard(c, "Standings");
+  else if (st.champs || st.standings || st.makers) {
     let h = `<section class="card"><h3>Standings</h3>`;
     if (st.champs) h += `<div class="champs">${st.champs.map(x => `<div class="champ"><div class="cl">${esc(x[0])}</div><div class="w">${esc(x[1])}</div><div class="x">${esc(x[2])}</div></div>`).join("")}</div>`;
     if (st.standings) h += `<h3 class="h4">${esc(st.standingsTitle || "Drivers")}</h3>${pointsTower(st.standings.slice(0, 10), c)}${st.standings.length > 10 ? `<p class="fine">Top 10 of ${st.standings.length}. Full table on the Standings tab.</p>` : ""}`;
@@ -5793,7 +5880,7 @@ function seriesHubHTML(c){
   }
   // Calendar
   const calRows = arr => arr.map(e => { const ph = phase(e);
-    return `<div class="hub-cal ${ph}" data-open="${e.id}" role="button" tabindex="0"><span class="d">${MON[e.start.getMonth()]} ${e.start.getDate()}</span><span class="n">${esc(e.name)}<small>${esc(e.circuit)}</small></span><span class="w">${WINNERS[e.id] ? "" + esc(String(WINNERS[e.id]).split(/[,(]/)[0]) : ph === "now" ? "Now" : ph === "past" ? "Done" : nx && e.id === nx.id ? "Next" : ""}</span></div>`; }).join("");
+    return `<div class="hub-cal ${ph}" data-open="${e.id}" role="button" tabindex="0"><span class="d">${MON[e.start.getMonth()]} ${e.start.getDate()}</span><span class="n">${esc(e.name)}<small>${esc(e.circuit)}</small></span><span class="w">${WINNERS[e.id] && hushed(c) ? "Hidden" : WINNERS[e.id] ? "" + esc(String(WINNERS[e.id]).split(/[,(]/)[0]) : ph === "now" ? "Now" : ph === "past" ? "Done" : nx && e.id === nx.id ? "Next" : ""}</span></div>`; }).join("");
   if (cur.length) P.cal += `<section class="card"><h3>${SEASON} calendar · ${cur.filter(e => phase(e) === "past").length} of ${cur.length} done</h3>${calRows(cur)}</section>`;
   if (nextYr.length) P.cal += `<section class="card"><details><summary class="h3like">${SEASON + 1} calendar · ${nextYr.length} rounds${nextYr.some(e => e.tags.includes("Provisional")) ? " (provisional)" : ""}</summary>${calRows(nextYr)}</details></section>`;
   // Drivers & cars
@@ -5804,7 +5891,7 @@ function seriesHubHTML(c){
     h += `</section>`;
     P.drivers = h;
   }
-  if (st.notes) P.notes = `<section class="card"><h3>Storylines</h3><ul class="notes">${st.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></section>`;
+  if (st.notes && !hushed(c)) P.notes = `<section class="card"><h3>Storylines</h3><ul class="notes">${st.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></section>`;
   return P;
 }
 document.addEventListener("click", ev => {
@@ -5840,7 +5927,7 @@ function renderEsports(){
       <span class="n">${esc(e.name)}${e.pro ? `<span class="tag es-pro">Pro final</span>` : ""}<small>${esc(e.sim)}${e.venue ? ` · ${esc(e.venue)}` : ""}</small><span class="ab">${esc(e.about)}</span>${esEventWatch(e) ? `<span class="es-watch"><b>Where to watch</b><span class="mine">${esWatchButtons(esEventWatch(e), e.id)}</span></span>` : ""}</span>
       <span class="w">${when(e)}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener" data-es="${esc(e.id)}">Details</a></span></div>`).join("")}</div>`
     : `<div class="card"><p class="lede" style="margin:0">No sim racing events listed right now. Check back soon.</p></div>`;
-  h += `</section><section class="sec"><h2 class="h2">Pro championships</h2><p class="kicker">The official esports series of real championships, and who won them in ${SEASON}.</p><div class="es-grid">`;
+  h += `</section><section class="sec"><h2 class="h2">Pro championships</h2><p class="kicker">The official esports series of real championships, and who won them last.</p><div class="es-grid">`;
   for (const x of ESPORTS.series) {
     h += `<article class="card es-card"><div class="es-top"><span class="tag">${esc(x.sim)}</span><span class="tag ${x.status === "In progress" ? "es-on" : ""}">${esc(x.status)}</span></div>
       <h3>${esc(x.name)}</h3><p class="es-season">${esc(x.season)}</p><p class="lede">${esc(x.about)}</p>
@@ -5878,12 +5965,12 @@ function tabHero(n, band){
     return [...new Set(up.slice(0, 8).map(e => W(e.series)))];
   }
   if (n === "standings") {
-    const st = STATS[statsSeries] || MORE_STATS[statsSeries] || {}, rows = st.standings || [], wl = worldById(W(statsSeries));
+    const hid = hushed(statsSeries === "predict" ? "f1" : statsSeries), st = hid ? {} : STATS[statsSeries] || MORE_STATS[statsSeries] || {}, rows = st.standings || [], wl = worldById(W(statsSeries));
     const name = SERIES_FULL[statsSeries] || (wl && (wl.short || wl.name)) || "Standings";
     const L = rows[0], P2 = rows[1], pts = r => r[r.length - 1];
     const champ = st.champs && st.champs[0];
     c.innerHTML = `<p class="hh-kick">Standings · ${esc(name)}</p><h2 class="hh-title">${L ? `${esc(L[0])} ${champ ? "is champion" : "leads"}` : esc(name)}</h2>
-      <p class="lead">${L ? `${esc(L[1] || "")}${P2 ? ` · ${esc(P2[0])} is next, ${pts(L) - pts(P2)} behind` : ""}` : "Championship tables for 21 series."}</p>
+      <p class="lead">${L ? `${esc(L[1] || "")}${P2 ? ` · ${esc(P2[0])} is next, ${pts(L) - pts(P2)} behind` : ""}` : hid ? "Hidden by spoiler-free mode." : "Championship tables for 21 series."}</p>
       ${L ? figs([[pts(L), "points"], P2 && [pts(L) - pts(P2), "point lead"], [rows.length, "in the table"]]) : ""}`;
     return [W(statsSeries)];
   }
@@ -5898,7 +5985,7 @@ function tabHero(n, band){
     return order;
   }
   if (n === "videos") {
-    const L = (VIDEOS && VIDEOS.items) || [], x = L[0], wk = L.filter(v => Date.now() - Date.parse(v.time) < 7 * 86400000).length;
+    const L = feedItems(VIDEOS), x = L[0], wk = L.filter(v => Date.now() - Date.parse(v.time) < 7 * 86400000).length;
     const bg = band.querySelector(".hv-bg"); if (bg) bg.style.backgroundImage = x ? `url("${ytThumb(x.id, "hqdefault")}")` : "";
     c.innerHTML = `<p class="hh-kick">Videos · official highlights</p><h2 class="hh-title">${x ? esc(x.title.replace(/\s*\|\s*/g, " · ")) : "Race highlights"}</h2>
       <p class="lead">${x ? `${esc(x.ch)}, ${ago(x.time)}. ` : ""}Highlights from the series' own YouTube channels, played right here.</p>
@@ -5910,7 +5997,7 @@ function tabHero(n, band){
     const champs = ESPORTS.series.filter(x => x.champs.length).length, d = pro ? dayDiff(t, pro.s) : 0;
     c.innerHTML = `<p class="hh-kick">eSports · sim racing</p><h2 class="hh-title">${pro ? esc(pro.name) : "Sim racing"}</h2>
       <p class="lead">${pro ? `${esc(pro.sim)}${pro.venue ? ` · ${esc(pro.venue)}` : ""} · ${esRange(pro)}.` : "Pro championships, big online races and the games behind them."}${live.length ? ` Live now: ${live.map(e => esc(e.name)).join(", ")}.` : ""}</p>
-      ${figs([pro && [d <= 0 ? "Now" : d, d === 1 ? "day to go" : d <= 0 ? "on now" : "days to go"], [ev.length, "events ahead"], [champs, `${SEASON} champions`]])}`;
+      ${figs([pro && [d <= 0 ? "Now" : d, d === 1 ? "day to go" : d <= 0 ? "on now" : "days to go"], [ev.length, "events ahead"], [champs, "current champions"]])}`;
     return [];
   }
   if (n === "tickets") {

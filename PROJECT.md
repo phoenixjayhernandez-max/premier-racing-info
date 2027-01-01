@@ -68,6 +68,12 @@ Runs Thu, Sat and Sun at 10:25 PM Central. It starts from `node tools/check-site
 ## Keeping it up to date, section by section
 The site is split into 13 sections (calendar, results, standings, series directory, watch, tickets, tracks, news, search pages, photos, accounts, design, legal). See `SECTIONS.md`. Run `node tools/check-site.mjs` to list what's out of date in each one (the daily rebuild saves it to `STATUS.md`), then fix one section at a time, lowest number first.
 
+## Spoiler-free mode and season years (Jan 1, 2027)
+- Spoiler-free mode: fans pick series (Settings, or "Hide results" on a race or series sheet) and the app hides winners, standings, champions, headlines and videos for them. Code sits next to `APP_TO_WORLD` in index.html. `hushed(id)` is the one check (app or world.js id): wrap any new place that shows a result in it. "Show results" opens one series for 6 hours (`SPOIL_MS`). Saved on the phone (`SPKEY`) and sent with the alert settings as `prefs.spoil`.
+- Alerts: result alerts for those series say "The result is in" and open the race sheet; pole and mid-race updates aren't sent (`quiet` in send-push.mjs).
+- Not covered: the static race, series and recap pages, and untagged headlines. GA events `spoiler_open`, `spoiler_free`, `spoiler_show`.
+- Champion years come from each series' world.js `season` text (`champYear()` / `yearIn()`), never today's date. In January the latest champions are still last year's. Keep a year in every `season` text.
+
 ## Time changed alerts (Dec 28, 2026)
 - Every push run compares RAW dates/status, SESSIONS and WORLD_TIMES with the last run (`state.sched` in push-state.json; rules in `tools/schedule-changes.mjs`, test with `node tools/test-schedule-changes.mjs`). Moved sessions, new race dates and cancellations go to followers of that series, 8 AM to 10 PM Central unless the session is within 12 hours. Moves under 5 minutes and renamed sessions are ignored, and races over 60 days out get a tag but no alert.
 - To announce a change, just edit the time and keep the session name the same.

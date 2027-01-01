@@ -264,12 +264,16 @@ const appOf = Object.fromEntries(Object.entries(APP_TO_WORLD).map(([a, w]) => [w
     } else if (x.next) { const e = endOf(x.next); if (e && e < today) x.next = ""; }
   }
 }
+// The season a champion or final table belongs to, from the "season" text ("Jan–Nov 2026" = 2026), not today's year:
+// in January the latest champions are still last year's. "" when the text has no year.
+const yearIn = t => (String(t || "").match(/20\d\d/g) || []).pop() || "";
 for (const x of WORLD.series) {
   const app = appOf[x.id];
+  const sy = x.status === "Finished" ? yearIn(x.season) : today.slice(0, 4);
   const watch = app ? WATCH[app] : (x.watch || []);
   let body = `<p class="lede">${esc(x.discipline)} · ${esc(x.level || "")} · ${esc(x.region || "")}</p>`;
   if (x.about) body += `<p>${esc(x.about)}</p>`;
-  body += `<section class="card"><h2>${new Date().getFullYear()} season</h2><table>${[["Status", x.status], ["Champion", x.champion], ["Leader", x.leader], ["Next round", x.next], ["Season", x.season], ["Rounds", x.rounds], [x.discipline.startsWith("Moto") ? "Bikes" : "Cars", x.cars]].filter(r => r[1] || r[1] === 0).map(r => `<tr><th style="width:30%">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("")}</table></section>`;
+  body += `<section class="card"><h2>${sy ? sy + " season" : "Season"}</h2><table>${[["Status", x.status], ["Champion", x.champion], ["Leader", x.leader], ["Next round", x.next], ["Season", x.season], ["Rounds", x.rounds], [x.discipline.startsWith("Moto") ? "Bikes" : "Cars", x.cars]].filter(r => r[1] || r[1] === 0).map(r => `<tr><th style="width:30%">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("")}</table></section>`;
   if (app) {
     const st = statsOf(app) || {};
     for (const yr of ["2026", "2027"]) {
@@ -301,7 +305,7 @@ for (const x of WORLD.series) {
   const wN = watch.filter(v => !/official site|timing/i.test(v[0])), frS = watch.filter(v => v[2] && !/search_query/.test(v[1])).map(v => v[0]);
   const sqa = [];
   if (x.about) sqa.push([`What is ${sn}?`, `${esc(name)} is ${/^[aeiou]/i.test(x.level || "") ? "an" : "a"} ${esc((x.level || "racing").toLowerCase())} ${esc(x.discipline.toLowerCase())} series (${esc(x.region || "")}). ${esc(x.about)}`]);
-  if (x.champion) sqa.push([`Who won the ${new Date().getFullYear()} ${sn} championship?`, `${esc(x.champion)}.`]);
+  if (x.champion) sqa.push([`Who won the ${yearIn(x.season) || "last"} ${sn} championship?`, `${esc(x.champion)}.`]);
   else if (x.leader) sqa.push([`Who leads the ${sn} standings?`, `${esc(x.leader)}.`]);
   if (x.next) sqa.push([`When is the next ${sn} race?`, `${esc(x.next)}.`]);
   if (wN.length) sqa.push([`How can I watch ${sn} in the US?`, `On ${esc(listAnd(wN.map(v => v[0])))}.${frS.length ? ` Free: ${esc(listAnd(frS))}.` : ""}`]);
@@ -493,7 +497,6 @@ const CONTACT = "contact@premierracinginfo.com";
   const wById = Object.fromEntries(WORLD.series.map(x => [x.id, x]));
   const sName = id => wById[id] ? (wById[id].short || wById[id].name) : id;
   const statsFor = wid => STATS[appOf[wid]] || MORE_STATS[wid] || null;
-  const yr = today.slice(0, 4);
   const ordinal = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
   const isTeam = (label, t) => label === t.stats || String(label).startsWith(t.stats + " ");
   const SOCIAL = [["instagram", "Instagram"], ["tiktok", "TikTok"], ["youtube", "YouTube"], ["x", "X"], ["facebook", "Facebook"]];
@@ -503,6 +506,7 @@ const CONTACT = "contact@premierracinginfo.com";
   const list = (global.window.TEAMS && global.window.TEAMS.list) || [];
 
   for (const t of list) {
+    const yr = yearIn((wById[t.series[0]] || {}).season) || today.slice(0, 4);
     const main = t.series[0], st = statsFor(main), app = appOf[main];
     const ver = t.status === "verified";
     const grid = st && st.grid ? st.grid.find(g => isTeam(g[0], t)) : null;
@@ -730,13 +734,13 @@ ${upcoming.map(e => `- [${SERIES_FULL[e.s]} ${e.name} ${e.year}](${SITE}/races/$
   const done = ES.series.filter(x => x.champs.length), live = ES.series.filter(x => x.status === "In progress");
   const wName = id => { const w = WORLD.series.find(x => x.id === id); return w ? (w.short || w.name) : id; };
   const champLine = x => `${x.champs[0][1]}${x.champs[0][2] ? ` (${x.champs[0][2].split(" · ")[0]})` : ""}`;
-  const answer = `Sim racing in ${today.slice(0, 4)}: ${listAnd(done.map(x => `${champLine(x)} won the ${x.name}`))}.${evs[0] ? ` Next up: ${evs[0].name} (${evs[0].sim}), ${range(evs[0].s, evs[0].e)}.` : ""}`;
+  const answer = `Sim racing champions: ${listAnd(done.map(x => `${champLine(x)} won the ${x.name}`))}.${evs[0] ? ` Next up: ${evs[0].name} (${evs[0].sim}), ${range(evs[0].s, evs[0].e)}.` : ""}`;
   let body = `<p class="lede">${esc(answer)}</p>`;
   body += `<section class="card"><h2>Coming up</h2>${evs.length ? `<table><tr><th>Dates</th><th>Event</th><th>Game</th></tr>${evs.map(x => `<tr><td>${range(x.s, x.e)}</td><td><a href="${esc(x.link)}" rel="noopener">${esc(x.name)}</a>${x.pro ? ' <span class="tag">pro final</span>' : ""}<br><small>${esc([x.venue, x.about].filter(Boolean).join(" · "))}</small></td><td>${esc(x.sim)}</td></tr>`).join("")}</table>` : "<p>No events listed right now.</p>"}</section>`;
   for (const x of ES.series) body += `<section class="card"><h2>${esc(x.name)}</h2><p>${esc(x.sim)} · ${esc(x.season)} · ${esc(x.status)}</p><p>${esc(x.about)}</p>${x.champs.length ? `<ul>${x.champs.map(c => `<li><strong>${esc(c[0])}:</strong> ${esc(c[1])}${c[2] ? `, ${esc(c[2])}` : ""}</li>`).join("")}</ul>` : ""}${x.note || x.next ? `<p>${esc([x.note, x.next].filter(Boolean).join(" "))}</p>` : ""}<p>${x.watch.map(w => `<a class="btn" href="${esc(w[1])}" rel="noopener">${esc(w[0])}</a>`).join("")}<a class="btn" href="${esc(x.site)}" rel="noopener">Official site</a>${x.real ? `<a class="btn" href="/series/${esc(x.real)}/">Real ${esc(wName(x.real))}</a>` : ""}</p></section>`;
   body += `<section class="card"><h2>Race it yourself: the official games</h2><ul>${ES.games.map(([g, by, about, real, link]) => `<li><a href="${esc(link)}" rel="noopener"><strong>${esc(g)}</strong></a> (${esc(by)}): ${esc(about)}${real.length ? ` Real series: ${real.map(r => `<a href="/series/${esc(r)}/">${esc(wName(r))}</a>`).join(", ")}.` : ""}</li>`).join("")}</ul><p>${esc(ES.off)}</p></section>`;
   const qa = [];
-  for (const x of done) qa.push([`Who won the ${today.slice(0, 4)} ${x.name}?`, `${esc(champLine(x))}.${x.champs[1] ? ` ${esc(x.champs[1][1])} won the ${esc(x.champs[1][0].toLowerCase())} title.` : ""} ${esc(x.note || "")}`.trim()]);
+  for (const x of done) qa.push([`Who won the ${yearIn(x.season) || "last"} ${x.name}?`, `${esc(champLine(x))}.${x.champs[1] ? ` ${esc(x.champs[1][1])} won the ${esc(x.champs[1][0].toLowerCase())} title.` : ""} ${esc(x.note || "")}`.trim()]);
   for (const x of live) { const fin = evs.find(e => e.pro && e.name.startsWith(x.name.split(" ").slice(0, 2).join(" "))); if (fin) qa.push([`When are the ${x.name} finals?`, `${esc(fin.name)}: ${range(fin.s, fin.e)} in ${esc(fin.venue)}.`]); }
   for (const [g, , about, real] of ES.games.filter(g => g[3].length)) qa.push([`What is ${g}?`, esc(about)]);
   body += faqHTML(qa);

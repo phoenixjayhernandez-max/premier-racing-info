@@ -75,13 +75,18 @@ for (const [wid, list] of Object.entries(WORLD_TIMES)) {
     if (isRace(title) && mins <= 0 && mins >= -25) alerts.push({ key: `live:w:${wid}:${title}:${iso}`, type: "live", kind: "race", series: wid, world: true, title: `🟢 ${nm} is live`, body: `${title} has started. Tap to watch.`, url: SITE + "?series=" + wid });
   }
 }
+// Spoiler-free series (prefs.spoil, world.js ids) get "quiet" instead: no winner. quiet: null = not sent at all
+// (pole and mid-race updates are only news with the name in them).
+const QUIET = "The result is in. Tap when you're ready to see it.";
+const spoilSet = p => new Set(Array.isArray(p.spoil) ? p.spoil : []);
+const isQuiet = (set, series) => set.has(APP_TO_WORLD[series] || series);
 for (const [id, w] of Object.entries(WINNERS)) {
   const e = EV[id]; if (!e || !recentRace(e)) continue;
-  alerts.push({ key: `win:${id}`, type: "result", series: e.s, title: `🏁 ${SHORT[e.s] || e.s}: ${e.name}`, body: `Won by ${w}. Tap for the full results.`, url: SITE + "#standings" });
+  alerts.push({ key: `win:${id}`, type: "result", series: e.s, title: `🏁 ${SHORT[e.s] || e.s}: ${e.name}`, body: `Won by ${w}. Tap for the full results.`, url: SITE + "#standings", quiet: { title: `${SHORT[e.s] || e.s}: ${e.name}`, body: QUIET, url: SITE + "?race=" + id } });
 }
 for (const [id, w] of Object.entries(WINNERS_LIVE)) {
   const e = EV[id]; if (!e || !w || !recentRace(e)) continue;
-  alerts.push({ key: `wl:${id}:${w}`, type: "result", series: e.s, title: `${SHORT[e.s] || e.s}: ${e.name}`, body: `${w}. Tap for the latest order.`, url: SITE + "#weekend" });
+  alerts.push({ key: `wl:${id}:${w}`, type: "result", series: e.s, title: `${SHORT[e.s] || e.s}: ${e.name}`, body: `${w}. Tap for the latest order.`, url: SITE + "#weekend", quiet: null });
 }
 // ---- Thursday "this weekend" summary (sent once per weekend, Thu 5 PM Central until Fri noon) ----
 const CT_PARTS = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "numeric", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(now)).map(p => [p.type, p.value]));
@@ -141,10 +146,10 @@ if (recapWindow) {
     recapRaces.push({ series: wid, world: true, label: `${WORLD_SHORT[wid] || wid} ${r.name.replace(/ \(.*\)$/, "")}`, win: first.length < 90 ? first.replace(/\.$/, "") : "" });
   }
 }
-function recapAlert(seriesSet){
+function recapAlert(seriesSet, hide = new Set()){
   const mine = recapRaces.filter(r => r.win && (seriesSet ? seriesSet.has(r.series) : !r.world));
   if (!mine.length) return null;
-  const parts = mine.map(r => `${r.label}: ${r.win}`);
+  const parts = mine.map(r => isQuiet(hide, r.series) ? `${r.label}: result is in` : `${r.label}: ${r.win}`);
   let body = parts.join(" · ");
   if (body.length > 170) { let out = ""; let i = 0; for (; i < parts.length && (out + parts[i]).length < 140; i++) out += (i ? " · " : "") + parts[i]; body = `${out} +${parts.length - i} more`; }
   return { title: "🏆 Weekend results", body, url: SITE + "#recap", tag: recapKey };
@@ -222,6 +227,7 @@ for (const sub of subs) {
   const types = Object.assign({ week: true, change: true, soon: true, live: true, result: true, news: false }, p.types || {});
   const series = Array.isArray(p.series) && p.series.length ? new Set(p.series) : null;
   const favNames = (p.favs || []).filter(n => n && n.length > 3);
+  const hide = spoilSet(p);
   const out = [];
   if (TEST) out.push({ title: "Premier Racing Info", body: "Notifications are working. You'll get race alerts here.", url: SITE, tag: "test" });
   const level = p.level || {};
@@ -233,6 +239,7 @@ for (const sub of subs) {
     if (a.lead && !leads.includes(a.lead)) continue;
     // Longer lead times say the clock time in the person's zone instead of "in 1,380 min".
     const title = a.lead >= 120 ? `${a.name}: ${a.what} ${clock(a.iso, p.tz)}` : a.title;
+    if (a.type === "result" && isQuiet(hide, a.series)) { if (a.quiet) out.push({ ...a.quiet, tag: a.key }); continue; }
     out.push({ title, body: a.body, url: a.url, tag: a.key });
   }
   if (types.change !== false && changesDue.length) {
@@ -240,9 +247,9 @@ for (const sub of subs) {
     if (mine.length) out.unshift(...changeAlerts(mine, p.tz, changeName, SITE).map(a => ({ ...a, ttl: 12 * 3600 })));
   }
   if (weekDue && types.week !== false) { const w = weekAlert(series, p.tz); if (w) out.unshift(w); }
-  if (recapDue && types.week !== false) { const r = recapAlert(series); if (r) out.unshift(r); }
+  if (recapDue && types.week !== false) { const r = recapAlert(series, hide); if (r) out.unshift(r); }
   if (types.news && favNames.length) {
-    const hit = freshNews.find(x => favNames.some(n => x.title.includes(n)));
+    const hit = freshNews.find(x => !(x.tags || []).some(t => hide.has(t)) && favNames.some(n => x.title.includes(n)));
     if (hit) out.push({ title: `📰 ${hit.source}`, body: hit.title, url: hit.link, tag: "news:" + hit.link });
   }
   for (const pl of out.slice(0, 4)) await send(sub, pl);
