@@ -1,10 +1,10 @@
 # Site status
 
-Checked 2026-12-31 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
+Checked 2027-01-01 by `node tools/check-site.mjs`. Sections are in the order we work through them (see SECTIONS.md).
 
 | # | Section | To do |
 |---|---|---|
-| 1 | Calendar & race pages | ✅ 0 |
+| 1 | Calendar & race pages | ⚠️ 13 |
 | 2 | Results & picks | ✅ 0 |
 | 3 | Standings | ✅ 0 |
 | 4 | Series directory | ✅ 0 |
@@ -23,7 +23,19 @@ Checked 2026-12-31 by `node tools/check-site.mjs`. Sections are in the order we 
 ## 1. Calendar & race pages
 _Race dates, session start times and per-session stream links (RAW, SESSIONS, SESSION_WATCH)_
 
-- Nothing to do.
+- [ ] No 2028 calendar yet for Formula 1
+- [ ] No 2028 calendar yet for IMSA WeatherTech
+- [ ] No 2028 calendar yet for World Endurance
+- [ ] No 2028 calendar yet for GT World Challenge America
+- [ ] No 2028 calendar yet for GT World Challenge Europe
+- [ ] No 2028 calendar yet for GT World Challenge Asia
+- [ ] No 2028 calendar yet for GT World Challenge Australia
+- [ ] No 2028 calendar yet for Porsche Mobil 1 Supercup
+- [ ] No 2028 calendar yet for Porsche Carrera Cup North America
+- [ ] No 2028 calendar yet for Ford Mustang Challenge
+- [ ] No 2028 calendar yet for NASCAR Cup Series
+- [ ] No 2028 calendar yet for IndyCar
+- [ ] No 2028 calendar yet for MotoGP
 
 ## 2. Results & picks
 _Winners on race pages and the top three used to score picks (WINNERS, PODIUMS, RESULT_FOR)_
@@ -78,7 +90,7 @@ _All 109 series: status, champion or leader, next round, season dates (world.js)
 
 <details><summary>Up to date (2)</summary>
 
-- Directory last researched Dec 31, 2026 (0 days ago)
+- Directory last researched Dec 31, 2026 (1 days ago)
 - Every series has a current status and next round
 
 </details>
@@ -135,7 +147,7 @@ _Headlines collected every 30 minutes (news.json, news.yml)_
 
 <details><summary>Up to date (1)</summary>
 
-- News last collected 0.5 hours ago (600 headlines)
+- News last collected 0.1 hours ago (600 headlines)
 
 </details>
 
@@ -154,7 +166,7 @@ _The ~530 generated pages, sitemap and the crawlable block in index.html (tools/
 ## 14. eSports
 _Sim racing championships, upcoming events and official games on the eSports tab (ESPORTS in index.html)_
 
-- [ ] eSports tab last checked 2026-12-17 (14 days ago)
+- [ ] eSports tab last checked 2026-12-17 (15 days ago)
 - [ ] F1 Sim Racing World Championship: check whether the next season has been announced
 - [ ] Porsche Esports Supercup: check whether the next season has been announced
 
@@ -171,11 +183,11 @@ _Sim racing championships, upcoming events and official games on the eSports tab
 ## 15. Series data files
 _Calendar, results, standings and entry lists for the 96 series outside the app (data/series/<id>.json, SERIES-DATA.md)_
 
-- [ ] Japanese Super Formula Championship: check whether the 2027 calendar is out
+- [ ] Japanese Super Formula Championship: check whether the 2028 calendar is out
 - [ ] FIA Formula 2 Championship: no winner for Yas Marina (finale)
-- [ ] FIA Formula 2 Championship: check whether the 2027 calendar is out
-- [ ] FIA Formula 3 Championship: check whether the 2027 calendar is out
-- [ ] F1 Academy: check whether the 2027 calendar is out
+- [ ] FIA Formula 2 Championship: check whether the 2028 calendar is out
+- [ ] FIA Formula 3 Championship: check whether the 2028 calendar is out
+- [ ] F1 Academy: check whether the 2028 calendar is out
 - [ ] No data file yet (full tier): Indy NXT by Firestone → data/series/indynxt.json
 - [ ] No data file yet (full tier): ABB FIA Formula E World Championship → data/series/formulae.json
 - [ ] No data file yet (full tier): European Le Mans Series → data/series/elms.json
