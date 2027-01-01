@@ -1209,6 +1209,7 @@ main{max-width:1200px}
 @media (prefers-reduced-motion:reduce){.xm-snow{display:none}}
 .hh-copy{position:relative;z-index:1}
 .xm-note{display:flex;align-items:center;gap:var(--space-xs);width:max-content;max-width:100%;margin:0 0 var(--space-sm);padding:4px 6px 4px 12px;border:1px solid color-mix(in oklab,var(--band-ink) 30%,transparent);border-radius:999px;font-size:var(--text-sm);color:var(--band-ink);background:color-mix(in oklab,#C8102E 22%,transparent)}
+.xm-note.ny{background:color-mix(in oklab,var(--color-accent,#2461E9) 34%,transparent)}
 .xm-note button{border:0;background:none;color:inherit;font-size:1.1rem;line-height:1;padding:2px 6px;cursor:pointer;opacity:.8}
 .xm-note button:hover{opacity:1}
 /* Hero race card: the race this weekend (or next), tappable, on the first screen */
@@ -3774,6 +3775,18 @@ document.addEventListener("click", ev => {
   try { localStorage.setItem(xmasKey(), "1"); } catch (e) {}
   const n = document.getElementById("xmNote"); if (n) n.remove();
 });
+// ---------- New Year's Day: a dismissible greeting on Jan 1 in the visitor's own time zone (preview with ?ny=1). ----------
+function nyKey(){ return `pri-ny-${today().getFullYear()}`; }
+function nyNoteHTML(){
+  const t = today(); if (!(/[?&]ny=1\b/.test(location.search) || (t.getMonth() === 0 && t.getDate() === 1))) return "";
+  try { if (localStorage.getItem(nyKey())) return ""; } catch (e) {}
+  return `<p class="xm-note ny" id="nyNote"><span>🎆 Happy New Year from Premier Racing Info</span><button type="button" aria-label="Hide New Year message" data-nyclose>×</button></p>`;
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest("[data-nyclose]"); if (!b) return;
+  try { localStorage.setItem(nyKey(), "1"); } catch (e) {}
+  const n = document.getElementById("nyNote"); if (n) n.remove();
+});
 function renderWeekend(){
   const wk = weekendEvents();
   const el = document.getElementById("weekendTop");
@@ -3818,6 +3831,7 @@ function renderWeekend(){
       ${xmasSnowHTML()}
       <div class="hh-copy">
         ${xmasNoteHTML()}
+        ${nyNoteHTML()}
         ${breakBadgeHTML()}
         <div id="liveNow">${liveNowHTML()}</div>
         <h1 id="homeTitle">Never miss a start<span class="visually-hidden">: race start times in your time zone</span></h1>
