@@ -68,6 +68,11 @@ Runs Thu, Sat and Sun at 10:25 PM Central. It starts from `node tools/check-site
 ## Keeping it up to date, section by section
 The site is split into 13 sections (calendar, results, standings, series directory, watch, tickets, tracks, news, search pages, photos, accounts, design, legal). See `SECTIONS.md`. Run `node tools/check-site.mjs` to list what's out of date in each one (the daily rebuild saves it to `STATUS.md`), then fix one section at a time, lowest number first.
 
+## Dakar 2027 guide (Jan 1, 2027)
+- `/races/dakar-rally-2027/`, all data and text in `tools/dakar.mjs`. From Jan 9 to 23, add each stage's bike and car winner (`win`) and the overall top three (`leaders`) every day, then run `node tools/build-pages.mjs` and commit. After the finish fill `champs` and set `over: true`. Update `checked` each time.
+- Re-check on Jan 5-8: distances, entry list, start times, FloRacing's schedule.
+- Linked from the home "Race guides" list and the W2RC sheet through `WORLD_GUIDES` in index.html (hidden after Jan 26, and for people hiding W2RC results once it starts). Use the same list for other big races outside the app's 13 calendars.
+
 ## Spoiler-free mode and season years (Jan 1, 2027)
 - Spoiler-free mode: fans pick series (Settings, or "Hide results" on a race or series sheet) and the app hides winners, standings, champions, headlines and videos for them. Code sits next to `APP_TO_WORLD` in index.html. `hushed(id)` is the one check (app or world.js id): wrap any new place that shows a result in it. "Show results" opens one series for 6 hours (`SPOIL_MS`). Saved on the phone (`SPKEY`) and sent with the alert settings as `prefs.spoil`.
 - Alerts: result alerts for those series say "The result is in" and open the race sheet; pole and mid-race updates aren't sent (`quiet` in send-push.mjs).

@@ -4638,6 +4638,7 @@ function openWorld(id){
   const head = h; h = "";
   h += picHTML(x.id, x.id + "-sheet", "sh-pic");
   if (x.about) h += `<p class="story" style="margin:0 0 12px">${esc(x.about)}</p>`;
+  for (const g of worldGuides(x.id)) h += `<p style="margin:0 0 12px"><a class="btn star" aria-pressed="true" href="${g[1]}" data-rguide="${esc(x.id)}">${esc(g[2])}: every stage ›</a></p>`;
   const ww = worldWatch(x).filter(w => !(x.site && w[1] === x.site)).sort((a, b) => isFreeLink(b) - isFreeLink(a));
   h += `<section class="card ${cls}"><h3>Watch in the US</h3><div class="mine" style="margin:8px 0 0">${ww.map((w, i) => `<a class="btn ${i === 0 ? "watch" : ""}" href="${esc(w[1])}" target="_blank" rel="noopener" title="${esc(w[3] || "")}">${esc(w[0])}${isFreeLink(w) ? ` <span class="free">Free</span>` : ""}</a>`).join("")}</div>
     <p class="fine">Free means a live stream with no subscription needed.</p><div class="mine" style="margin:12px 0 0">`;
@@ -5346,8 +5347,14 @@ const GUIDE_LINKS = [
   ["nascar-clash-27", "/races/nascar-clash-2027/", "Who's eligible, format, TV"],
   ["nascar-daytona-500-27", "/races/nascar-daytona-500-2027/", "Every driver so far, Duels, full Speedweeks schedule"],
 ];
+// Guides for series outside the app's 13 calendars: world.js id, page, name, one line, first day, last day to show it.
+const WORLD_GUIDES = [
+  ["w2rc", "/races/dakar-rally-2027/", "Dakar Rally 2027", "Every stage in miles, who's in, how to watch", "2027-01-09", "2027-01-26"],
+];
+// The page shows stage winners once the rally starts, so it drops out for anyone hiding that series' results.
+const worldGuides = id => { const k = ymdLocal(today()); return WORLD_GUIDES.filter(g => (!id || g[0] === id) && k <= g[5] && !(hushed(g[0]) && k >= g[4])); };
 function raceGuidesHTML(){
-  const L = GUIDE_LINKS.map(g => [events.find(e => e.id === g[0]), g[1], g[2]]).filter(g => g[0] && phase(g[0]) !== "past");
+  const L = worldGuides().map(g => [{ id: g[0], name: g[2] }, g[1], g[3]]).concat(GUIDE_LINKS.map(g => [events.find(e => e.id === g[0]), g[1], g[2]]).filter(g => g[0] && phase(g[0]) !== "past"));
   if (!L.length) return "";
   return `<section class="rguides" aria-label="Race guides"><h2>Race guides</h2><p class="fine">Everything for the big ones on one page.</p><ul>${L.map(([e, u, d]) => `<li><a href="${u}" data-rguide="${esc(e.id)}"><b>${esc(e.name)}</b><span>${esc(d)}</span></a></li>`).join("")}</ul></section>`;
 }

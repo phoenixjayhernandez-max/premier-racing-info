@@ -6,6 +6,7 @@
 // Run: node tools/build-pages.mjs  (GitHub Actions runs it automatically when index.html or world.js changes)
 import { TRACK_GUIDES } from "./track-guides.mjs";
 import { RACE_GUIDES } from "./race-guides.mjs";
+import { DAKAR, dakarPage } from "./dakar.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -273,6 +274,7 @@ for (const x of WORLD.series) {
   const watch = app ? WATCH[app] : (x.watch || []);
   let body = `<p class="lede">${esc(x.discipline)} · ${esc(x.level || "")} · ${esc(x.region || "")}</p>`;
   if (x.about) body += `<p>${esc(x.about)}</p>`;
+  if (x.id === "w2rc") body += `<p><a class="btn p" href="${DAKAR.url}">Dakar Rally 2027: every stage and how to watch ›</a></p>`;
   body += `<section class="card"><h2>${sy ? sy + " season" : "Season"}</h2><table>${[["Status", x.status], ["Champion", x.champion], ["Leader", x.leader], ["Next round", x.next], ["Season", x.season], ["Rounds", x.rounds], [x.discipline.startsWith("Moto") ? "Bikes" : "Cars", x.cars]].filter(r => r[1] || r[1] === 0).map(r => `<tr><th style="width:30%">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("")}</table></section>`;
   if (app) {
     const st = statsOf(app) || {};
@@ -322,6 +324,9 @@ for (const x of WORLD.series) {
     crumbs: [{ name: "All series", item: SITE + "/series/" }, { name: x.short || name, item: SITE + `/series/${x.id}/` }], body,
     jsonld: [{ "@context": "https://schema.org", "@type": "SportsOrganization", name, sport: "Motorsport", url: x.site || SITE + `/series/${x.id}/`, ...(x.about ? { description: x.about } : {}) }, faqLD(sqa)] }));
 }
+// ---- Dakar Rally guide (tools/dakar.mjs) ----
+write(DAKAR.url, dakarPage({ esc, faqHTML, faqLD, page, SITE, today }));
+
 // Series index
 {
   const groups = {};
